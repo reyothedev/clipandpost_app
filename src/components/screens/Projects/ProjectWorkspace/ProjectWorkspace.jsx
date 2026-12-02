@@ -137,6 +137,10 @@ export default function ProjectWorkspace({ projectId, initialStage = 'clips' }) 
             uploadError={upload.uploadError}
             isUploading={upload.isUploading}
             onRetryFailed={() => upload.startUploadProcess({ retryOnly: true })}
+            onPauseUpload={upload.pauseUpload}
+            onResumeUpload={upload.resumeUpload}
+            cleanupFailed={upload.cleanupFailed}
+            onRetryCleanup={upload.retryCleanup}
             onProceedToSchedule={() => setShowScheduleControls(true)}
           />
         ) : (
@@ -172,8 +176,17 @@ export default function ProjectWorkspace({ projectId, initialStage = 'clips' }) 
           uploadPhase={upload.uploadPhase}
           clipUploadStates={upload.clipUploadStates}
           isUploading={upload.isUploading}
-          scheduleEntries={isScheduleVisible ? planner.calculatedEntries : []}
+          scheduleEntries={
+            isScheduleVisible
+              ? planner.savedEntries?.length > 0
+                ? planner.savedEntries
+                : planner.calculatedEntries
+              : []
+          }
           sharedCaption={planner.caption}
+          onPublishNow={planner.handlePublishNow}
+          onRetryEntry={planner.handleRetryEntry}
+          onCancelEntry={planner.handleCancelEntry}
         />
 
         <UploadConfirmModal

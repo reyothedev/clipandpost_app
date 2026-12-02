@@ -101,8 +101,9 @@
 }
 
 .previewThumbBox {
-  width: 100px;
-  aspect-ratio: 16 / 9;
+  position: relative;
+  width: 200px;
+  aspect-ratio: 9 / 16;
   background-color: $navy-base;
   border-radius: $radius-xs;
   overflow: hidden;
@@ -177,6 +178,55 @@
   &:hover:not(:disabled) {
     background-color: $status-error-bg;
   }
+}
+
+.actionBtnActive {
+  background-color: $primary-light;
+}
+
+.safeZoneLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs $space-md;
+  padding: $space-xs $space-sm;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-xs;
+  font-size: 11px;
+  color: $text-secondary;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legendSwatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatchYellow {
+  background-color: rgba(250, 204, 21, 0.7);
+  border: 1px solid #eab308;
+}
+
+.swatchRed {
+  background-color: rgba(239, 68, 68, 0.7);
+  border: 1px solid #ef4444;
+}
+
+.swatchDark {
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid #475569;
+}
+
+.swatchWhite {
+  background-color: #ffffff;
+  border: 1px dashed #64748b;
 }
 
 .errorBanner {

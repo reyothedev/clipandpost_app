@@ -4,17 +4,22 @@ import React, { useState } from 'react';
 import styles from './SchedulePreviewTable.module.scss';
 import ThumbnailImage from '@/components/screens/Projects/components/ThumbnailImage/ThumbnailImage';
 import { formatDuration } from '@/services/video/metadata';
+import { resolveCaptionTemplate } from '@/services/schedule/scheduleCalculator';
 
 export default function SchedulePreviewTable({
   entries = [],
   sharedThumbnailUrl = null,
-  caption = ''
+  caption = '',
+  projectName = ''
 }) {
   const [expanded, setExpanded] = useState(false);
 
   if (!entries || entries.length === 0) return null;
 
-  const captionTrimmed = (caption || '').trim();
+  const captionTrimmed = resolveCaptionTemplate((caption || '').trim(), {
+    clipNo: entries[0]?.sequence ?? 1,
+    projectName
+  });
   const isLongCaption = captionTrimmed.length > 120;
   const displayedCaption = isLongCaption && !expanded
     ? `${captionTrimmed.slice(0, 120)}...`

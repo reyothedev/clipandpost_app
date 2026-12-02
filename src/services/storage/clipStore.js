@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiClient";
 /**
  * ClipAndPost — Clips IndexedDB Store
  * Handles generated video clips, start/end timestamps, blob storage, and thumbnails.
@@ -8,9 +9,9 @@ import {
   INDEXES,
   generateId,
   runTransaction,
-  promisifyRequest
-} from './db.js';
-import { checkStorageAvailability } from './quota.js';
+  promisifyRequest,
+} from "./db.js";
+import { checkStorageAvailability } from "./quota.js";
 
 const DEFAULT_CLIP_NAME_REGEX = /^Clip\s+(\d+)$/i;
 
@@ -21,7 +22,7 @@ const DEFAULT_CLIP_NAME_REGEX = /^Clip\s+(\d+)$/i;
  * @returns {boolean}
  */
 export const isDefaultClipName = (name) => {
-  return typeof name === 'string' && DEFAULT_CLIP_NAME_REGEX.test(name.trim());
+  return typeof name === "string" && DEFAULT_CLIP_NAME_REGEX.test(name.trim());
 };
 
 /**
@@ -33,7 +34,7 @@ export const isDefaultClipName = (name) => {
  */
 export const formatDefaultClipName = (clipNumber, totalClips = 1) => {
   const padWidth = Math.max(2, String(Math.max(1, totalClips)).length);
-  return `Clip ${String(clipNumber).padStart(padWidth, '0')}`;
+  return `Clip ${String(clipNumber).padStart(padWidth, "0")}`;
 };
 
 /**
@@ -44,8 +45,10 @@ export const formatDefaultClipName = (clipNumber, totalClips = 1) => {
  */
 const sortProjectClips = (clips = []) => {
   return [...clips].sort((a, b) => {
-    const aHasNum = typeof a.clipNumber === 'number' && Number.isFinite(a.clipNumber);
-    const bHasNum = typeof b.clipNumber === 'number' && Number.isFinite(b.clipNumber);
+    const aHasNum =
+      typeof a.clipNumber === "number" && Number.isFinite(a.clipNumber);
+    const bHasNum =
+      typeof b.clipNumber === "number" && Number.isFinite(b.clipNumber);
     if (aHasNum && bHasNum && a.clipNumber !== b.clipNumber) {
       return a.clipNumber - b.clipNumber;
     }
@@ -92,16 +95,17 @@ const sortProjectClips = (clips = []) => {
  * }>}
  */
 export const saveClip = async (clipData) => {
-  if (!clipData || typeof clipData !== 'object') {
-    throw new Error('Clip data object is required.');
+  if (!clipData || typeof clipData !== "object") {
+    throw new Error("Clip data object is required.");
   }
 
   const { projectId, sourceVideoId, blob } = clipData;
 
-  if (!projectId) throw new Error('Project ID is required to save a clip.');
-  if (!sourceVideoId) throw new Error('Source Video ID is required to save a clip.');
-  if (!blob || typeof blob.size !== 'number') {
-    throw new Error('A valid video Blob is required for the clip.');
+  if (!projectId) throw new Error("Project ID is required to save a clip.");
+  if (!sourceVideoId)
+    throw new Error("Source Video ID is required to save a clip.");
+  if (!blob || typeof blob.size !== "number") {
+    throw new Error("A valid video Blob is required for the clip.");
   }
 
   // Check required storage space (video blob + optional thumbnail)
@@ -109,7 +113,8 @@ export const saveClip = async (clipData) => {
   const availability = await checkStorageAvailability(totalBytes);
   if (!availability.available) {
     throw new Error(
-      availability.message || 'Insufficient browser storage space to store this clip.'
+      availability.message ||
+        "Insufficient browser storage space to store this clip.",
     );
   }
 
@@ -117,12 +122,13 @@ export const saveClip = async (clipData) => {
   const startTime = Number(clipData.startTime) || 0;
   const endTime = Number(clipData.endTime) || 0;
   const duration =
-    typeof clipData.duration === 'number'
+    typeof clipData.duration === "number"
       ? clipData.duration
       : Math.max(0, endTime - startTime);
 
   const rawName =
-    clipData.name?.trim() || `Clip_${Math.round(startTime)}s-${Math.round(endTime)}s`;
+    clipData.name?.trim() ||
+    `Clip_${Math.round(startTime)}s-${Math.round(endTime)}s`;
   const defaultMatch = rawName.match(DEFAULT_CLIP_NAME_REGEX);
   const parsedClipNumber = defaultMatch ? parseInt(defaultMatch[1], 10) : null;
 
@@ -132,11 +138,12 @@ export const saveClip = async (clipData) => {
     sourceVideoId,
     name: rawName,
     clipNumber:
-      typeof clipData.clipNumber === 'number' && Number.isFinite(clipData.clipNumber)
+      typeof clipData.clipNumber === "number" &&
+      Number.isFinite(clipData.clipNumber)
         ? clipData.clipNumber
         : parsedClipNumber,
     isCustomName:
-      typeof clipData.isCustomName === 'boolean'
+      typeof clipData.isCustomName === "boolean"
         ? clipData.isCustomName
         : !Boolean(defaultMatch),
     startTime,
@@ -144,17 +151,20 @@ export const saveClip = async (clipData) => {
     duration,
     blob, // Stored directly as native Blob
     size: blob.size,
-    mimeType: clipData.mimeType || blob.type || 'video/mp4',
+    mimeType: clipData.mimeType || blob.type || "video/mp4",
     thumbnail: clipData.thumbnail instanceof Blob ? clipData.thumbnail : null,
-    status: clipData.status || 'ready',
-    metadata: clipData.metadata && typeof clipData.metadata === 'object' ? clipData.metadata : null,
+    status: clipData.status || "ready",
+    metadata:
+      clipData.metadata && typeof clipData.metadata === "object"
+        ? clipData.metadata
+        : null,
     createdAt: clipData.createdAt || now,
-    updatedAt: now
+    updatedAt: now,
   };
 
   return runTransaction(
     [STORES.CLIPS, STORES.PROJECTS],
-    'readwrite',
+    "readwrite",
     async (_tx, stores) => {
       // 1. Verify project exists
       const projectStore = stores[STORES.PROJECTS];
@@ -170,12 +180,12 @@ export const saveClip = async (clipData) => {
       await promisifyRequest(
         projectStore.put({
           ...project,
-          updatedAt: now
-        })
+          updatedAt: now,
+        }),
       );
 
       return clipRecord;
-    }
+    },
   );
 };
 
@@ -188,7 +198,7 @@ export const saveClip = async (clipData) => {
 export const getClip = async (id) => {
   if (!id) return null;
 
-  return runTransaction(STORES.CLIPS, 'readonly', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readonly", async (_tx, stores) => {
     const clip = await promisifyRequest(stores[STORES.CLIPS].get(id));
     return clip || null;
   });
@@ -203,7 +213,7 @@ export const getClip = async (id) => {
 export const getClipsByProject = async (projectId) => {
   if (!projectId) return [];
 
-  return runTransaction(STORES.CLIPS, 'readonly', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readonly", async (_tx, stores) => {
     const index = stores[STORES.CLIPS].index(INDEXES.CLIPS_BY_PROJECT);
     const clips = await promisifyRequest(index.getAll(projectId));
     return sortProjectClips(clips || []);
@@ -219,9 +229,9 @@ export const getClipsByProject = async (projectId) => {
 export const getClipsCountByProject = async (projectId) => {
   if (!projectId) return 0;
 
-  return runTransaction(STORES.CLIPS, 'readonly', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readonly", async (_tx, stores) => {
     const index = stores[STORES.CLIPS].index(INDEXES.CLIPS_BY_PROJECT);
-    if (typeof index.count === 'function') {
+    if (typeof index.count === "function") {
       return promisifyRequest(index.count(projectId));
     }
     const clips = await promisifyRequest(index.getAll(projectId));
@@ -238,7 +248,7 @@ export const getClipsCountByProject = async (projectId) => {
 export const getClipsBySourceVideo = async (sourceVideoId) => {
   if (!sourceVideoId) return [];
 
-  return runTransaction(STORES.CLIPS, 'readonly', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readonly", async (_tx, stores) => {
     const index = stores[STORES.CLIPS].index(INDEXES.CLIPS_BY_SOURCE_VIDEO);
     const clips = await promisifyRequest(index.getAll(sourceVideoId));
     return sortProjectClips(clips || []);
@@ -253,9 +263,9 @@ export const getClipsBySourceVideo = async (sourceVideoId) => {
  * @returns {Promise<Object>}
  */
 export const updateClip = async (id, updates = {}) => {
-  if (!id) throw new Error('Clip ID is required for update.');
+  if (!id) throw new Error("Clip ID is required for update.");
 
-  return runTransaction(STORES.CLIPS, 'readwrite', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readwrite", async (_tx, stores) => {
     const store = stores[STORES.CLIPS];
     const existing = await promisifyRequest(store.get(id));
 
@@ -270,13 +280,13 @@ export const updateClip = async (id, updates = {}) => {
       projectId: existing.projectId, // Immutable Project ID
       sourceVideoId: existing.sourceVideoId, // Immutable SourceVideo ID
       createdAt: existing.createdAt, // Immutable createdAt
-      updatedAt: new Date().toISOString()
+      updatedAt: new Date().toISOString(),
     };
 
-    if (typeof updates.name === 'string') {
+    if (typeof updates.name === "string") {
       updated.name = updates.name.trim() || existing.name;
       updated.isCustomName =
-        typeof updates.isCustomName === 'boolean' ? updates.isCustomName : true;
+        typeof updates.isCustomName === "boolean" ? updates.isCustomName : true;
     }
 
     // If a new blob is passed, update size accordingly
@@ -300,14 +310,14 @@ export const updateClip = async (id, updates = {}) => {
  * @returns {Promise<{ success: boolean, deletedId: string, remainingClips: Array<Object> }>}
  */
 export const deleteClip = async (id) => {
-  if (!id) throw new Error('Clip ID is required for deletion.');
+  if (!id) throw new Error("Clip ID is required for deletion.");
 
   let targetStorageKey = null;
   let targetProjectId = null;
 
   const result = await runTransaction(
     [STORES.CLIPS, STORES.PROJECTS],
-    'readwrite',
+    "readwrite",
     async (_tx, stores) => {
       const clipStore = stores[STORES.CLIPS];
       const projectStore = stores[STORES.PROJECTS];
@@ -323,7 +333,7 @@ export const deleteClip = async (id) => {
         return {
           success: true,
           deletedId: id,
-          remainingClips: []
+          remainingClips: [],
         };
       }
 
@@ -333,7 +343,7 @@ export const deleteClip = async (id) => {
         (await promisifyRequest(index.getAll(targetClip.projectId))) || [];
 
       const sortedRemaining = sortProjectClips(
-        allProjectClips.filter((clip) => clip.id !== id)
+        allProjectClips.filter((clip) => clip.id !== id),
       );
 
       const totalRemaining = sortedRemaining.length;
@@ -353,7 +363,7 @@ export const deleteClip = async (id) => {
             ...clip,
             clipNumber: nextNumber,
             name: nextName,
-            updatedAt: now
+            updatedAt: now,
           };
 
           await promisifyRequest(clipStore.put(updatedClip));
@@ -363,36 +373,40 @@ export const deleteClip = async (id) => {
         }
       }
 
-      const project = await promisifyRequest(projectStore.get(targetClip.projectId));
+      const project = await promisifyRequest(
+        projectStore.get(targetClip.projectId),
+      );
       if (project) {
         await promisifyRequest(
           projectStore.put({
             ...project,
-            updatedAt: now
-          })
+            updatedAt: now,
+          }),
         );
       }
 
       return {
         success: true,
         deletedId: id,
-        remainingClips: renumberedClips
+        remainingClips: renumberedClips,
       };
-    }
+    },
   );
 
   // Trigger remote cleanup for Cloudflare R2 file and Supabase metadata
-  if (typeof window !== 'undefined' && (targetStorageKey || id)) {
+  if (typeof window !== "undefined" && (targetStorageKey || id)) {
     try {
-      fetch('/api/upload/delete', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      apiFetch("/api/upload/delete", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           clipId: id,
           projectId: targetProjectId,
-          storageKey: targetStorageKey
-        })
-      }).catch((err) => console.warn('[deleteClip] Remote cleanup notice:', err.message));
+          storageKey: targetStorageKey,
+        }),
+      }).catch((err) =>
+        console.warn("[deleteClip] Remote cleanup notice:", err.message),
+      );
     } catch {
       // ignore
     }
@@ -408,9 +422,9 @@ export const deleteClip = async (id) => {
  * @returns {Promise<{ success: boolean, deletedCount: number }>}
  */
 export const deleteClipsByProject = async (projectId) => {
-  if (!projectId) throw new Error('Project ID is required to delete clips.');
+  if (!projectId) throw new Error("Project ID is required to delete clips.");
 
-  return runTransaction(STORES.CLIPS, 'readwrite', async (_tx, stores) => {
+  return runTransaction(STORES.CLIPS, "readwrite", async (_tx, stores) => {
     const clipStore = stores[STORES.CLIPS];
     const index = clipStore.index(INDEXES.CLIPS_BY_PROJECT);
     const clips = (await promisifyRequest(index.getAll(projectId))) || [];
@@ -421,7 +435,7 @@ export const deleteClipsByProject = async (projectId) => {
 
     return {
       success: true,
-      deletedCount: clips.length
+      deletedCount: clips.length,
     };
   });
 };

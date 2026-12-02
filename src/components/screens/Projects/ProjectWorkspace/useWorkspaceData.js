@@ -1,5 +1,7 @@
 'use client';
 
+import { apiFetch } from '@/lib/apiClient';
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   getProject,
@@ -28,12 +30,45 @@ export function useWorkspaceData({ projectId, router }) {
           getClipsByProject(projectId)
         ]);
         if (!isActive()) return;
-        if (!proj) throw new Error('Project not found in local IndexedDB.');
 
-        const primaryVideo = videos?.length > 0 ? videos[0] : null;
-        const existingClips = projectClips || [];
+        let resolvedProject = proj;
+        let primaryVideo = videos?.length > 0 ? videos[0] : null;
+        let existingClips = projectClips || [];
 
-        setProject(proj);
+        if (!resolvedProject) {
+          const [projRes, statusRes] = await Promise.all([
+            apiFetch(`/api/projects/${encodeURIComponent(projectId)}`),
+            apiFetch(`/api/upload/status?projectId=${encodeURIComponent(projectId)}`)
+          ]);
+          const projData = projRes.ok ? await projRes.json().catch(() => ({})) : {};
+          const statusData = statusRes.ok ? await statusRes.json().catch(() => ({})) : {};
+          const cloudClips = statusData.uploadedClips || [];
+          const cloudProj = projData.project || null;
+
+          if (!cloudProj && cloudClips.length === 0) {
+            throw new Error('Project not found in local IndexedDB or cloud storage.');
+          }
+          resolvedProject = {
+            id: projectId,
+            name: cloudProj?.name || `Cloud Project (${projectId.slice(0, 8)})`,
+            description: cloudProj?.description || '',
+            status: cloudProj?.status || 'uploaded',
+            clipDurationSeconds: cloudProj?.clip_duration_seconds || 60,
+            isCloudOnly: true
+          };
+          existingClips = cloudClips.map((c) => ({
+            id: c.id,
+            projectId: c.project_id,
+            name: c.clip_name,
+            size: c.file_size,
+            duration: Number(c.duration || 0),
+            storageKey: c.storage_key,
+            uploadStatus: 'uploaded',
+            r2Uploaded: true
+          }));
+        }
+
+        setProject(resolvedProject);
         setSourceVideo(primaryVideo);
         setClips(existingClips);
         setError(null);

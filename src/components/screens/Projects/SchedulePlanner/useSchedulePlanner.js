@@ -17,7 +17,9 @@ import {
   saveProjectSchedule,
   deleteProjectSchedule,
   uploadSharedThumbnail,
-  getR2PublicUrl
+  getR2PublicUrl,
+  publishEntryNow,
+  manageScheduleAction
 } from '@/services/schedule/scheduleService';
 
 export function useSchedulePlanner({ projectId, clips: externalClips }) {
@@ -36,7 +38,7 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
   const [startTime, setStartTime] = useState(getDefaultStartTime());
   const [selectedPreset, setSelectedPreset] = useState('6h');
   const [intervalValue, setIntervalValue] = useState(6); const [intervalUnit, setIntervalUnit] = useState('hours');
-  const [caption, setCaption] = useState('');
+  const [caption, setCaption] = useState('Part {{clip_no}} / Part 10 - {{project name}}');
   const [thumbnailFile, setThumbnailFile] = useState(null); const [thumbnailPreviewUrl, setThumbnailPreviewUrl] = useState(null);
   const [thumbnailStorageKey, setThumbnailStorageKey] = useState(null); const [thumbnailMetadata, setThumbnailMetadata] = useState(null);
 
@@ -81,6 +83,8 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
           if (s.thumbnail_storage_key) setThumbnailPreviewUrl(getR2PublicUrl(s.thumbnail_storage_key));
           const match = INTERVAL_PRESETS.find((p) => p.value === s.interval_value && p.unit === s.interval_unit);
           setSelectedPreset(match ? match.id : 'custom');
+        } else if (proj?.name) {
+          setCaption(`Part {{clip_no}} / Part 10 - ${proj.name}`);
         }
       } catch (err) {
         if (isMounted) setError(err.message || 'Failed to load project schedule.');
@@ -184,6 +188,69 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
     }
   };
 
+  const refreshSchedule = useCallback(async () => {
+    if (!projectId) return;
+    const existing = await getProjectSchedule(projectId);
+    if (existing?.schedule) {
+      setSavedSchedule(existing.schedule);
+      setSavedEntries(existing.entries || []);
+    }
+  }, [projectId]);
+
+  const handleTogglePauseSchedule = async () => {
+    if (!savedSchedule) return false;
+    const action = savedSchedule.status === 'paused' ? 'resume' : 'pause';
+    setIsSaving(true);
+    setError(null);
+    try {
+      const res = await manageScheduleAction({ action, projectId });
+      if (res.schedule) setSavedSchedule(res.schedule);
+      return true;
+    } catch (err) {
+      setError(err.message || `Failed to ${action} schedule.`);
+      return false;
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handlePublishNow = async (entryId) => {
+    setError(null);
+    try {
+      await publishEntryNow(entryId);
+      await refreshSchedule();
+      return { success: true };
+    } catch (err) {
+      await refreshSchedule();
+      setError(err.message || 'Immediate publishing failed.');
+      return { success: false, error: err.message };
+    }
+  };
+
+  const handleRetryEntry = async (entryId) => {
+    setError(null);
+    try {
+      await manageScheduleAction({ action: 'retry_entry', entryId });
+      await refreshSchedule();
+      return true;
+    } catch (err) {
+      setError(err.message || 'Failed to retry entry.');
+      return false;
+    }
+  };
+
+  const handleCancelEntry = async (entryId) => {
+    setError(null);
+    try {
+      await manageScheduleAction({ action: 'cancel_entry', entryId });
+      await refreshSchedule();
+      return true;
+    } catch (err) {
+      setError(err.message || 'Failed to cancel entry.');
+      return false;
+    }
+  };
+
   return {
     project, uploadedClips, loading, isSaving, saveStatus, error, setError,
     viewMode, setViewMode, savedSchedule, savedEntries,
@@ -193,6 +260,7 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
     caption, setCaption, thumbnailFile, thumbnailPreviewUrl, thumbnailStorageKey, thumbnailMetadata,
     handleSelectThumbnail, handleRemoveThumbnail,
     calculatedEntries, summary, minStartDate, timezone,
-    handleSaveSchedule, handleDeleteSchedule
+    handleSaveSchedule, handleDeleteSchedule,
+    refreshSchedule, handleTogglePauseSchedule, handlePublishNow, handleRetryEntry, handleCancelEntry
   };
 }

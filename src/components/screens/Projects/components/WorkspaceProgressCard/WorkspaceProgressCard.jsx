@@ -17,6 +17,10 @@ export default function WorkspaceProgressCard({
   uploadError = null,
   isUploading = false,
   onRetryFailed,
+  onPauseUpload,
+  onResumeUpload,
+  cleanupFailed = false,
+  onRetryCleanup,
   onProceedToSchedule
 }) {
   if (mode === 'generating' && progressState) {
@@ -79,6 +83,10 @@ export default function WorkspaceProgressCard({
               ? 'Upload complete'
               : isFailed
               ? 'Upload failed'
+              : uploadPhase === 'paused'
+              ? 'Upload paused'
+              : uploadPhase === 'interrupted'
+              ? 'Upload interrupted'
               : uploadPhase === 'retrying'
               ? 'Retrying failed clips'
               : 'Uploading clips to Cloudflare R2'}
@@ -110,17 +118,35 @@ export default function WorkspaceProgressCard({
       <div className={styles.progressFooter}>
         <span className={styles.progressStatus}>
           {isCompleted
-            ? `${completedCount} of ${totalClips} clips uploaded to Cloudflare R2 and saved to Supabase.`
+            ? cleanupFailed
+              ? uploadError || 'All clips uploaded, but local IndexedDB cleanup failed.'
+              : `${completedCount} of ${totalClips} clips uploaded to Cloudflare R2 and saved to Supabase.`
             : isFailed
             ? uploadError || `${failedCount} clip${failedCount === 1 ? '' : 's'} failed to upload.`
+            : uploadPhase === 'paused'
+            ? 'Upload paused. Click Resume Upload to continue from where you left off.'
+            : uploadPhase === 'interrupted'
+            ? 'Previous upload was interrupted. Click Resume Upload to verify and continue.'
             : activeNames
             ? `Uploading ${activeNames}...`
             : 'Preparing clip uploads...'}
         </span>
 
-        {isFailed ? (
+        {isUploading && onPauseUpload ? (
+          <button type="button" className={styles.retryUploadBtn} onClick={onPauseUpload}>
+            Pause Upload
+          </button>
+        ) : (uploadPhase === 'paused' || uploadPhase === 'interrupted') && onResumeUpload ? (
+          <button type="button" className={styles.scheduleContinueBtn} onClick={onResumeUpload}>
+            Resume Upload →
+          </button>
+        ) : isFailed ? (
           <button type="button" className={styles.retryUploadBtn} disabled={isUploading} onClick={onRetryFailed}>
             Retry Failed Clips ({failedCount || totalClips - completedCount})
+          </button>
+        ) : isCompleted && cleanupFailed && onRetryCleanup ? (
+          <button type="button" className={styles.retryUploadBtn} onClick={onRetryCleanup}>
+            Retry Cleanup
           </button>
         ) : isCompleted ? (
           <button

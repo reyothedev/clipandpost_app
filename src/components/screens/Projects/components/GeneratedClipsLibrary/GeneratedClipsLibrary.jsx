@@ -15,7 +15,10 @@ export default function GeneratedClipsLibrary({
   clipUploadStates = {},
   isUploading = false,
   scheduleEntries = [],
-  sharedCaption = ''
+  sharedCaption = '',
+  onPublishNow,
+  onRetryEntry,
+  onCancelEntry
 }) {
   const [playingClipId, setPlayingClipId] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -106,7 +109,7 @@ export default function GeneratedClipsLibrary({
             const isDeleting = deletingId === clip.id;
             const uploadState = clipUploadStates[clip.id];
             const scheduleEntry =
-              scheduleEntries.find((e) => e.clipId === clip.id) || scheduleEntries[index];
+              scheduleEntries.find((e) => (e.clip_id || e.clipId) === clip.id) || scheduleEntries[index];
 
             return (
               <WorkspaceClipCard
@@ -125,6 +128,9 @@ export default function GeneratedClipsLibrary({
                 uploadPhase={uploadPhase}
                 scheduleEntry={scheduleEntry}
                 sharedCaption={sharedCaption}
+                onPublishNow={onPublishNow}
+                onRetryEntry={onRetryEntry}
+                onCancelEntry={onCancelEntry}
               />
             );
           })}

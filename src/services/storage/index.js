@@ -35,7 +35,8 @@ export {
   getAllProjects,
   getHydratedProjects,
   updateProject,
-  deleteProject
+  deleteProject,
+  cleanupLocalProjectData
 } from './projectStore.js';
 
 // Source Video Store Methods
@@ -78,6 +79,7 @@ const storageService = {
   getHydratedProjects: projectStore.getHydratedProjects,
   updateProject: projectStore.updateProject,
   deleteProject: projectStore.deleteProject,
+  cleanupLocalProjectData: projectStore.cleanupLocalProjectData,
 
   // Source Videos
   saveSourceVideo: sourceVideoStore.saveSourceVideo,

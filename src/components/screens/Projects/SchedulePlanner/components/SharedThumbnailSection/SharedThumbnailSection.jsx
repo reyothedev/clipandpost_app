@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import styles from './SharedThumbnailSection.module.scss';
 import { formatBytes } from '@/services/storage';
+import ReelCoverSafeZoneOverlay from './ReelCoverSafeZoneOverlay';
 
 const MAX_THUMBNAIL_BYTES = 10 * 1024 * 1024; // 10MB
 const ACCEPTED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
@@ -18,6 +19,7 @@ export default function SharedThumbnailSection({
 }) {
   const fileInputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [showSafeZone, setShowSafeZone] = useState(true);
   const [error, setError] = useState(null);
 
   const handleFile = (file) => {
@@ -95,42 +97,76 @@ export default function SharedThumbnailSection({
           <span className={styles.dropSubtitle}>JPEG, PNG, or WebP • Up to 10MB • Stored in Cloudflare R2</span>
         </div>
       ) : (
-        <div className={styles.previewCard}>
-          <div className={styles.previewThumbBox}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={thumbnailPreviewUrl || '/placeholder.png'}
-              alt="Shared cover preview"
-              className={styles.previewThumbImg}
-            />
+        <>
+          <div className={styles.previewCard}>
+            <div className={styles.previewThumbBox}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={thumbnailPreviewUrl || '/placeholder.png'}
+                alt="Shared cover preview"
+                className={styles.previewThumbImg}
+              />
+              {showSafeZone && <ReelCoverSafeZoneOverlay />}
+            </div>
+
+             <div className={styles.previewActions}>
+              <button
+                type="button"
+                className={`${styles.actionBtn} ${showSafeZone ? styles.actionBtnActive : ''}`}
+                onClick={() => setShowSafeZone((prev) => !prev)}
+                aria-pressed={showSafeZone}
+              >
+                {showSafeZone ? 'Hide Guide' : 'Safe-Zone Guide'}
+              </button>
+              <button
+                type="button"
+                className={styles.actionBtn}
+                disabled={disabled}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                Replace
+              </button>
+              <button
+                type="button"
+                className={styles.removeBtn}
+                disabled={disabled}
+                onClick={onRemove}
+              >
+                Remove
+              </button>
+            </div>
+
+            <div className={styles.previewMeta}>
+              <span className={styles.previewFileName}>{fileName}</span>
+              {fileSize > 0 && (
+                <span className={styles.previewFileSize}>{formatBytes(fileSize)}</span>
+              )}
+            </div>
+
+           
           </div>
 
-          <div className={styles.previewMeta}>
-            <span className={styles.previewFileName}>{fileName}</span>
-            {fileSize > 0 && (
-              <span className={styles.previewFileSize}>{formatBytes(fileSize)}</span>
-            )}
-          </div>
-
-          <div className={styles.previewActions}>
-            <button
-              type="button"
-              className={styles.actionBtn}
-              disabled={disabled}
-              onClick={() => fileInputRef.current?.click()}
-            >
-              Replace
-            </button>
-            <button
-              type="button"
-              className={styles.removeBtn}
-              disabled={disabled}
-              onClick={onRemove}
-            >
-              Remove
-            </button>
-          </div>
-        </div>
+          {showSafeZone && (
+            <div className={styles.safeZoneLegend}>
+              <span className={styles.legendItem}>
+                <i className={`${styles.legendSwatch} ${styles.swatchYellow}`} />
+                Reels Tab only (top/bottom 240px)
+              </span>
+              <span className={styles.legendItem}>
+                <i className={`${styles.legendSwatch} ${styles.swatchRed}`} />
+                Avoid text
+              </span>
+              <span className={styles.legendItem}>
+                <i className={`${styles.legendSwatch} ${styles.swatchDark}`} />
+                Reel icon
+              </span>
+              <span className={styles.legendItem}>
+                <i className={`${styles.legendSwatch} ${styles.swatchWhite}`} />
+                Feed safe zone (1080×1440)
+              </span>
+            </div>
+          )}
+        </>
       )}
     </section>
   );

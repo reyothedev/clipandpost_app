@@ -17,6 +17,55 @@
   margin: 0;
 }
 
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-sm;
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.overviewCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-sm $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.overviewLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.overviewValue {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $navy-base;
+}
+
+.overviewValueSmall {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $navy-base;
+  line-height: 1.4;
+}
+
+.valueSuccess {
+  color: $status-success;
+}
+
+.valueError {
+  color: $status-error;
+}
+
 .schedulesList {
   display: flex;
   flex-direction: column;

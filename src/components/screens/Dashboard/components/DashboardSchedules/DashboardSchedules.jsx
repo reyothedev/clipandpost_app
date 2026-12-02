@@ -16,11 +16,58 @@ export default function DashboardSchedules({
     return map;
   }, [projects]);
 
+  const overview = React.useMemo(() => {
+    let totalScheduled = 0;
+    let totalPublished = 0;
+    let totalFailed = 0;
+    let nextTs = null;
+
+    schedules.forEach((s) => {
+      totalScheduled += s.clipCount || 0;
+      totalPublished += s.publishedCount || 0;
+      totalFailed += s.failedCount || 0;
+
+      if (s.status === 'scheduled' && s.nextPlannedAt) {
+        const ts = new Date(s.nextPlannedAt).getTime();
+        if (!Number.isNaN(ts) && (nextTs === null || ts < nextTs)) {
+          nextTs = ts;
+        }
+      }
+    });
+
+    const nextPostLabel = nextTs
+      ? `${formatDisplayDate(new Date(nextTs).toISOString())} at ${formatDisplayTime(new Date(nextTs).toISOString())}`
+      : 'None queued';
+
+    return { totalScheduled, totalPublished, totalFailed, nextPostLabel };
+  }, [schedules]);
+
   return (
     <section className={styles.section} aria-label="Publishing Schedules">
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>Publishing Schedules</h2>
       </div>
+
+      {!loading && (
+        <div className={styles.overviewGrid}>
+          <div className={styles.overviewCard}>
+            <span className={styles.overviewLabel}>Total Scheduled Posts</span>
+            <span className={styles.overviewValue}>{overview.totalScheduled}</span>
+          </div>
+          <div className={styles.overviewCard}>
+            <span className={styles.overviewLabel}>Successfully Published</span>
+            <span className={`${styles.overviewValue} ${styles.valueSuccess}`}>{overview.totalPublished}</span>
+          </div>
+          <div className={styles.overviewCard}>
+            <span className={styles.overviewLabel}>Failed Posts</span>
+            <span className={`${styles.overviewValue} ${overview.totalFailed > 0 ? styles.valueError : ''}`}>{overview.totalFailed}</span>
+          </div>
+          <div className={styles.overviewCard}>
+            <span className={styles.overviewLabel}>Next Scheduled Post</span>
+            <span className={styles.overviewValueSmall}>{overview.nextPostLabel}</span>
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <div className={styles.emptyCard}>

@@ -5,6 +5,7 @@
 
 import { directUploadBlobToR2 } from '../upload/uploadManager.js';
 import { updateProject } from '../storage/index.js';
+import { apiFetch } from '@/lib/apiClient';
 
 /**
  * Uploads a shared thumbnail image directly to Cloudflare R2 via presigned URL.
@@ -24,7 +25,7 @@ export const uploadSharedThumbnail = async ({ projectId, file, onProgress }) => 
   const mimeType = file.type || 'image/jpeg';
 
   // 1. Request presigned URL from backend
-  const presignRes = await fetch('/api/upload/presign', {
+  const presignRes = await apiFetch('/api/upload/presign', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -79,7 +80,7 @@ export const getProjectSchedule = async (projectId) => {
   if (!projectId) return { schedule: null, entries: [] };
 
   try {
-    const res = await fetch(`/api/schedule?projectId=${encodeURIComponent(projectId)}`);
+    const res = await apiFetch(`/api/schedule?projectId=${encodeURIComponent(projectId)}`);
     const data = await res.json();
     if (!res.ok || !data.success) {
       return { schedule: null, entries: [] };
@@ -105,7 +106,7 @@ export const getProjectSchedule = async (projectId) => {
  * @returns {Promise<{ success: boolean, schedule: Object, entries: Array<Object> }>}
  */
 export const saveProjectSchedule = async ({ schedule, entries }) => {
-  const res = await fetch('/api/schedule', {
+  const res = await apiFetch('/api/schedule', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ schedule, entries })
@@ -137,7 +138,7 @@ export const saveProjectSchedule = async ({ schedule, entries }) => {
  * @returns {Promise<{ success: boolean }>}
  */
 export const deleteProjectSchedule = async (projectId) => {
-  const res = await fetch(`/api/schedule?projectId=${encodeURIComponent(projectId)}`, {
+  const res = await apiFetch(`/api/schedule?projectId=${encodeURIComponent(projectId)}`, {
     method: 'DELETE'
   });
 
@@ -165,7 +166,7 @@ export const deleteProjectSchedule = async (projectId) => {
  */
 export const getAllSchedules = async () => {
   try {
-    const res = await fetch('/api/schedules');
+    const res = await apiFetch('/api/schedules');
     const data = await res.json();
     if (!res.ok || !data.success) return [];
     return data.schedules || [];
@@ -173,4 +174,42 @@ export const getAllSchedules = async () => {
     console.warn('[getAllSchedules] Error fetching all schedules:', err.message);
     return [];
   }
+};
+
+/**
+ * Triggers immediate publishing of a single scheduled entry.
+ *
+ * @param {string} entryId
+ * @returns {Promise<{ success: boolean, status?: string, mediaId?: string, permalink?: string }>}
+ */
+export const publishEntryNow = async (entryId) => {
+  const res = await apiFetch('/api/publish/now', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ entryId })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || 'Immediate publishing failed.');
+  }
+  return data;
+};
+
+/**
+ * Performs schedule/entry management actions: pause, resume, cancel_entry, retry_entry.
+ *
+ * @param {{ action: 'pause'|'resume'|'cancel_entry'|'retry_entry', projectId?: string, entryId?: string }} params
+ * @returns {Promise<Object>}
+ */
+export const manageScheduleAction = async ({ action, projectId, entryId }) => {
+  const res = await apiFetch('/api/schedule/manage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, projectId, entryId })
+  });
+  const data = await res.json();
+  if (!res.ok || !data.success) {
+    throw new Error(data.error || `Action "${action}" failed.`);
+  }
+  return data;
 };

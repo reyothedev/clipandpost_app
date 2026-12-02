@@ -13,6 +13,8 @@ export default function ReadonlyScheduleDetails({
   thumbnailPreviewUrl,
   onEdit,
   onDelete,
+  onTogglePause,
+  isManaging = false,
   totalClips = 0
 }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -30,6 +32,18 @@ export default function ReadonlyScheduleDetails({
       : `Every ${schedule?.interval_value || 6} hours`;
 
   const coverUrl = thumbnailPreviewUrl || getR2PublicUrl(schedule?.thumbnail_storage_key);
+  const scheduleStatus = schedule?.status || 'scheduled';
+  const isPaused = scheduleStatus === 'paused';
+  const canTogglePause = scheduleStatus === 'scheduled' || scheduleStatus === 'paused';
+
+  const statusLabel =
+    isPaused
+      ? '⏸ Paused'
+      : scheduleStatus === 'completed'
+      ? '✓ Completed'
+      : scheduleStatus === 'cancelled'
+      ? '✕ Cancelled'
+      : '✓ Active Schedule';
 
   const handleDeleteClick = () => {
     if (!confirmDelete) {
@@ -45,10 +59,21 @@ export default function ReadonlyScheduleDetails({
       <div className={styles.topBar}>
         <div className={styles.titleArea}>
           <h3 className={styles.title}>Publishing Schedule</h3>
-          <span className={styles.badge}>✓ Scheduled in Supabase</span>
+          <span className={styles.badge}>{statusLabel}</span>
         </div>
 
         <div className={styles.actionButtons}>
+          {canTogglePause && onTogglePause && (
+            <button
+              type="button"
+              className={styles.editBtn}
+              disabled={isManaging}
+              onClick={onTogglePause}
+            >
+              {isPaused ? 'Resume Schedule' : 'Pause Schedule'}
+            </button>
+          )}
+
           <button type="button" className={styles.editBtn} onClick={onEdit}>
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
               <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />

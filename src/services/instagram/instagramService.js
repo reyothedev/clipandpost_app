@@ -3,13 +3,15 @@
  * Interacts with /api/instagram endpoints for account status, OAuth connection, and disconnection.
  */
 
+import { apiFetch } from '@/lib/apiClient';
+
 /**
  * Checks the status of the connected Instagram account.
  * @returns {Promise<{ configured: boolean, connected: boolean, account: Object | null, message?: string }>}
  */
 export const getConnectedAccount = async () => {
   try {
-    const res = await fetch('/api/instagram/account', {
+    const res = await apiFetch('/api/instagram/account', {
       method: 'GET',
       headers: { 'Cache-Control': 'no-cache' }
     });
@@ -43,7 +45,7 @@ export const getConnectedAccount = async () => {
  */
 export const initiateInstagramConnect = async () => {
   try {
-    const res = await fetch('/api/instagram/connect?json=true', {
+    const res = await apiFetch('/api/instagram/connect?json=true', {
       method: 'GET'
     });
 
@@ -73,7 +75,7 @@ export const initiateInstagramConnect = async () => {
  */
 export const disconnectAccount = async (instagramUserId = null) => {
   try {
-    const res = await fetch('/api/instagram/disconnect', {
+    const res = await apiFetch('/api/instagram/disconnect', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ instagramUserId })

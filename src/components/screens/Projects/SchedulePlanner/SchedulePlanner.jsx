@@ -110,6 +110,7 @@ export default function SchedulePlanner({ projectId }) {
             entries={sp.calculatedEntries}
             sharedThumbnailUrl={sp.thumbnailPreviewUrl}
             caption={sp.caption}
+            projectName={sp.project?.name || ''}
           />
 
           <div className={styles.actionBar}>

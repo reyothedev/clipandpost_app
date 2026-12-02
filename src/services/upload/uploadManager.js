@@ -1,3 +1,4 @@
+import { apiFetch } from "@/lib/apiClient";
 /**
  * ClipAndPost — Block 5: Upload Manager Service
  * Handles browser-direct video clip uploads to Cloudflare R2 via presigned PUT URLs,
@@ -5,7 +6,7 @@
  * and persists metadata to Supabase upon successful upload.
  */
 
-import { updateClip } from '../storage/index.js';
+import { updateClip } from "../storage/index.js";
 
 export const MAX_CONCURRENT_UPLOADS = 2;
 
@@ -23,18 +24,18 @@ export const MAX_CONCURRENT_UPLOADS = 2;
 export const directUploadBlobToR2 = (
   uploadUrl,
   blob,
-  mimeType = 'video/mp4',
+  mimeType = "video/mp4",
   onProgress,
-  signal
+  signal,
 ) => {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
-      return reject(new Error('Upload was aborted before starting.'));
+      return reject(new Error("Upload was aborted before starting."));
     }
 
     const xhr = new XMLHttpRequest();
-    xhr.open('PUT', uploadUrl, true);
-    xhr.setRequestHeader('Content-Type', mimeType || 'video/mp4');
+    xhr.open("PUT", uploadUrl, true);
+    xhr.setRequestHeader("Content-Type", mimeType || "video/mp4");
 
     if (xhr.upload && onProgress) {
       xhr.upload.onprogress = (event) => {
@@ -51,11 +52,12 @@ export const directUploadBlobToR2 = (
       if (xhr.status >= 200 && xhr.status < 300) {
         resolve();
       } else {
-        const errorText = xhr.responseText || xhr.statusText || 'Upload failed.';
+        const errorText =
+          xhr.responseText || xhr.statusText || "Upload failed.";
         let detailedError = `Storage server rejected upload with status ${xhr.status}.`;
-        if (errorText.includes('NoSuchBucket') || xhr.status === 404) {
+        if (errorText.includes("NoSuchBucket") || xhr.status === 404) {
           detailedError = `Cloudflare R2 bucket does not exist or URL is invalid (HTTP ${xhr.status}). Please check your R2 bucket configuration.`;
-        } else if (errorText.includes('AccessDenied') || xhr.status === 403) {
+        } else if (errorText.includes("AccessDenied") || xhr.status === 403) {
           detailedError = `Access denied by Cloudflare R2 (HTTP 403). Please verify R2 token permissions.`;
         }
         reject(new Error(detailedError));
@@ -65,19 +67,23 @@ export const directUploadBlobToR2 = (
     xhr.onerror = () => {
       reject(
         new Error(
-          'Network or CORS error during upload to Cloudflare R2. Please check your internet connection and ensure CORS is enabled on your R2 bucket.'
-        )
+          "Network or CORS error during upload to Cloudflare R2. Please check your internet connection and ensure CORS is enabled on your R2 bucket.",
+        ),
       );
     };
 
     xhr.ontimeout = () => {
-      reject(new Error('Upload request timed out. Please check your connection and retry.'));
+      reject(
+        new Error(
+          "Upload request timed out. Please check your connection and retry.",
+        ),
+      );
     };
 
     if (signal) {
-      signal.addEventListener('abort', () => {
+      signal.addEventListener("abort", () => {
         xhr.abort();
-        reject(new Error('Upload cancelled.'));
+        reject(new Error("Upload cancelled."));
       });
     }
 
@@ -110,20 +116,20 @@ export const requestPresignedUrl = async ({
   clipId,
   clipName,
   fileSize,
-  mimeType
+  mimeType,
 }) => {
-  const response = await fetch('/api/upload/presign', {
-    method: 'POST',
+  const response = await apiFetch("/api/upload/presign", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json'
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       projectId,
       clipId,
       clipName,
       fileSize,
-      mimeType: mimeType || 'video/mp4'
-    })
+      mimeType: mimeType || "video/mp4",
+    }),
   });
 
   const data = await response.json();
@@ -131,7 +137,7 @@ export const requestPresignedUrl = async ({
   if (!response.ok || !data.success || !data.uploadUrl) {
     throw new Error(
       data.error ||
-        `Failed to request presigned upload URL (HTTP ${response.status}).`
+        `Failed to request presigned upload URL (HTTP ${response.status}).`,
     );
   }
 
@@ -153,12 +159,12 @@ export const requestPresignedUrl = async ({
  * @returns {Promise<Object>}
  */
 export const notifyUploadComplete = async (metadata) => {
-  const response = await fetch('/api/upload/complete', {
-    method: 'POST',
+  const response = await apiFetch("/api/upload/complete", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json'
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(metadata)
+    body: JSON.stringify(metadata),
   });
 
   const data = await response.json();
@@ -166,7 +172,7 @@ export const notifyUploadComplete = async (metadata) => {
   if (!response.ok || !data.success) {
     throw new Error(
       data.error ||
-        `Failed to persist clip metadata in Supabase (HTTP ${response.status}).`
+        `Failed to persist clip metadata in Supabase (HTTP ${response.status}).`,
     );
   }
 
@@ -190,7 +196,9 @@ export const uploadSingleClip = async (clip, options = {}) => {
   const { onProgress, signal, skipR2Upload = false } = options;
 
   if (!clip.blob || !(clip.blob instanceof Blob)) {
-    throw new Error(`Clip ${clip.name || clip.id} does not have a valid video Blob in IndexedDB.`);
+    throw new Error(
+      `Clip ${clip.name || clip.id} does not have a valid video Blob in IndexedDB.`,
+    );
   }
 
   let storageKey = clip.storageKey;
@@ -202,7 +210,7 @@ export const uploadSingleClip = async (clip, options = {}) => {
       clipId: clip.id,
       clipName: clip.name,
       fileSize: clip.size || clip.blob.size,
-      mimeType: clip.mimeType || clip.blob.type || 'video/mp4'
+      mimeType: clip.mimeType || clip.blob.type || "video/mp4",
     });
 
     storageKey = presignData.storageKey;
@@ -212,12 +220,12 @@ export const uploadSingleClip = async (clip, options = {}) => {
     await directUploadBlobToR2(
       uploadUrl,
       clip.blob,
-      clip.mimeType || clip.blob.type || 'video/mp4',
+      clip.mimeType || clip.blob.type || "video/mp4",
       (loaded, total) => {
         const percent = Math.min(99, Math.round((loaded / total) * 100));
         onProgress?.(percent, loaded);
       },
-      signal
+      signal,
     );
   } else {
     // Already verified on R2 in current session, fast forward progress to 100%
@@ -232,28 +240,31 @@ export const uploadSingleClip = async (clip, options = {}) => {
     storageKey,
     fileSize: clip.size || clip.blob.size,
     duration: clip.duration || 0,
-    mimeType: clip.mimeType || clip.blob.type || 'video/mp4'
+    mimeType: clip.mimeType || clip.blob.type || "video/mp4",
   });
 
   // Step 4: Persist uploaded state to local IndexedDB
   try {
     await updateClip(clip.id, {
-      uploadStatus: 'uploaded',
+      uploadStatus: "uploaded",
       storageKey,
       r2Uploaded: true,
       supabaseSaved: true,
       lastError: null,
-      uploadedAt: new Date().toISOString()
+      uploadedAt: new Date().toISOString(),
     });
   } catch (idbErr) {
-    console.warn('[uploadSingleClip] Could not sync upload status to IndexedDB:', idbErr.message);
+    console.warn(
+      "[uploadSingleClip] Could not sync upload status to IndexedDB:",
+      idbErr.message,
+    );
   }
 
   onProgress?.(100, clip.size || clip.blob.size);
 
   return {
     storageKey,
-    clip: savedRecord
+    clip: savedRecord,
   };
 };
 
@@ -267,7 +278,7 @@ export const uploadSingleClip = async (clip, options = {}) => {
  */
 export const runWithConcurrencyLimit = async (
   tasks,
-  concurrency = MAX_CONCURRENT_UPLOADS
+  concurrency = MAX_CONCURRENT_UPLOADS,
 ) => {
   const results = new Array(tasks.length);
   let currentIndex = 0;
@@ -278,9 +289,9 @@ export const runWithConcurrencyLimit = async (
       const task = tasks[index];
       try {
         const value = await task();
-        results[index] = { status: 'fulfilled', value };
+        results[index] = { status: "fulfilled", value };
       } catch (reason) {
-        results[index] = { status: 'rejected', reason };
+        results[index] = { status: "rejected", reason };
       }
     }
   };

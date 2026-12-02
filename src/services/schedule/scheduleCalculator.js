@@ -300,3 +300,23 @@ export const getScheduleSummary = ({
     thumbnailStatus
   };
 };
+
+/**
+ * Resolves template variables in a caption string.
+ * Supports `{{clip_no}}` and `{{project name}}` / `{{project_name}}`.
+ *
+ * @param {string} template
+ * @param {{ clipNo?: number|string, projectName?: string }} [vars]
+ * @returns {string}
+ */
+export const resolveCaptionTemplate = (template, { clipNo, projectName } = {}) => {
+  if (!template) return '';
+  let result = String(template);
+  if (clipNo !== undefined && clipNo !== null) {
+    result = result.replace(/\{\{\s*clip_no\s*\}\}/gi, String(clipNo));
+  }
+  if (projectName !== undefined && projectName !== null) {
+    result = result.replace(/\{\{\s*project[\s_]+name\s*\}\}/gi, String(projectName));
+  }
+  return result;
+};

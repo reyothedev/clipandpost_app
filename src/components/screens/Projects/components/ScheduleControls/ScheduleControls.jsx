@@ -30,6 +30,8 @@ export default function ScheduleControls({ planner, totalClips = 0 }) {
           thumbnailPreviewUrl={planner.thumbnailPreviewUrl}
           onEdit={() => setIsEditing(true)}
           onDelete={planner.handleDeleteSchedule}
+          onTogglePause={planner.handleTogglePauseSchedule}
+          isManaging={planner.isSaving}
           totalClips={totalClips}
         />
       </section>

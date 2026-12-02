@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './WorkspaceClipCard.module.scss';
 import InlineVideo from './InlineVideo';
 import ThumbnailImage from '../ThumbnailImage/ThumbnailImage';
 import { formatDuration } from '@/services/video/metadata';
 import { formatBytes } from '@/services/storage';
-import { formatEntryDateTime } from '@/services/schedule/scheduleCalculator';
+import { formatEntryDateTime, resolveCaptionTemplate } from '@/services/schedule/scheduleCalculator';
 
 export default function WorkspaceClipCard({
   clip,
@@ -20,8 +20,14 @@ export default function WorkspaceClipCard({
   uploadState,
   uploadPhase,
   scheduleEntry,
-  sharedCaption
+  sharedCaption,
+  onPublishNow,
+  onRetryEntry,
+  onCancelEntry
 }) {
+  const [confirmPublish, setConfirmPublish] = useState(false);
+  const [isPublishingNow, setIsPublishingNow] = useState(false);
+  const [isManagingEntry, setIsManagingEntry] = useState(false);
   const uploadStatus = uploadState?.status || 'ready';
   const statusClass =
     uploadStatus === 'uploaded'
@@ -98,6 +104,10 @@ export default function WorkspaceClipCard({
                   ? '✓ Uploaded'
                   : uploadStatus === 'uploading'
                   ? `Uploading ${uploadState?.progress ?? 0}%`
+                  : uploadStatus === 'paused'
+                  ? '⏸ Paused'
+                  : uploadStatus === 'interrupted'
+                  ? '⚠ Interrupted'
                   : uploadStatus === 'failed'
                   ? '✕ Upload failed'
                   : 'Waiting to upload'}
@@ -123,25 +133,164 @@ export default function WorkspaceClipCard({
           </div>
         ) : null}
 
-        {scheduleEntry ? (
-          <div className={styles.scheduleBox}>
-            <div className={styles.scheduleTimeRow}>
-              <span className={styles.scheduleIcon}>📅</span>
-              <span>{formatEntryDateTime(scheduleEntry)}</span>
-            </div>
-            <div className={styles.scheduleMetaRow}>
-              <span className={styles.intervalText}>
-                {scheduleEntry.intervalFromPrevious || 'First Post'}
-              </span>
-              <span className={styles.statusPill}>● Scheduled</span>
-            </div>
-            {sharedCaption ? (
-              <div className={styles.captionPreview} title={sharedCaption}>
-                📝 {sharedCaption.length > 55 ? `${sharedCaption.slice(0, 55)}...` : sharedCaption}
+        {scheduleEntry ? (() => {
+          const entryStatus = scheduleEntry.status || 'scheduled';
+          const hasSavedId = Boolean(scheduleEntry.id && !String(scheduleEntry.id).startsWith('calc_'));
+          const isEligiblePublish =
+            hasSavedId && ['pending', 'scheduled', 'failed', 'retrying'].includes(entryStatus);
+          const isEligibleCancel =
+            hasSavedId && ['pending', 'scheduled', 'retrying'].includes(entryStatus);
+          const resolvedCaption = resolveCaptionTemplate(sharedCaption, {
+            clipNo: scheduleEntry.sequence || scheduleEntry.sequenceNumber || clipIndex + 1
+          });
+
+          const statusText =
+            entryStatus === 'published'
+              ? '✓ Published'
+              : entryStatus === 'processing'
+              ? '⟳ Publishing...'
+              : entryStatus === 'retrying'
+              ? '↻ Retrying'
+              : entryStatus === 'failed'
+              ? '✕ Failed'
+              : entryStatus === 'cancelled'
+              ? '⊘ Cancelled'
+              : '● Scheduled';
+
+          const statusPillClass =
+            entryStatus === 'published'
+              ? styles.statusPublished
+              : entryStatus === 'failed'
+              ? styles.statusFailed
+              : entryStatus === 'processing' || entryStatus === 'retrying'
+              ? styles.statusProcessing
+              : entryStatus === 'cancelled'
+              ? styles.statusCancelled
+              : '';
+
+          return (
+            <div className={styles.scheduleBox}>
+              <div className={styles.scheduleTimeRow}>
+                <span className={styles.scheduleIcon}>📅</span>
+                <span>{formatEntryDateTime(scheduleEntry)}</span>
               </div>
-            ) : null}
-          </div>
-        ) : null}
+              <div className={styles.scheduleMetaRow}>
+                <span className={styles.intervalText}>
+                  {scheduleEntry.intervalFromPrevious || `Post #${scheduleEntry.sequence || scheduleEntry.sequenceNumber || clipIndex + 1}`}
+                </span>
+                <span className={`${styles.statusPill} ${statusPillClass}`}>{statusText}</span>
+              </div>
+
+              {entryStatus === 'published' && scheduleEntry.published_at ? (
+                <div className={styles.publishedMeta}>
+                  <span>Published: {new Date(scheduleEntry.published_at).toLocaleString()}</span>
+                  {scheduleEntry.instagram_permalink ? (
+                    <a
+                      href={scheduleEntry.instagram_permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.permalinkLink}
+                    >
+                      View on Instagram ↗
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {(entryStatus === 'failed' || entryStatus === 'retrying') && scheduleEntry.last_error_message ? (
+                <div className={styles.publishErrorText} title={scheduleEntry.last_error_message}>
+                  {scheduleEntry.last_error_message}
+                </div>
+              ) : null}
+
+              {resolvedCaption ? (
+                <div className={styles.captionPreview} title={resolvedCaption}>
+                  📝 {resolvedCaption.length > 55 ? `${resolvedCaption.slice(0, 55)}...` : resolvedCaption}
+                </div>
+              ) : null}
+
+              {hasSavedId && (isEligiblePublish || isEligibleCancel) ? (
+                <div className={styles.publishActionsRow}>
+                  {isEligiblePublish && onPublishNow ? (
+                    confirmPublish ? (
+                      <div className={styles.confirmPublishRow}>
+                        <button
+                          type="button"
+                          className={styles.publishConfirmBtn}
+                          disabled={isPublishingNow}
+                          onClick={async () => {
+                            setIsPublishingNow(true);
+                            try {
+                              await onPublishNow(scheduleEntry.id);
+                            } finally {
+                              setIsPublishingNow(false);
+                              setConfirmPublish(false);
+                            }
+                          }}
+                        >
+                          {isPublishingNow ? 'Publishing...' : 'Confirm Publish'}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.publishCancelBtn}
+                          disabled={isPublishingNow}
+                          onClick={() => setConfirmPublish(false)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.publishNowBtn}
+                        disabled={isPublishingNow || isManagingEntry}
+                        onClick={() => setConfirmPublish(true)}
+                      >
+                        Publish Now
+                      </button>
+                    )
+                  ) : null}
+
+                  {entryStatus === 'failed' && onRetryEntry ? (
+                    <button
+                      type="button"
+                      className={styles.retryEntryBtn}
+                      disabled={isManagingEntry || isPublishingNow}
+                      onClick={async () => {
+                        setIsManagingEntry(true);
+                        try {
+                          await onRetryEntry(scheduleEntry.id);
+                        } finally {
+                          setIsManagingEntry(false);
+                        }
+                      }}
+                    >
+                      Retry
+                    </button>
+                  ) : null}
+
+                  {isEligibleCancel && onCancelEntry && !confirmPublish ? (
+                    <button
+                      type="button"
+                      className={styles.cancelEntryBtn}
+                      disabled={isManagingEntry || isPublishingNow}
+                      onClick={async () => {
+                        setIsManagingEntry(true);
+                        try {
+                          await onCancelEntry(scheduleEntry.id);
+                        } finally {
+                          setIsManagingEntry(false);
+                        }
+                      }}
+                    >
+                      Cancel Post
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          );
+        })() : null}
 
         <div className={styles.cardActions}>
           <button
