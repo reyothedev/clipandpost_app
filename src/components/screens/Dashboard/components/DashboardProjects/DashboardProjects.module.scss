@@ -1,0 +1,304 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.viewAllLink {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.projectCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+}
+
+.thumbLink {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: $navy-base;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  color: $text-light;
+  font-size: $text-xs;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.durationTag {
+  position: absolute;
+  bottom: $space-xs;
+  right: $space-xs;
+  background-color: rgba(13, 27, 62, 0.85);
+  color: $surface;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: $radius-xs;
+}
+
+.cardBody {
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  flex: 1;
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.cardTitleLink {
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.cardTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.statusPill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px $space-xs;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+}
+
+.statusImported {
+  background-color: $status-success-bg;
+  color: $status-success;
+}
+
+.statusDraft {
+  background-color: $surface-muted;
+  color: $text-secondary;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  gap: $space-xs;
+}
+
+.detailLabel {
+  color: $text-muted;
+}
+
+.detailValue {
+  color: $navy-base;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: $space-xs;
+  border-top: 1px solid $border;
+}
+
+.openProjectBtn {
+  display: block;
+  text-align: center;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  text-decoration: none;
+  padding: 4px 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.emptyState {
+  background-color: $surface;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-md;
+  padding: $space-2xl $space-lg;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.emptyIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $primary-light;
+  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-xs;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.emptySubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 0;
+}
+
+.primaryActionBtn {
+  margin-top: $space-sm;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  height: 36px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border-radius: $radius-sm;
+  text-decoration: none;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.skeletonCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  height: 220px;
+}
+
+.skeletonThumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: $surface-muted;
+}
+
+.skeletonBody {
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.skeletonLineLg {
+  width: 70%;
+  height: 14px;
+  background-color: $surface-muted;
+  border-radius: $radius-xs;
+}
+
+.skeletonLineSm {
+  width: 40%;
+  height: 10px;
+  background-color: $surface-muted;
+  border-radius: $radius-xs;
+}

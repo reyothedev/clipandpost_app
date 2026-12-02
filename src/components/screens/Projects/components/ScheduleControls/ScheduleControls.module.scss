@@ -1,0 +1,167 @@
+@use '@/styles/scss/variables' as *;
+@use '@/styles/scss/media_queries' as *;
+
+.container {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+  }
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.title {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 2px 8px;
+  border-radius: $radius-xs;
+}
+
+.badgeSaved {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.subtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 0;
+  max-width: 650px;
+  line-height: 1.5;
+}
+
+.errorBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-sm $space-md;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+
+  button {
+    background: none;
+    border: none;
+    color: $status-error;
+    cursor: pointer;
+    font-weight: 700;
+  }
+}
+
+.actionBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+  padding-top: $space-md;
+  border-top: 1px solid $border;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.statusText {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $primary;
+}
+
+.buttonsGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  margin-left: auto;
+
+  @include respond-below(sm) {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.deleteBtn {
+  height: 38px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  background-color: $surface;
+  border: 1px solid $status-error-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.saveBtn {
+  height: 38px;
+  padding: 0 $space-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: $primary;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

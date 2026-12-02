@@ -1,0 +1,192 @@
+.sectionCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.optionalTag {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.thumbnailSubtitle {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.dropzone {
+  border: 1px dashed $border-strong;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+  padding: $space-lg $space-md;
+  text-align: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    border-color: $primary;
+    background-color: $primary-light;
+  }
+}
+
+.dropzoneDragging {
+  border-color: $primary;
+  background-color: $primary-light;
+}
+
+.dropIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.dropTitle {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.dropSubtitle {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.previewCard {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+}
+
+.previewThumbBox {
+  width: 100px;
+  aspect-ratio: 16 / 9;
+  background-color: $navy-base;
+  border-radius: $radius-xs;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid $border;
+}
+
+.previewThumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.previewFileName {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewFileSize {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.previewActions {
+  display: flex;
+  gap: $space-xs;
+}
+
+.actionBtn,
+.removeBtn {
+  height: 30px;
+  padding: 0 $space-sm;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: $radius-xs;
+  background-color: $surface;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.actionBtn {
+  color: $primary;
+  border: 1px solid $primary-border;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-light;
+  }
+}
+
+.removeBtn {
+  color: $status-error;
+  border: 1px solid $status-error-border;
+
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+  }
+}
+
+.errorBanner {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-xs;
+  font-size: $text-xs;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

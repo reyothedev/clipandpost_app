@@ -1,0 +1,184 @@
+.savedContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.statusCard {
+  background-color: $surface;
+  border: 1px solid $status-success-border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.statusLeft {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.statusIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $status-success-bg;
+  color: $status-success;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.statusText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statusTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.statusDesc {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.statusActions {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.editBtn {
+  height: 36px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.deleteBtn {
+  height: 36px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  background-color: $surface;
+  border: 1px solid $status-error-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $status-error-bg;
+  }
+}
+
+.disclaimerBanner {
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  font-size: $text-xs;
+  color: $text-secondary;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+
+  strong {
+    color: $navy-base;
+  }
+}
+
+.cardSection {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeading {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-below(xs) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detailLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+}
+
+.detailValue {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.captionBox {
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  font-size: $text-xs;
+  color: $navy-base;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.emptyCaption {
+  font-size: $text-xs;
+  color: $text-muted;
+  font-style: italic;
+}

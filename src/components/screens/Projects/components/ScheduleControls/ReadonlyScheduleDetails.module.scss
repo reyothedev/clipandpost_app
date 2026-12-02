@@ -1,0 +1,202 @@
+@use '@/styles/scss/variables' as *;
+@use '@/styles/scss/media_queries' as *;
+
+.readonlyContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $border;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.titleArea {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.title {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+  padding: 2px 8px;
+  border-radius: $radius-xs;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+
+  @include respond-below(sm) {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.editBtn {
+  height: 36px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: $primary;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+}
+
+.deleteBtn {
+  height: 36px;
+  padding: 0 $space-sm;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-muted;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    color: $status-error;
+    border-color: $status-error-border;
+    background-color: $status-error-bg;
+  }
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-sm;
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-below(xs) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailCard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+}
+
+.detailLabel {
+  font-size: 11px;
+  color: $text-muted;
+  font-weight: 500;
+}
+
+.detailValue {
+  font-size: 12px;
+  color: $navy-base;
+  font-weight: 700;
+}
+
+.sharedSection {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: $space-md;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: $radius-sm;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.thumbnailCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.thumbImg {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: $radius-xs;
+  border: 1px solid $border;
+}
+
+.thumbEmpty {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: $surface-muted;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-xs;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: $text-muted;
+}
+
+.captionCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.captionBox {
+  font-size: 12px;
+  color: $text-secondary;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background-color: #ffffff;
+  padding: 8px 12px;
+  border-radius: $radius-xs;
+  border: 1px solid $border;
+  max-height: 90px;
+  overflow-y: auto;
+}
+
+.emptyText {
+  font-size: 11px;
+  color: $text-muted;
+  font-style: italic;
+}

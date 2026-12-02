@@ -1,0 +1,182 @@
+.section {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  margin-bottom: $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+.header {
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $border;
+  margin-bottom: $space-lg;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.videoIcon {
+  width: 22px;
+  height: 22px;
+  color: $primary;
+}
+
+.title {
+  font-size: $text-lg;
+  font-weight: 600;
+  color: $navy-base;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+  margin: $space-xs 0 0 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.required {
+  color: $status-error;
+}
+
+.charCounter {
+  font-size: $text-xs;
+  color: $text-muted;
+  font-feature-settings: 'tnum';
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: $space-sm $space-md;
+  font-size: $text-sm;
+  color: $foreground;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  outline: none;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $text-light;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 2px $primary-light;
+  }
+}
+
+.textarea {
+  width: 100%;
+  padding: $space-sm $space-md;
+  font-size: $text-sm;
+  font-family: inherit;
+  color: $foreground;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  outline: none;
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $text-light;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 2px $primary-light;
+  }
+}
+
+.fieldHelper {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding-top: $space-xs;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.publishButton {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-sm;
+  font-weight: 600;
+  padding: $space-sm $space-xl;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  .publishIcon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.actionsNote {
+  font-size: $text-xs;
+  color: $text-muted;
+}

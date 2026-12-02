@@ -1,0 +1,173 @@
+.importerWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.dropzone {
+  border: 2px dashed $border;
+  border-radius: $radius-lg;
+  background-color: $surface;
+  padding: $space-2xl $space-xl;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  outline: none;
+
+  &:hover {
+    border-color: $primary;
+    background-color: $surface-hover;
+  }
+
+  &:focus-visible {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+}
+
+.dropzoneActive {
+  border-color: $primary;
+  background-color: $primary-light;
+  border-style: solid;
+}
+
+.dropzoneProcessing {
+  cursor: wait;
+  border-color: $primary-border;
+  background-color: $surface-muted;
+}
+
+.iconContainer {
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-md;
+}
+
+.uploadIcon {
+  width: 28px;
+  height: 28px;
+  color: $primary;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(37, 99, 235, 0.2);
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.textContainer {
+  max-width: 520px;
+}
+
+.primaryText {
+  font-size: $text-base;
+  color: $navy-base;
+  margin-bottom: $space-xs;
+
+  strong {
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.secondaryText {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-bottom: $space-md;
+
+  strong {
+    color: $text-secondary;
+  }
+}
+
+.localNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $text-xs;
+  color: #15803d;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 4px $space-sm;
+  border-radius: $radius-full;
+  text-align: left;
+}
+
+.shieldIcon {
+  font-size: 11px;
+}
+
+.cancelButton {
+  margin-top: $space-md;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-muted;
+  background: none;
+  border: 1px solid $border;
+  padding: 4px $space-sm;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    color: $navy-base;
+    border-color: $text-muted;
+  }
+}
+
+.errorAlert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: $status-error;
+  border-radius: $radius-md;
+  padding: $space-sm $space-md;
+}
+
+.errorContent {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.errorIcon {
+  font-weight: 700;
+}
+
+.errorText {
+  font-size: $text-sm;
+  font-weight: 500;
+}
+
+.dismissError {
+  background: none;
+  border: none;
+  color: $status-error;
+  cursor: pointer;
+  font-size: $text-sm;
+  padding: 2px $space-xs;
+}

@@ -1,0 +1,187 @@
+@use '../../../../../styles/scss/variables' as *;
+@use '../../../../../styles/scss/media_queries' as *;
+
+.progressCard {
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.progressCardSuccess {
+  background-color: $status-success-bg;
+  border-color: $status-success-border;
+}
+
+.progressCardError {
+  background-color: $status-error-bg;
+  border-color: $status-error-border;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.progressTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.progressMeta {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: $space-xs 0 0 0;
+}
+
+.progressPercent {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressPercentSuccess {
+  color: $status-success;
+}
+
+.progressPercentError {
+  color: $status-error;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  background-color: $primary-border;
+  border-radius: $radius-xs;
+  overflow: hidden;
+}
+
+.progressTrackSuccess {
+  background-color: $status-success-border;
+}
+
+.progressTrackError {
+  background-color: $status-error-border;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: $primary;
+  transition: width $transition-fast;
+}
+
+.progressFillSuccess {
+  background-color: $status-success;
+}
+
+.progressFillError {
+  background-color: $status-error;
+}
+
+.progressFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.progressStatus {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $navy-base;
+}
+
+.cancelGenBtn {
+  height: 32px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  background-color: $surface;
+  border: 1px solid $status-error-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $status-error-bg;
+  }
+}
+
+.uploadWarningBanner {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  color: $status-warning;
+  font-size: $text-xs;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  strong {
+    font-weight: 700;
+    color: $navy-base;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.retryUploadBtn {
+  height: 32px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $status-error;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.scheduleContinueBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  height: 36px;
+  padding: 0 $space-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $status-success;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

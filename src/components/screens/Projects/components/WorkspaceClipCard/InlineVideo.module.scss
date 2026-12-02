@@ -1,0 +1,23 @@
+@use '@/styles/scss/variables' as *;
+
+.inlineVideoBox {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+  border-bottom: 1px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inlineVideo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: #000000;
+}
+
+.fallback {
+  color: $text-light;
+  font-size: $text-xs;
+}

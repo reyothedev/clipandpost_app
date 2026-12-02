@@ -1,0 +1,117 @@
+.header {
+  background-color: $surface;
+  border-bottom: 1px solid $border;
+  padding: $space-sm 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $space-md;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-md;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+  }
+
+  .logoLink {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    text-decoration: none;
+    color: $foreground;
+
+    &:hover .brandName {
+      color: $primary;
+    }
+  }
+
+  .logoImage {
+    border-radius: $radius-sm;
+    object-fit: contain;
+  }
+
+  .brandName {
+    font-size: $text-lg;
+    font-weight: 700;
+    color: $navy-base;
+    letter-spacing: -0.02em;
+    transition: color $transition-fast;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: $space-xs $space-sm;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $primary;
+    background-color: $primary-light;
+    border: 1px solid $primary-border;
+    border-radius: $radius-sm;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    @include respond-below(xs) {
+      display: none;
+    }
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+  }
+
+  .navLink {
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $text-secondary;
+    text-decoration: none;
+    padding: $space-xs $space-sm;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      color: $primary;
+      background-color: $surface-muted;
+    }
+
+    &.active {
+      color: $primary;
+      background-color: $primary-light;
+      border: 1px solid $primary-border;
+    }
+  }
+
+  .metaStatus {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    font-size: $text-xs;
+    color: $text-muted;
+
+    @include respond-below(sm) {
+      display: none;
+    }
+  }
+
+  .indicatorDot {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background-color: $status-success;
+  }
+
+  .indicatorText {
+    font-weight: 500;
+  }
+}

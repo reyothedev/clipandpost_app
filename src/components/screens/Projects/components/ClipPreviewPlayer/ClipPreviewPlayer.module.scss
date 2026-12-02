@@ -1,0 +1,195 @@
+.playerPanel {
+  background-color: $surface;
+  border: 1px solid $primary-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.playerHeader {
+  padding: $space-sm $space-md;
+  background-color: $primary-light;
+  border-bottom: 1px solid $primary-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.clipIdentity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.clipBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $primary;
+  background-color: $surface;
+  border: 1px solid $primary-border;
+  padding: 2px 6px;
+  border-radius: $radius-xs;
+}
+
+.clipTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.clipRange {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.closeBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  padding: 4px $space-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.errorBox {
+  padding: $space-sm $space-md;
+  background-color: $status-error-bg;
+  border-bottom: 1px solid $status-error-border;
+  color: $status-error;
+  font-size: $text-xs;
+}
+
+.videoFrame {
+  background-color: #000000;
+  width: 100%;
+  max-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.videoEl {
+  width: 100%;
+  max-height: 420px;
+  display: block;
+}
+
+.loadingFrame {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-light;
+  font-size: $text-xs;
+}
+
+.controlsBar {
+  padding: $space-sm $space-md;
+  background-color: $navy-base;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.seekSlider {
+  width: 100%;
+  accent-color: $primary;
+  cursor: pointer;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.playBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-sm;
+  background-color: $primary;
+  border: none;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.timeReadout {
+  font-size: $text-xs;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+.volumeGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.muteBtn {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.volumeSlider {
+  width: 80px;
+  accent-color: $primary;
+  cursor: pointer;
+}

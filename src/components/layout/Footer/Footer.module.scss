@@ -1,0 +1,30 @@
+.footer {
+  background-color: $surface;
+  border-top: 1px solid $border;
+  padding: $space-lg 0;
+  margin-top: auto;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $space-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-xs;
+    text-align: center;
+  }
+
+  .text {
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $foreground;
+    margin: 0;
+  }
+
+  .subtext {
+    font-size: $text-xs;
+    color: $text-muted;
+    margin: 0;
+  }
+}

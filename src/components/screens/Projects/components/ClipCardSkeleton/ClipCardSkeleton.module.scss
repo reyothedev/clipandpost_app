@@ -1,0 +1,116 @@
+@use '@/styles/scss/variables' as *;
+@use '@/styles/scss/media_queries' as *;
+
+.clipCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.thumbBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: $surface-muted;
+  overflow: hidden;
+}
+
+.cardBody {
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.titleLine {
+  width: 65%;
+  height: 16px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.badgeLine {
+  width: 22px;
+  height: 16px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.metaPill {
+  height: 18px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.metaPillSm {
+  width: 52px;
+}
+
+.metaPillMd {
+  width: 74px;
+}
+
+.durationBadge {
+  position: absolute;
+  bottom: $space-xs;
+  right: $space-xs;
+  width: 42px;
+  height: 16px;
+  border-radius: $radius-xs;
+  background-color: rgba(226, 232, 240, 0.6);
+}
+
+.scheduleBox {
+  margin-top: $space-xs;
+  padding: 8px 10px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: $radius-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scheduleLine {
+  width: 55%;
+  height: 12px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #e2e8f0 50%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

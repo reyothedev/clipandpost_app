@@ -1,0 +1,120 @@
+.storageCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-sm;
+}
+
+.labelGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.storageIcon {
+  width: 16px;
+  height: 16px;
+  color: $primary;
+}
+
+.title {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.persistenceBadge {
+  font-size: $text-xs;
+  font-weight: 600;
+  padding: 2px $space-xs;
+  border-radius: $radius-full;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badgePersistent {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.badgeVolatile {
+  background-color: $surface-muted;
+  color: $text-muted;
+  border: 1px solid $border;
+}
+
+.persistButton {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  padding: 4px $space-sm;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary;
+    color: #ffffff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.progressBarWrapper {
+  height: 6px;
+  width: 100%;
+  background-color: $surface-muted;
+  border-radius: $radius-full;
+  overflow: hidden;
+  margin-bottom: $space-xs;
+}
+
+.progressBar {
+  height: 100%;
+  background-color: $primary;
+  border-radius: $radius-full;
+  transition: width 0.4s ease, background-color 0.2s ease;
+}
+
+.barWarning {
+  background-color: $status-warning;
+}
+
+.barCritical {
+  background-color: $status-error;
+}
+
+.footerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.usageText {
+  color: $text-muted;
+
+  strong {
+    color: $navy-base;
+  }
+}
+
+.persistNotice {
+  color: $primary;
+  font-weight: 500;
+}

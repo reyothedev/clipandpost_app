@@ -1,0 +1,287 @@
+.previewContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.playerCard {
+  background-color: #000000;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  display: flex;
+  flex-direction: column;
+}
+
+.videoWrapper {
+  width: 100%;
+  max-height: 520px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.videoElement {
+  width: 100%;
+  max-height: 520px;
+  display: block;
+  object-fit: contain;
+}
+
+.controlsBar {
+  background: linear-gradient(180deg, rgba(13, 27, 62, 0.85) 0%, rgba(13, 27, 62, 0.98) 100%);
+  padding: $space-xs $space-md $space-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.scrubberRow {
+  width: 100%;
+}
+
+.progressBar {
+  width: 100%;
+  height: 4px;
+  accent-color: $primary;
+  cursor: pointer;
+  border-radius: $radius-full;
+  transition: height $transition-fast;
+
+  &:hover {
+    height: 6px;
+  }
+}
+
+.controlsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.playButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: $primary;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: #1d4ed8;
+  }
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  transition: color $transition-fast;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.timeDisplay {
+  font-size: $text-xs;
+  font-family: monospace;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.speedSelector {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: $radius-sm;
+  padding: 2px;
+}
+
+.speedButton {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.speedActive {
+  background-color: $primary;
+  color: #ffffff !important;
+}
+
+/* Metadata Card */
+.metadataCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+.metaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $space-md;
+  gap: $space-md;
+
+  @include respond-below(md) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.metaTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.metaBadge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  padding: 2px $space-sm;
+  border-radius: $radius-full;
+  text-transform: uppercase;
+}
+
+.metaFileName {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $navy-base;
+  word-break: break-all;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-shrink: 0;
+}
+
+.replaceButton {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  background-color: $surface;
+  border: 1px solid $primary-border;
+  padding: $space-xs $space-md;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $primary-light;
+  }
+}
+
+.removeButton {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  background-color: $surface;
+  border: 1px solid $border;
+  padding: $space-xs $space-md;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $status-error;
+    border-color: #fca5a5;
+    background-color: #fef2f2;
+  }
+}
+
+.removeConfirm {
+  color: #ffffff !important;
+  background-color: $status-error !important;
+  border-color: $status-error !important;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: $space-md;
+  padding-top: $space-md;
+  border-top: 1px solid $border;
+}
+
+.metaCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metaLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.metaValue {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.metaValueBadge {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #15803d;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 2px $space-xs;
+  border-radius: $radius-sm;
+  align-self: flex-start;
+}

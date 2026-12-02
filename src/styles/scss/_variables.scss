@@ -1,0 +1,100 @@
+// ==============================================================================
+// ClipAndPost Design Tokens — Deep Navy + Royal Blue SaaS Palette
+// ==============================================================================
+
+// Primary Palette (Royal Blue)
+$primary: #2563eb;
+$primary-hover: #1d4ed8;
+$primary-light: #eff6ff;
+$primary-border: #bfdbfe;
+
+// Secondary Palette (Deep Navy)
+$secondary: #0f172a;
+$secondary-hover: #1e293b;
+$navy-dark: #0a0f1d;
+$navy-base: #0f172a;
+$navy-surface: #1e293b;
+
+// Accent & Neutral
+$accent: #3b82f6;
+$background: #f8fafc;
+$foreground: #0f172a;
+$surface: #ffffff;
+$surface-hover: #f1f5f9;
+$surface-muted: #f8fafc;
+$border: #e2e8f0;
+$border-strong: #cbd5e1;
+$text-muted: #64748b;
+$text-secondary: #475569;
+$text-light: #94a3b8;
+
+// Dark Theme Overrides (if prefers-color-scheme is used in globals.scss)
+$dark-primary: #3b82f6;
+$dark-primary-hover: #60a5fa;
+$dark-secondary: #f8fafc;
+$dark-accent: #60a5fa;
+$dark-background: #0a0f1d;
+$dark-foreground: #f8fafc;
+$dark-surface: #0f172a;
+$dark-surface-hover: #1e293b;
+$dark-border: #1e293b;
+$dark-text-muted: #94a3b8;
+
+// Status States
+$status-success: #059669;
+$status-success-bg: #ecfdf5;
+$status-success-border: #a7f3d0;
+
+$status-error: #dc2626;
+$status-error-bg: #fef2f2;
+$status-error-border: #fecaca;
+
+$status-warning: #d97706;
+$status-warning-bg: #fffbeb;
+$status-warning-border: #fde68a;
+
+$status-processing: #2563eb;
+$status-processing-bg: #eff6ff;
+$status-processing-border: #bfdbfe;
+
+// Spacing System
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-xxl: 3rem;
+$space-xxxl: 4rem;
+$space-2xl: 3rem;
+$space-3xl: 4rem;
+
+// Typography (Sizes)
+$text-xs: 0.75rem;
+$text-sm: 0.875rem;
+$text-base: 1rem;
+$text-lg: 1.125rem;
+$text-xl: 1.25rem;
+$text-2xl: 1.5rem;
+$text-3xl: 1.875rem;
+$text-4xl: 2.25rem;
+$text-5xl: 3rem;
+
+// Border Radius (Clean, minimal, sharp SaaS — no excessive rounded corners)
+$radius-xs: 0.125rem;
+$radius-sm: 0.25rem;
+$radius-md: 0.375rem;
+$radius-lg: 0.5rem;
+$radius-xl: 0.75rem;
+$radius-full: 9999px;
+
+// Shadows (Subtle, crisp — no heavy glow)
+$shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+$shadow-md: 0 1px 3px 0 rgba(15, 23, 42, 0.1), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+$shadow-lg: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+$shadow-xl: 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-default: 200ms ease-in-out;
+$transition-normal: 200ms ease-in-out;
+$transition-slow: 300ms ease-in-out;

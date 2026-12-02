@@ -1,0 +1,133 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $space-xl $space-md $space-3xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $text-xs;
+  color: $text-muted;
+  flex-wrap: wrap;
+}
+
+.crumbLink {
+  color: $primary;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.crumbSeparator {
+  color: $text-muted;
+}
+
+.crumbActive {
+  color: $navy-base;
+  font-weight: 600;
+}
+
+.card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xxl $space-xl;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-md;
+}
+
+.iconWrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $primary;
+  margin-bottom: $space-xs;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.badge {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px $space-sm;
+  border-radius: $radius-full;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-secondary;
+  max-width: 540px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.projectInfo {
+  margin-top: $space-sm;
+  padding: $space-xs $space-md;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  font-size: $text-xs;
+  color: $navy-base;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  margin-top: $space-lg;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $navy-base;
+  background-color: $surface;
+  border: 1px solid $border;
+  padding: 10px $space-lg;
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $surface-muted;
+    border-color: #cbd5e1;
+  }
+}

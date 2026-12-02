@@ -1,0 +1,61 @@
+.sectionCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.charCount {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.captionSubtitle {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.textarea {
+  width: 100%;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  font-size: $text-sm;
+  color: $navy-base;
+  background-color: $surface;
+  font-family: inherit;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  resize: vertical;
+  outline: none;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    border-color: $primary;
+  }
+
+  &:disabled {
+    background-color: $surface-muted;
+    cursor: not-allowed;
+  }
+}

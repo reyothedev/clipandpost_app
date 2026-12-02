@@ -1,0 +1,167 @@
+.pageContainer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: $space-xl $space-md;
+}
+
+.errorBanner {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  margin-bottom: $space-md;
+
+  button {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: $text-sm;
+    cursor: pointer;
+    padding: 0;
+  }
+}
+
+.planningLayout {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding-top: $space-md;
+  border-top: 1px solid $border;
+  flex-wrap: wrap;
+}
+
+.statusText {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $navy-base;
+}
+
+.buttonsGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.cancelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: $navy-base;
+  }
+}
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  height: 38px;
+  padding: 0 $space-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.emptyState {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-2xl $space-lg;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.emptyIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: $primary-light;
+  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-xs;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.emptyDesc {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: 0;
+  max-width: 420px;
+}
+
+.returnWorkspaceBtn {
+  margin-top: $space-sm;
+  height: 36px;
+  padding: 0 $space-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingState {
+  padding: $space-2xl 0;
+  text-align: center;
+  font-size: $text-sm;
+  color: $text-muted;
+}

@@ -1,0 +1,163 @@
+@use '@/styles/scss/variables' as *;
+@use '@/styles/scss/media_queries' as *;
+
+.container {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  box-shadow: $shadow-sm;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titleLine {
+  width: 240px;
+  height: 22px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.subtitleLine {
+  width: 420px;
+  max-width: 90%;
+  height: 14px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.section {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  width: 160px;
+  height: 16px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.inputsRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inputBox {
+  height: 42px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.presetsRow {
+  display: flex;
+  gap: $space-xs;
+  flex-wrap: wrap;
+}
+
+.presetPill {
+  width: 80px;
+  height: 32px;
+  border-radius: $radius-full;
+  background-color: $surface-muted;
+}
+
+.textareaBox {
+  height: 76px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.dropzoneBox {
+  height: 90px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.summaryCard {
+  background-color: #f8fafc;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-md;
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-below(xs) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summaryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summaryLabel {
+  width: 60px;
+  height: 11px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.summaryVal {
+  width: 90px;
+  height: 16px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.actionBar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: $space-xs;
+}
+
+.buttonPlaceholder {
+  width: 140px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #e2e8f0 50%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

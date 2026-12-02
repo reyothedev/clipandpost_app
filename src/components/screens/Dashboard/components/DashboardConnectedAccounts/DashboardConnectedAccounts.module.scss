@@ -1,0 +1,366 @@
+@use '@/styles/scss/variables' as *;
+@use '@/styles/scss/media_queries' as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 0;
+}
+
+.alertBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+}
+
+.alertSuccess {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.alertError {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.alertDismiss {
+  background: none;
+  border: none;
+  font-size: $text-sm;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 4px;
+}
+
+.accountsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $space-md;
+}
+
+.accountCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+}
+
+.cardConnected {
+  border-color: #cbd5e1;
+  background-color: #ffffff;
+}
+
+.cardDisconnected {
+  border-color: $border;
+  background-color: $surface;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.platformInfo {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+}
+
+.platformIconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background-color: #f8fafc;
+  border: 1px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e1306c;
+  flex-shrink: 0;
+}
+
+.instagramSvg {
+  width: 22px;
+  height: 22px;
+}
+
+.platformDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.platformName {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platformSubtext {
+  font-size: 11px;
+  color: $text-muted;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px $space-sm;
+  border-radius: $radius-xs;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.statusConnected {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+
+  .statusDot {
+    background-color: $status-success;
+  }
+}
+
+.statusNotConnected {
+  background-color: $surface-muted;
+  color: $text-muted;
+  border: 1px solid $border;
+
+  .statusDot {
+    background-color: #94a3b8;
+  }
+}
+
+.cardBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding-top: $space-xs;
+  border-top: 1px solid $border;
+
+  @include respond-below(xs) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+}
+
+.profileAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid $border;
+}
+
+.avatarFallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: $text-secondary;
+}
+
+.userHandle {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+
+  @include respond-below(xs) {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.connectBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: $primary;
+  border: 1px solid $primary;
+  padding: 7px $space-md;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.disconnectBtn {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-muted;
+  background-color: transparent;
+  border: 1px solid $border;
+  padding: 6px $space-sm;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    color: $status-error;
+    border-color: #fca5a5;
+    background-color: #fef2f2;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.configNotice {
+  font-size: 11px;
+  color: #92400e;
+  background-color: #fffbeb;
+  border: 1px solid #fef3c7;
+  padding: 6px 10px;
+  border-radius: $radius-xs;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skeletonCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.skeletonHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skeletonIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.skeletonLineSm {
+  width: 80px;
+  height: 18px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.skeletonLineMd {
+  width: 140px;
+  height: 14px;
+  border-radius: $radius-xs;
+  background-color: $surface-muted;
+}
+
+.skeletonBtn {
+  width: 110px;
+  height: 32px;
+  border-radius: $radius-sm;
+  background-color: $surface-muted;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #e2e8f0 50%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

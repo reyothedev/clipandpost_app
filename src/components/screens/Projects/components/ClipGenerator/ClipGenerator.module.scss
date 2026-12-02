@@ -1,0 +1,503 @@
+.generatorCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.sectionBadge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $primary;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  padding: 2px 6px;
+  border-radius: $radius-xs;
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 4px 0 0 0;
+}
+
+/* Config Panel */
+.configPanel {
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.configBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.configLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $navy-base;
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.presetBtn {
+  height: 34px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $primary;
+    color: $primary;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.presetBtnActive {
+  background-color: $primary;
+  border-color: $primary;
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+    color: #ffffff;
+  }
+}
+
+.customRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+}
+
+.customField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.customInputGroup {
+  display: flex;
+  align-items: center;
+}
+
+.customInput {
+  width: 110px;
+  height: 34px;
+  border: 1px solid $border-strong;
+  border-right: none;
+  border-radius: $radius-sm 0 0 $radius-sm;
+  padding: 0 $space-sm;
+  font-size: $text-sm;
+  color: $navy-base;
+  background-color: $surface;
+  outline: none;
+
+  &:focus {
+    border-color: $primary;
+  }
+}
+
+.unitSelect {
+  height: 34px;
+  border: 1px solid $border-strong;
+  border-radius: 0 $radius-sm $radius-sm 0;
+  padding: 0 $space-sm;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $navy-base;
+  background-color: $surface-hover;
+  outline: none;
+  cursor: pointer;
+}
+
+.validationText {
+  font-size: 11px;
+  color: $status-error;
+}
+
+/* Existing Clips Safeguard */
+.existingWarning {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  border-radius: $radius-sm;
+  padding: $space-sm $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  font-size: $text-xs;
+  color: #92400e;
+}
+
+.existingHeader {
+  line-height: 1.4;
+}
+
+.existingOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+}
+
+.radioOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: $navy-base;
+
+  input {
+    accent-color: $primary;
+    cursor: pointer;
+  }
+}
+
+/* Feedback Boxes */
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-sm;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+  line-height: 1.4;
+
+  button {
+    background: none;
+    border: none;
+    color: $status-error;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+.successBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+  font-weight: 500;
+
+  button {
+    background: none;
+    border: none;
+    color: $status-success;
+    cursor: pointer;
+  }
+}
+
+/* Progress Panel */
+.progressPanel {
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  border-radius: $radius-sm;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.progressTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.progressMeta {
+  font-size: $text-xs;
+  color: $text-secondary;
+  margin: 2px 0 0 0;
+}
+
+.progressPercent {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBarTrack {
+  width: 100%;
+  height: 8px;
+  background-color: #dbeafe;
+  border-radius: $radius-xs;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: $primary;
+  transition: width 150ms linear;
+}
+
+.progressFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.progressStatus {
+  font-size: $text-xs;
+  color: $navy-base;
+  font-weight: 500;
+}
+
+.cancelGenBtn {
+  height: 30px;
+  padding: 0 $space-sm;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  background-color: $surface;
+  border: 1px solid $status-error-border;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: $status-error-bg;
+  }
+}
+
+/* Preview Table Section */
+.previewSection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.previewTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $navy-base;
+  margin: 0;
+}
+
+.previewSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 2px 0 0 0;
+}
+
+.actionGroup {
+  display: flex;
+  align-items: center;
+}
+
+.generateBtn {
+  height: 36px;
+  padding: 0 $space-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: $primary;
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.confirmRow {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  flex-wrap: wrap;
+}
+
+.confirmPrompt {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+}
+
+.confirmDeleteBtn {
+  height: 32px;
+  padding: 0 $space-sm;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: $status-error;
+  border: 1px solid $status-error;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #b91c1c;
+  }
+}
+
+.cancelConfirmBtn {
+  height: 32px;
+  padding: 0 $space-sm;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-secondary;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  cursor: pointer;
+}
+
+.tableWrapper {
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.segmentTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $text-xs;
+  text-align: left;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background-color: $surface-hover;
+    color: $navy-base;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid $border;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid $border;
+    color: $text-secondary;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.clipCol {
+  color: $navy-base !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.monoCol {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fileCol {
+  color: $text-muted !important;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remainderTag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: $status-warning;
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  padding: 1px 5px;
+  border-radius: $radius-xs;
+}
+
+.noSegments {
+  padding: $space-md;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.engineNote {
+  font-size: 11px;
+  color: $text-light;
+  margin: 0;
+  line-height: 1.4;
+}
