@@ -36,8 +36,8 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
 
   const [startDate, setStartDate] = useState(getDefaultStartDate());
   const [startTime, setStartTime] = useState(getDefaultStartTime());
-  const [selectedPreset, setSelectedPreset] = useState('6h');
-  const [intervalValue, setIntervalValue] = useState(6); const [intervalUnit, setIntervalUnit] = useState('hours');
+  const [selectedPreset, setSelectedPreset] = useState('custom');
+  const [intervalValue, setIntervalValue] = useState(5); const [intervalUnit, setIntervalUnit] = useState('minutes');
   const [caption, setCaption] = useState('Part {{clip_no}} / Part 10 - {{project name}}');
   const [thumbnailFile, setThumbnailFile] = useState(null); const [thumbnailPreviewUrl, setThumbnailPreviewUrl] = useState(null);
   const [thumbnailStorageKey, setThumbnailStorageKey] = useState(null); const [thumbnailMetadata, setThumbnailMetadata] = useState(null);
@@ -251,6 +251,18 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
     }
   };
 
+  const handleUnpublishEntry = async (entryId) => {
+    setError(null);
+    try {
+      await manageScheduleAction({ action: 'unpublish_entry', entryId });
+      await refreshSchedule();
+      return true;
+    } catch (err) {
+      setError(err.message || 'Failed to mark entry as unpublished.');
+      return false;
+    }
+  };
+
   return {
     project, uploadedClips, loading, isSaving, saveStatus, error, setError,
     viewMode, setViewMode, savedSchedule, savedEntries,
@@ -261,6 +273,6 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
     handleSelectThumbnail, handleRemoveThumbnail,
     calculatedEntries, summary, minStartDate, timezone,
     handleSaveSchedule, handleDeleteSchedule,
-    refreshSchedule, handleTogglePauseSchedule, handlePublishNow, handleRetryEntry, handleCancelEntry
+    refreshSchedule, handleTogglePauseSchedule, handlePublishNow, handleRetryEntry, handleCancelEntry, handleUnpublishEntry
   };
 }

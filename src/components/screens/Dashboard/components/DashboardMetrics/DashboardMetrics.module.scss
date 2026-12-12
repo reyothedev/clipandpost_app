@@ -1,19 +1,17 @@
 .metricsSection {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
+  width: 100%;
 }
 
 .metricsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $space-md;
 
   @include respond-below(lg) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @include respond-below(xs) {
+  @include respond-below(sm) {
     grid-template-columns: 1fr;
   }
 }
@@ -21,140 +19,112 @@
 .metricCard {
   background-color: $surface;
   border: 1px solid $border;
-  border-radius: $radius-md;
-  padding: $space-md $space-lg;
+  border-radius: $radius-card;
+  padding: 18px 20px;
+  box-shadow: $shadow-sm;
   display: flex;
   flex-direction: column;
-  gap: $space-xs;
+  gap: 8px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+  }
 }
 
 .metricTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: $space-sm;
 }
 
 .metricLabel {
   font-size: $text-xs;
   font-weight: 600;
-  color: $text-secondary;
+  color: $text-muted;
+  letter-spacing: 0.01em;
 }
 
 .metricIcon {
-  width: 24px;
-  height: 24px;
-  color: $text-light;
-  display: flex;
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 }
 
+.iconBlue {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.iconNavy {
+  background-color: $surface-hover;
+  color: $primary-navy;
+  border: 1px solid $border;
+}
+
+.iconSuccess {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
 .metricValue {
-  font-size: $text-2xl;
+  font-size: $text-3xl;
   font-weight: 700;
-  color: $navy-base;
-  letter-spacing: -0.02em;
+  color: $primary-navy;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
 }
 
 .metricSubtext {
-  font-size: 11px;
+  font-size: $text-xs;
   color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
 }
 
 .metricSkeleton {
   display: inline-block;
-  width: 48px;
+  width: 56px;
   height: 28px;
+  background-color: $surface-hover;
+  border-radius: $radius-md;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.subtextSkeleton {
+  display: inline-block;
+  width: 120px;
+  height: 12px;
   background-color: $surface-muted;
-  border-radius: $radius-xs;
-  animation: pulse 1.5s ease-in-out infinite;
+  border-radius: $radius-sm;
+  animation: pulse 1.4s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 0.3; }
-}
-
-.quickActionsBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-md;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-  border-radius: $radius-md;
-  padding: $space-md $space-lg;
-  flex-wrap: wrap;
-}
-
-.quickActionsInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.quickActionsTitle {
-  font-size: $text-sm;
-  font-weight: 700;
-  color: $navy-base;
-}
-
-.quickActionsHint {
-  font-size: $text-xs;
-  color: $text-secondary;
-}
-
-.quickActionsButtons {
-  display: flex;
-  align-items: center;
-  gap: $space-sm;
-}
-
-.primaryActionBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-xs;
-  height: 36px;
-  padding: 0 $space-md;
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $surface;
-  background-color: $primary;
-  border-radius: $radius-sm;
-  text-decoration: none;
-  transition: background-color $transition-fast;
-
-  &:hover {
-    background-color: $primary-hover;
+  0%, 100% {
+    opacity: 0.9;
   }
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-.secondaryActionBtn {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 $space-md;
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $navy-base;
-  background-color: $surface;
-  border: 1px solid $border-strong;
-  border-radius: $radius-sm;
-  text-decoration: none;
-  transition: all $transition-fast;
-
-  &:hover {
-    border-color: $primary;
-    color: $primary;
+  50% {
+    opacity: 0.45;
   }
 }

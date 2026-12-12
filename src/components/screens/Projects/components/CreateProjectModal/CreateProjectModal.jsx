@@ -30,7 +30,7 @@ function CreateProjectForm({ onClose, onCreated }) {
         onCreated(newProj);
       }
       onClose();
-      router.push(`/projects/${newProj.id}`);
+      router.push(`/app/projects/${newProj.id}`);
     } catch (err) {
       setError(err.message || 'Failed to create project.');
       setCreating(false);

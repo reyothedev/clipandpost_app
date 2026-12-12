@@ -18,7 +18,8 @@ export default function GeneratedClipsLibrary({
   sharedCaption = '',
   onPublishNow,
   onRetryEntry,
-  onCancelEntry
+  onCancelEntry,
+  onUnpublishEntry
 }) {
   const [playingClipId, setPlayingClipId] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -131,6 +132,7 @@ export default function GeneratedClipsLibrary({
                 onPublishNow={onPublishNow}
                 onRetryEntry={onRetryEntry}
                 onCancelEntry={onCancelEntry}
+                onUnpublishEntry={onUnpublishEntry}
               />
             );
           })}

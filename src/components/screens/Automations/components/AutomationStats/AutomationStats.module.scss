@@ -1,0 +1,93 @@
+.statsSection {
+  width: 100%;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: 18px 20px;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+  }
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.statLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.statIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.tone_blue {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_navy {
+  background-color: $surface-hover;
+  color: $primary-navy;
+  border: 1px solid $border;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.statValue {
+  font-size: $text-3xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.statSubtext {
+  font-size: $text-xs;
+  color: $text-muted;
+}

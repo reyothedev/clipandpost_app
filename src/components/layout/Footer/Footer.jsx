@@ -7,7 +7,12 @@ import styles from './Footer.module.scss';
 export default function Footer() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/projects')) {
+  if (
+    pathname?.startsWith('/app') ||
+    pathname?.startsWith('/dashboard') ||
+    pathname?.startsWith('/projects') ||
+    pathname === '/login'
+  ) {
     return null;
   }
 

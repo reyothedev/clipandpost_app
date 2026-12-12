@@ -1,0 +1,67 @@
+.stepBox {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-md;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+}
+
+.stepTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.input,
+.textarea {
+  padding: 10px 12px;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $surface;
+  color: $foreground;
+  font-size: $text-sm;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+}
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}

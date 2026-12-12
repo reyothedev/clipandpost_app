@@ -1,37 +1,90 @@
-@use '@/styles/scss/variables' as *;
-@use '@/styles/scss/media_queries' as *;
-
-.section {
+.card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
   display: flex;
   flex-direction: column;
   gap: $space-md;
+  height: 100%;
+  min-width: 0;
+  width: 100%;
+
+  @include respond-below(sm) {
+    padding: $space-md;
+  }
 }
 
-.sectionHeader {
+.cardHeader {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-sm;
+  flex-wrap: wrap;
+
+  > div {
+    min-width: 0;
+    flex: 1;
+  }
 }
 
-.sectionTitle {
-  font-size: $text-lg;
+.cardTitle {
+  font-size: $text-base;
   font-weight: 700;
-  color: $navy-base;
-  margin: 0;
+  color: $primary-navy;
+  letter-spacing: -0.01em;
 }
 
-.sectionSubtitle {
+.cardSubtitle {
   font-size: $text-xs;
   color: $text-muted;
-  margin: 0;
+  margin-top: 2px;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: currentColor;
+}
+
+.statusConnected {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.statusDisconnected {
+  background-color: $surface-hover;
+  color: $text-muted;
+  border: 1px solid $border;
+}
+
+.statusExpired {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
 }
 
 .alertBox {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: $space-sm $space-md;
-  border-radius: $radius-sm;
+  gap: $space-sm;
+  padding: 10px 12px;
+  border-radius: $radius-control;
   font-size: $text-xs;
 }
 
@@ -48,319 +101,284 @@
 }
 
 .alertDismiss {
-  background: none;
-  border: none;
-  font-size: $text-sm;
-  cursor: pointer;
   color: inherit;
-  padding: 0 4px;
-}
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: $radius-sm;
+  flex-shrink: 0;
 
-.accountsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: $space-md;
-}
+  svg {
+    width: 14px;
+    height: 14px;
+  }
 
-.accountCard {
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-md;
-  padding: $space-md $space-lg;
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-  transition: border-color $transition-fast;
-
-  &:hover {
-    border-color: $border-strong;
+  &:focus-visible {
+    outline: 2px solid currentColor;
   }
 }
 
-.cardConnected {
-  border-color: #cbd5e1;
-  background-color: #ffffff;
+.identityPanel {
+  padding: 14px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface-muted;
 }
 
-.cardDisconnected {
-  border-color: $border;
-  background-color: $surface;
-}
-
-.cardTop {
+.profileRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: $space-md;
-}
-
-.platformInfo {
-  display: flex;
-  align-items: center;
-  gap: $space-sm;
+  gap: 12px;
   min-width: 0;
 }
 
-.platformIconWrapper {
-  width: 40px;
-  height: 40px;
-  border-radius: $radius-sm;
-  background-color: #f8fafc;
+.profileAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-full;
+  object-fit: cover;
   border: 1px solid $border;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #e1306c;
   flex-shrink: 0;
 }
 
-.instagramSvg {
-  width: 22px;
-  height: 22px;
+.avatarFallback {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $text-sm;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-.platformDetails {
+.instagramPlaceholder {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-control;
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.profileDetails {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
-.platformName {
+.userHandle,
+.disconnectedTitle {
   font-size: $text-sm;
   font-weight: 700;
-  color: $navy-base;
-  margin: 0;
+  color: $primary-navy;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.platformSubtext {
-  font-size: 11px;
+.accountMeta {
+  font-size: $text-xs;
   color: $text-muted;
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.4;
 }
 
-.statusBadge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px $space-sm;
-  border-radius: $radius-xs;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+.availabilityBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
 }
 
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.statusConnected {
+.availabilityReady {
   background-color: $status-success-bg;
-  color: $status-success;
-  border: 1px solid $status-success-border;
+  border-color: $status-success-border;
 
-  .statusDot {
-    background-color: $status-success;
+  .availabilityIcon {
+    color: $status-success;
   }
 }
 
-.statusNotConnected {
+.availabilityPaused {
   background-color: $surface-muted;
-  color: $text-muted;
-  border: 1px solid $border;
+  border-color: $border;
 
-  .statusDot {
-    background-color: #94a3b8;
+  .availabilityIcon {
+    color: $text-muted;
   }
 }
 
-.cardBody {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-md;
-  padding-top: $space-xs;
-  border-top: 1px solid $border;
+.availabilityIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
 
-  @include respond-below(xs) {
-    flex-direction: column;
-    align-items: flex-start;
+  svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
-.userProfile {
+.availabilityCopy {
   display: flex;
-  align-items: center;
-  gap: $space-sm;
-  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.profileAvatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid $border;
-}
-
-.avatarFallback {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: $text-secondary;
-}
-
-.userHandle {
+.availabilityTitle {
   font-size: $text-xs;
   font-weight: 600;
-  color: $navy-base;
+  color: $primary-navy;
+}
+
+.availabilityDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}
+
+.configNotice {
+  font-size: $text-xs;
+  color: $status-warning;
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  padding: 10px 12px;
+  border-radius: $radius-control;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
 }
 
 .cardActions {
+  margin-top: auto;
   display: flex;
   align-items: center;
-  gap: $space-xs;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-  @include respond-below(xs) {
-    width: 100%;
-    justify-content: flex-end;
+.connectBtn,
+.reconnectBtn,
+.disconnectBtn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }
 
 .connectBtn {
-  font-size: $text-xs;
-  font-weight: 600;
-  color: #ffffff;
+  width: 100%;
+  color: $surface;
   background-color: $primary;
   border: 1px solid $primary;
-  padding: 7px $space-md;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 
   &:hover:not(:disabled) {
     background-color: $primary-hover;
+    border-color: $primary-hover;
   }
+}
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.reconnectBtn {
+  flex: 1;
+  color: $primary-navy;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+    border-color: $primary-navy;
   }
 }
 
 .disconnectBtn {
-  font-size: $text-xs;
-  font-weight: 500;
   color: $text-muted;
-  background-color: transparent;
+  background-color: $surface;
   border: 1px solid $border;
-  padding: 6px $space-sm;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
 
   &:hover:not(:disabled) {
     color: $status-error;
-    border-color: #fca5a5;
-    background-color: #fef2f2;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+    border-color: $status-error-border;
+    background-color: $status-error-bg;
   }
 }
 
-.configNotice {
-  font-size: 11px;
-  color: #92400e;
-  background-color: #fffbeb;
-  border: 1px solid #fef3c7;
-  padding: 6px 10px;
-  border-radius: $radius-xs;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.skeletonCard {
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-md;
-  padding: $space-md $space-lg;
+.skeletonBox {
   display: flex;
   flex-direction: column;
   gap: $space-md;
 }
 
-.skeletonHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.skeletonIdentity {
+  height: 74px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+  animation: pulse 1.4s ease-in-out infinite;
 }
 
-.skeletonIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: $radius-sm;
+.skeletonAvailability {
+  height: 64px;
+  border-radius: $radius-control;
   background-color: $surface-muted;
-}
-
-.skeletonLineSm {
-  width: 80px;
-  height: 18px;
-  border-radius: $radius-xs;
-  background-color: $surface-muted;
-}
-
-.skeletonLineMd {
-  width: 140px;
-  height: 14px;
-  border-radius: $radius-xs;
-  background-color: $surface-muted;
+  animation: pulse 1.4s ease-in-out infinite;
 }
 
 .skeletonBtn {
-  width: 110px;
-  height: 32px;
-  border-radius: $radius-sm;
-  background-color: $surface-muted;
+  height: 38px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+  animation: pulse 1.4s ease-in-out infinite;
 }
 
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    #f1f5f9 0%,
-    #e2e8f0 50%,
-    #f1f5f9 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s infinite ease-in-out;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.9;
   }
-  100% {
-    background-position: -200% 0;
+  50% {
+    opacity: 0.45;
   }
 }

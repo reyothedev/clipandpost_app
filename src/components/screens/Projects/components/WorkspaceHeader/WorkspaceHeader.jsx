@@ -32,9 +32,9 @@ export default function WorkspaceHeader({
     <>
       <div className={styles.breadcrumbRow}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/dashboard" className={styles.crumbLink}>Dashboard</Link>
+          <Link href="/app/dashboard" className={styles.crumbLink}>Dashboard</Link>
           <span className={styles.crumbSeparator}>/</span>
-          <Link href="/projects" className={styles.crumbLink}>Projects</Link>
+          <Link href="/app/projects" className={styles.crumbLink}>Projects</Link>
           <span className={styles.crumbSeparator}>/</span>
           <span className={styles.crumbActive}>{project?.name}</span>
         </nav>

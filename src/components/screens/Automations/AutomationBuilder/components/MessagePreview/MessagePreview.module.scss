@@ -1,0 +1,222 @@
+.previewCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  @include respond-below(lg) {
+    overflow: visible;
+  }
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $primary;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.previewTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.previewTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-muted;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  padding: 2px 9px;
+  border-radius: $radius-full;
+}
+
+.phoneFrame {
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  background-color: $surface-muted;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.dmTopBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: $surface;
+  border-bottom: 1px solid $border;
+}
+
+.avatarBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.accountHandle {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $primary-navy;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.accountSub {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.threadArea {
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+
+  @include respond-below(lg) {
+    min-height: 240px;
+    overflow-y: visible;
+  }
+}
+
+.incomingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 85%;
+}
+
+.outgoingWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  align-self: flex-end;
+  max-width: 88%;
+}
+
+.bubbleLabel {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-light;
+}
+
+.incomingBubble {
+  padding: 10px 12px;
+  border-radius: $radius-card;
+  background-color: $surface;
+  border: 1px solid $border;
+  font-size: $text-xs;
+  color: $foreground;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.outgoingCard {
+  border-radius: $radius-card;
+  background-color: $primary;
+  color: $surface;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: $shadow-sm;
+}
+
+.followRequestCard {
+  border-radius: $radius-card;
+  background-color: $primary-navy;
+  color: $surface;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: $shadow-sm;
+}
+
+.outgoingText {
+  font-size: $text-xs;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.gatedNote {
+  font-size: $text-xs;
+  line-height: 1.45;
+  padding: 6px 8px;
+  border-radius: $radius-md;
+  background-color: rgba(255, 255, 255, 0.14);
+  word-break: break-word;
+}
+
+.ctaPreviewBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: $radius-lg;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+}
+
+.followActionRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}

@@ -12,11 +12,11 @@ export default function ScheduleHeader({
   return (
     <div className={styles.headerContainer}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/dashboard" className={styles.crumbLink}>Dashboard</Link>
+        <Link href="/app/dashboard" className={styles.crumbLink}>Dashboard</Link>
         <span className={styles.crumbSep}>/</span>
-        <Link href="/projects" className={styles.crumbLink}>Projects</Link>
+        <Link href="/app/projects" className={styles.crumbLink}>Projects</Link>
         <span className={styles.crumbSep}>/</span>
-        <Link href={`/projects/${projectId}`} className={styles.crumbLink}>
+        <Link href={`/app/projects/${projectId}`} className={styles.crumbLink}>
           {projectName}
         </Link>
         <span className={styles.crumbSep}>/</span>
@@ -35,7 +35,7 @@ export default function ScheduleHeader({
           </p>
         </div>
 
-        <Link href={`/projects/${projectId}`} className={styles.backBtn}>
+        <Link href={`/app/projects/${projectId}`} className={styles.backBtn}>
           ← Back to Workspace
         </Link>
       </div>

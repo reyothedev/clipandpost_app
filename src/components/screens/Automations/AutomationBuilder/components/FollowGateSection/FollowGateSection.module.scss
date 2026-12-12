@@ -1,0 +1,194 @@
+.sectionCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iconBox {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-lg;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.unavailableBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}
+
+.toggleBtn {
+  width: 44px;
+  height: 24px;
+  border-radius: $radius-full;
+  background-color: $border-strong;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: background-color $transition-fast;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.toggleActive {
+  background-color: $primary;
+
+  .toggleThumb {
+    transform: translateX(20px);
+  }
+}
+
+.toggleThumb {
+  width: 20px;
+  height: 20px;
+  border-radius: $radius-full;
+  background-color: $surface;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast;
+}
+
+.limitationBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: $radius-control;
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+.limitationCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.limitationTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+}
+
+.limitationDesc {
+  font-size: $text-xs;
+  line-height: 1.45;
+}
+
+.fieldsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding-top: $space-xs;
+  border-top: 1px solid $border;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.textarea {
+  padding: 10px 12px;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $surface;
+  color: $foreground;
+  font-size: $text-sm;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+}
+
+.input {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 86px;
+  line-height: 1.5;
+}
+
+.helperText {
+  font-size: 11px;
+  color: $text-muted;
+  line-height: 1.45;
+}

@@ -1,0 +1,113 @@
+.sectionCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.triggerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-sm;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.triggerCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  text-align: left;
+  transition: border-color $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    background-color: $surface-muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.triggerCardActive {
+  border-color: $primary;
+  background-color: $primary-light;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    border-color: $primary;
+    background-color: $primary-light;
+  }
+
+  .iconBox {
+    background-color: $primary;
+    color: $surface;
+    border-color: $primary;
+  }
+}
+
+.iconBox {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-lg;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.triggerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.triggerTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.triggerDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}

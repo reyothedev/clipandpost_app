@@ -1,152 +1,132 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
 import styles from './DashboardSchedules.module.scss';
+import AppIcon from '@/components/common/AppIcon/AppIcon';
 import { formatDisplayDate, formatDisplayTime } from '@/services/schedule/scheduleCalculator';
+import { buildScheduleOverview, getEntryTone } from '../../dashboardUtils';
 
 export default function DashboardSchedules({
   schedules = [],
   projects = [],
-  loading = false
+  loading = false,
+  isInstagramConnected = false,
 }) {
-  const projectMap = React.useMemo(() => {
+  const projectMap = useMemo(() => {
     const map = new Map();
     projects.forEach((p) => map.set(p.id, p));
     return map;
   }, [projects]);
 
-  const overview = React.useMemo(() => {
-    let totalScheduled = 0;
-    let totalPublished = 0;
-    let totalFailed = 0;
-    let nextTs = null;
+  const overview = useMemo(
+    () => buildScheduleOverview(schedules, projectMap, isInstagramConnected),
+    [schedules, projectMap, isInstagramConnected]
+  );
 
-    schedules.forEach((s) => {
-      totalScheduled += s.clipCount || 0;
-      totalPublished += s.publishedCount || 0;
-      totalFailed += s.failedCount || 0;
-
-      if (s.status === 'scheduled' && s.nextPlannedAt) {
-        const ts = new Date(s.nextPlannedAt).getTime();
-        if (!Number.isNaN(ts) && (nextTs === null || ts < nextTs)) {
-          nextTs = ts;
-        }
-      }
-    });
-
-    const nextPostLabel = nextTs
-      ? `${formatDisplayDate(new Date(nextTs).toISOString())} at ${formatDisplayTime(new Date(nextTs).toISOString())}`
-      : 'None queued';
-
-    return { totalScheduled, totalPublished, totalFailed, nextPostLabel };
-  }, [schedules]);
+  const scheduleHref = overview.primarySchedule
+    ? `/app/projects/${overview.primarySchedule.projectId}?stage=schedule`
+    : '/app/projects';
 
   return (
-    <section className={styles.section} aria-label="Publishing Schedules">
-      <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>Publishing Schedules</h2>
+    <section className={styles.card} aria-label="Publishing Overview">
+      <div className={styles.cardHeader}>
+        <div>
+          <h2 className={styles.cardTitle}>Publishing Overview</h2>
+          <p className={styles.cardSubtitle}>Upcoming queued clips and schedule status</p>
+        </div>
+        <Link href={scheduleHref} className={styles.headerLink}>
+          <span>{overview.primarySchedule ? 'Open Schedule' : 'View Projects'}</span>
+          <AppIcon name="chevronRight" />
+        </Link>
       </div>
 
-      {!loading && (
-        <div className={styles.overviewGrid}>
-          <div className={styles.overviewCard}>
-            <span className={styles.overviewLabel}>Total Scheduled Posts</span>
-            <span className={styles.overviewValue}>{overview.totalScheduled}</span>
-          </div>
-          <div className={styles.overviewCard}>
-            <span className={styles.overviewLabel}>Successfully Published</span>
-            <span className={`${styles.overviewValue} ${styles.valueSuccess}`}>{overview.totalPublished}</span>
-          </div>
-          <div className={styles.overviewCard}>
-            <span className={styles.overviewLabel}>Failed Posts</span>
-            <span className={`${styles.overviewValue} ${overview.totalFailed > 0 ? styles.valueError : ''}`}>{overview.totalFailed}</span>
-          </div>
-          <div className={styles.overviewCard}>
-            <span className={styles.overviewLabel}>Next Scheduled Post</span>
-            <span className={styles.overviewValueSmall}>{overview.nextPostLabel}</span>
-          </div>
+      <div className={styles.summaryStrip}>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Status</span>
+          {loading ? (
+            <span className={styles.skeletonPill} />
+          ) : (
+            <span className={`${styles.statusBadge} ${styles[`tone_${overview.publishingState.tone}`]}`}>
+              <span className={styles.statusDot} />
+              {overview.publishingState.label}
+            </span>
+          )}
         </div>
-      )}
 
-      {loading ? (
-        <div className={styles.emptyCard}>
-          <span className={styles.emptyText}>Loading publishing schedules...</span>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Next Publish</span>
+          {loading ? (
+            <span className={styles.skeletonLine} />
+          ) : (
+            <span className={styles.summaryValue}>{overview.nextPublishingTime}</span>
+          )}
         </div>
-      ) : schedules.length === 0 ? (
-        <div className={styles.emptyCard}>
-          <h3 className={styles.emptyTitle}>No Publishing Schedules Yet</h3>
-          <p className={styles.emptyText}>
-            Publishing schedules plan when your generated clips will be posted. Once you upload clips in a project, you can create a schedule plan with shared captions and cover thumbnails.
-          </p>
+
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Queued</span>
+          {loading ? (
+            <span className={styles.skeletonShort} />
+          ) : (
+            <span className={styles.summaryValue}>
+              {overview.queuedCount} {overview.queuedCount === 1 ? 'post' : 'posts'}
+            </span>
+          )}
         </div>
-      ) : (
-        <div className={styles.schedulesList}>
-          {schedules.map((sch) => {
-            const proj = projectMap.get(sch.projectId);
-            const projectName = proj?.name || 'Project';
-            const intervalLabel =
-              sch.intervalUnit === 'minutes'
-                ? `Every ${sch.intervalValue}m`
-                : `Every ${sch.intervalValue}h`;
+      </div>
 
-            const firstPostStr = sch.firstScheduledAt
-              ? `${formatDisplayDate(sch.firstScheduledAt)} at ${formatDisplayTime(sch.firstScheduledAt)}`
-              : '—';
+      <div className={styles.listArea}>
+        {loading ? (
+          <div className={styles.skeletonList}>
+            {[1, 2, 3].map((n) => (
+              <div key={n} className={styles.skeletonRow} />
+            ))}
+          </div>
+        ) : overview.upcomingEntries.length === 0 ? (
+          <div className={styles.emptyBox}>
+            <span className={styles.emptyIcon}>
+              <AppIcon name="calendar" />
+            </span>
+            <p className={styles.emptyTitle}>No upcoming scheduled posts</p>
+            <p className={styles.emptyText}>
+              {schedules.length > 0
+                ? 'All scheduled clips in your active plans have finished or are paused.'
+                : 'Generate clips in a project and configure a schedule to queue Instagram posts.'}
+            </p>
+          </div>
+        ) : (
+          <ul className={styles.upcomingList}>
+            {overview.upcomingEntries.map((item) => {
+              const badge = getEntryTone(item.status, item.scheduleStatus);
+              const formattedTime = `${formatDisplayDate(item.scheduledAt)} · ${formatDisplayTime(item.scheduledAt)}`;
 
-            const nextPostStr = sch.nextPlannedAt
-              ? `${formatDisplayDate(sch.nextPlannedAt)} at ${formatDisplayTime(sch.nextPlannedAt)}`
-              : firstPostStr;
-
-            return (
-              <article key={sch.id || sch.projectId} className={styles.scheduleCard}>
-                <div className={styles.cardMain}>
-                  <div className={styles.iconBox} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                      <line x1="16" y1="2" x2="16" y2="6" />
-                      <line x1="8" y1="2" x2="8" y2="6" />
-                      <line x1="3" y1="10" x2="21" y2="10" />
-                    </svg>
-                  </div>
-
-                  <div className={styles.infoArea}>
-                    <div className={styles.projectTitleRow}>
-                      <h3 className={styles.projectName}>{projectName}</h3>
-                      <span className={styles.statusPill}>Planned / Scheduled</span>
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={`/app/projects/${item.projectId}?stage=schedule`}
+                    className={styles.upcomingRow}
+                  >
+                    <span className={styles.rowIcon}>
+                      <AppIcon name="clock" />
+                    </span>
+                    <div className={styles.rowMain}>
+                      <div className={styles.rowTitle}>{item.clipName}</div>
+                      <div className={styles.rowMeta}>
+                        <span>{item.projectName}</span>
+                        <span aria-hidden="true">•</span>
+                        <span>{formattedTime}</span>
+                      </div>
                     </div>
-
-                    <div className={styles.metaRow}>
-                      <span className={styles.metaItem}>
-                        <strong>Clips:</strong> {sch.clipCount}
-                      </span>
-                      <span>•</span>
-                      <span className={styles.metaItem}>
-                        <strong>Interval:</strong> {intervalLabel}
-                      </span>
-                      <span>•</span>
-                      <span className={styles.metaItem}>
-                        <strong>First Post:</strong> {firstPostStr}
-                      </span>
-                      <span>•</span>
-                      <span className={styles.metaItem}>
-                        <strong>Next Post:</strong> {nextPostStr}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <Link
-                  href={`/projects/${sch.projectId}?stage=schedule`}
-                  className={styles.viewBtn}
-                >
-                  View Schedule
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      )}
+                    <span className={`${styles.entryBadge} ${styles[`tone_${badge.tone}`]}`}>
+                      {badge.label}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

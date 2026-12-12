@@ -23,7 +23,8 @@ export default function WorkspaceClipCard({
   sharedCaption,
   onPublishNow,
   onRetryEntry,
-  onCancelEntry
+  onCancelEntry,
+  onUnpublishEntry
 }) {
   const [confirmPublish, setConfirmPublish] = useState(false);
   const [isPublishingNow, setIsPublishingNow] = useState(false);
@@ -38,6 +39,10 @@ export default function WorkspaceClipCard({
       ? styles.failed
       : '';
 
+
+      
+      
+
   return (
     <article
       className={`${styles.clipCard} ${isPlaying ? styles.clipCardActive : ''} ${
@@ -45,7 +50,7 @@ export default function WorkspaceClipCard({
       }`}
     >
       {isPlaying ? (
-        <InlineVideo blob={clip.blob} onError={(msg) => console.warn(msg)} />
+        <InlineVideo  storageKey={clip?.storageKey} blob={clip.blob} onError={(msg) => console.warn(msg)} />
       ) : (
         <button
           type="button"
@@ -60,6 +65,17 @@ export default function WorkspaceClipCard({
 
           {clip.thumbnail ? (
             <ThumbnailImage blob={clip.thumbnail} alt={clip.name} className={styles.thumbImg} />
+          ) : clip.storageKey ? (
+            <video
+              src={`${(
+                process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+                'https://pub-8b315ef3f1df45c59435035c3f2cd82a.r2.dev'
+              ).replace(/\/+$/, '')}/${String(clip.storageKey).replace(/^\/+/, '')}#t=0.5`}
+              className={styles.thumbImg}
+              preload="metadata"
+              muted
+              playsInline
+            />
           ) : (
             <div className={styles.thumbFallback}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -153,6 +169,8 @@ export default function WorkspaceClipCard({
               ? '↻ Retrying'
               : entryStatus === 'failed'
               ? '✕ Failed'
+              : entryStatus === 'blocked'
+              ? '⛔ Blocked'
               : entryStatus === 'cancelled'
               ? '⊘ Cancelled'
               : '● Scheduled';
@@ -162,6 +180,8 @@ export default function WorkspaceClipCard({
               ? styles.statusPublished
               : entryStatus === 'failed'
               ? styles.statusFailed
+              : entryStatus === 'blocked'
+              ? styles.statusBlocked
               : entryStatus === 'processing' || entryStatus === 'retrying'
               ? styles.statusProcessing
               : entryStatus === 'cancelled'
@@ -193,6 +213,23 @@ export default function WorkspaceClipCard({
                     >
                       View on Instagram ↗
                     </a>
+                  ) : null}
+                  {hasSavedId && onUnpublishEntry ? (
+                    <button
+                      type="button"
+                      className={styles.cancelEntryBtn}
+                      disabled={isManagingEntry}
+                      onClick={async () => {
+                        setIsManagingEntry(true);
+                        try {
+                          await onUnpublishEntry(scheduleEntry.id);
+                        } finally {
+                          setIsManagingEntry(false);
+                        }
+                      }}
+                    >
+                      {isManagingEntry ? 'Updating...' : 'Mark Unpublished'}
+                    </button>
                   ) : null}
                 </div>
               ) : null}

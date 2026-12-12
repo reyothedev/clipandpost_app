@@ -1,0 +1,316 @@
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background-color: $surface;
+  border-right: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: $z-sidebar;
+  transition: width $transition-default, transform $transition-default;
+
+  @include respond-below(lg) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: $shadow-xl;
+  }
+}
+
+.sidebarCollapsed {
+  @include respond-above(lg) {
+    width: 74px;
+
+    .sidebarHeader {
+      padding: 0 $space-sm;
+      justify-content: center;
+      gap: $space-xs;
+    }
+
+    .brandName,
+    .navSectionLabel,
+    .navLabel,
+    .soonBadge,
+    .sandboxLabel {
+      display: none;
+    }
+
+    .brandLink {
+      display: none;
+    }
+
+    .navItem,
+    .navItemDisabled,
+    .sandboxLink {
+      justify-content: center;
+      padding: 10px;
+    }
+  }
+}
+
+.sidebarOpen {
+  @include respond-below(lg) {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.sidebarHeader {
+  height: 68px;
+  padding: 0 $space-md 0 $space-lg;
+  border-bottom: 1px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border-radius: $radius-lg;
+  padding: 4px;
+  margin-left: -4px;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.logoImage {
+  border-radius: $radius-lg;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid $border;
+}
+
+.brandName {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.collapseBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+  color: $text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: $primary-navy;
+    background-color: $surface-hover;
+    border-color: $border;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(lg) {
+    display: none;
+  }
+}
+
+.mobileCloseBtn {
+  display: none;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  color: $text-muted;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: $primary-navy;
+    background-color: $surface-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(lg) {
+    display: inline-flex;
+  }
+}
+
+.sidebarNav {
+  flex: 1;
+  padding: $space-lg $space-sm;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.navSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.navSectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $text-light;
+  padding: 0 12px $space-sm;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem,
+.navItemDisabled {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: $radius-control;
+  font-size: $text-sm;
+  font-weight: 500;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+}
+
+.navItem {
+  position: relative;
+  color: $text-secondary;
+  border: 1px solid transparent;
+
+  &:hover {
+    background-color: $surface-hover;
+    color: $primary-navy;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.navItemActive {
+  background-color: $primary-light;
+  color: $primary;
+  border-color: $primary-border;
+  font-weight: 600;
+
+  &:hover {
+    background-color: $primary-light;
+    color: $primary;
+  }
+}
+
+.navItemDisabled {
+  color: $text-light;
+  cursor: not-allowed;
+  user-select: none;
+  border: 1px solid transparent;
+  opacity: 0.78;
+}
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.soonBadge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  padding: 2px 6px;
+  border-radius: $radius-sm;
+}
+
+.sidebarFooter {
+  padding: $space-md $space-sm;
+  border-top: 1px solid $border;
+}
+
+.sandboxLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-muted;
+  border-radius: $radius-control;
+  border: 1px solid transparent;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    color: $primary-navy;
+    background-color: $surface-hover;
+    border-color: $border;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.sandboxLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

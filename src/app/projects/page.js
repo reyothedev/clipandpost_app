@@ -1,10 +1,7 @@
-import ProjectsDashboard from '@/components/screens/Projects/ProjectsDashboard/ProjectsDashboard';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Projects — ClipAndPost',
-  description: 'Manage local-first video clipping projects stored in your browser.',
-};
-
-export default function ProjectsPage() {
-  return <ProjectsDashboard />;
+export default async function LegacyProjectsPage({ searchParams }) {
+  const resolved = searchParams ? await searchParams : {};
+  const qs = new URLSearchParams(resolved).toString();
+  redirect(qs ? `/app/projects?${qs}` : '/app/projects');
 }

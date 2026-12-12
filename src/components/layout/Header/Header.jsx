@@ -9,13 +9,18 @@ import styles from './Header.module.scss';
 export default function Header() {
   const pathname = usePathname();
 
-  // Dashboard-related routes use DashboardLayout with its own sidebar and header
-  if (pathname?.startsWith('/dashboard') || pathname?.startsWith('/projects')) {
+  // Dashboard/app and login routes use their own dedicated layout without the sandbox header
+  if (
+    pathname?.startsWith('/app') ||
+    pathname?.startsWith('/dashboard') ||
+    pathname?.startsWith('/projects') ||
+    pathname === '/login'
+  ) {
     return null;
   }
 
-  const isDashboard = pathname?.startsWith('/dashboard');
-  const isProjects = pathname?.startsWith('/projects');
+  const isDashboard = pathname?.startsWith('/app/dashboard') || pathname?.startsWith('/dashboard');
+  const isProjects = pathname?.startsWith('/app/projects') || pathname?.startsWith('/projects');
   const isSandbox = pathname === '/';
 
   return (
@@ -38,13 +43,13 @@ export default function Header() {
 
         <nav className={styles.nav}>
           <Link
-            href="/dashboard"
+            href="/app/dashboard"
             className={`${styles.navLink} ${isDashboard ? styles.active : ''}`}
           >
             Dashboard
           </Link>
           <Link
-            href="/projects"
+            href="/app/projects"
             className={`${styles.navLink} ${isProjects ? styles.active : ''}`}
           >
             Projects

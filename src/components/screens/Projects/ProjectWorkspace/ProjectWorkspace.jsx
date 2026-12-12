@@ -70,7 +70,7 @@ export default function ProjectWorkspace({ projectId, initialStage = 'clips' }) 
           <span className={styles.errorIcon}>✕</span>
           <h2 className={styles.errorTitle}>Project Not Found</h2>
           <p className={styles.errorDesc}>{data.error}</p>
-          <Link href="/projects" className={styles.backButton}>← Back to Projects</Link>
+          <Link href="/app/projects" className={styles.backButton}>← Back to Projects</Link>
         </div>
       </div>
     );
@@ -187,6 +187,7 @@ export default function ProjectWorkspace({ projectId, initialStage = 'clips' }) 
           onPublishNow={planner.handlePublishNow}
           onRetryEntry={planner.handleRetryEntry}
           onCancelEntry={planner.handleCancelEntry}
+          onUnpublishEntry={planner.handleUnpublishEntry}
         />
 
         <UploadConfirmModal

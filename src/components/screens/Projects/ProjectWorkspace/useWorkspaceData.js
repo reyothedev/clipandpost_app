@@ -141,7 +141,7 @@ export function useWorkspaceData({ projectId, router }) {
       abortGeneration?.();
       try {
         await deleteProject(projectId);
-        router.push('/projects');
+        router.push('/app/projects');
       } catch (err) {
         setError(err.message || 'Failed to delete project.');
       }

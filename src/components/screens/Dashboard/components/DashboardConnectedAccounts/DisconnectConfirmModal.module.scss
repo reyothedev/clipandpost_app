@@ -1,11 +1,8 @@
-@use '@/styles/scss/variables' as *;
-@use '@/styles/scss/media_queries' as *;
-
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  background-color: rgba(15, 23, 42, 0.5);
+  z-index: $z-modal;
+  background-color: rgba(13, 27, 62, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,11 +12,11 @@
 .modalCard {
   background-color: $surface;
   border: 1px solid $border;
-  border-radius: $radius-md;
-  box-shadow: $shadow-md;
+  border-radius: $radius-card;
+  box-shadow: $shadow-xl;
   max-width: 440px;
   width: 100%;
-  padding: $space-xl;
+  padding: $space-lg;
   display: flex;
   flex-direction: column;
   gap: $space-md;
@@ -28,15 +25,15 @@
 .modalHeader {
   display: flex;
   align-items: center;
-  gap: $space-sm;
+  gap: 12px;
 }
 
 .modalIcon {
-  width: 36px;
-  height: 36px;
-  border-radius: $radius-sm;
-  background-color: #fef2f2;
-  border: 1px solid #fee2e2;
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-control;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
   color: $status-error;
   display: flex;
   align-items: center;
@@ -44,16 +41,15 @@
   flex-shrink: 0;
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 }
 
 .modalTitle {
   font-size: $text-base;
   font-weight: 700;
-  color: $navy-base;
-  margin: 0;
+  color: $primary-navy;
 }
 
 .modalBody {
@@ -63,8 +59,7 @@
 .modalText {
   font-size: $text-sm;
   color: $text-secondary;
-  line-height: 1.5;
-  margin: 0;
+  line-height: 1.55;
 }
 
 .modalActions {
@@ -76,44 +71,54 @@
 }
 
 .cancelBtn {
+  height: 36px;
   font-size: $text-xs;
-  font-weight: 500;
+  font-weight: 600;
   color: $text-secondary;
-  background: transparent;
+  background: $surface;
   border: 1px solid $border;
-  padding: 8px $space-md;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  transition: background-color $transition-fast, color $transition-fast;
 
   &:hover:not(:disabled) {
-    background-color: $surface-muted;
-    color: $navy-base;
+    background-color: $surface-hover;
+    color: $primary-navy;
   }
 
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }
 
 .confirmBtn {
+  height: 36px;
   font-size: $text-xs;
   font-weight: 600;
-  color: #ffffff;
+  color: $surface;
   background-color: $status-error;
-  border: 1px solid transparent;
-  padding: 8px $space-lg;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
+  border: 1px solid $status-error;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  transition: opacity $transition-fast;
 
   &:hover:not(:disabled) {
-    background-color: #b91c1c;
+    opacity: 0.92;
   }
 
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $status-error;
+    outline-offset: 2px;
   }
 }

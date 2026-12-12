@@ -125,7 +125,7 @@ export default function ProjectsDashboard() {
               <p className={styles.emptyText}>
                 Create your first project to import long video files (up to 3 hours), preview footage, and prepare Instagram Reels clips.
               </p>
-              <Link href="/projects/new" className={styles.createButton}>
+              <Link href="/app/projects/new" className={styles.createButton}>
                 + Create Your First Project
               </Link>
             </div>
@@ -139,7 +139,7 @@ export default function ProjectsDashboard() {
                   <div key={proj.id} className={styles.projectCard}>
                     {/* Thumbnail preview area */}
                     <Link
-                      href={`/projects/${proj.id}`}
+                      href={`/app/projects/${proj.id}`}
                       className={styles.cardThumbnailLink}
                     >
                       {video?.thumbnail ? (
@@ -170,7 +170,7 @@ export default function ProjectsDashboard() {
                     {/* Card Body */}
                     <div className={styles.cardBody}>
                       <div className={styles.cardHeader}>
-                        <Link href={`/projects/${proj.id}`} className={styles.cardTitleLink}>
+                        <Link href={`/app/projects/${proj.id}`} className={styles.cardTitleLink}>
                           <h2 className={styles.cardTitle}>{proj.name}</h2>
                         </Link>
                         <span
@@ -220,7 +220,7 @@ export default function ProjectsDashboard() {
                       {/* Card Actions */}
                       <div className={styles.cardActions}>
                         <Link
-                          href={`/projects/${proj.id}`}
+                          href={`/app/projects/${proj.id}`}
                           className={styles.openBtn}
                         >
                           Open Workspace

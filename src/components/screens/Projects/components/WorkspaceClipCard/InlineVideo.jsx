@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import styles from './InlineVideo.module.scss';
 
-export default function InlineVideo({ blob, onError }) {
+export default function InlineVideo({ blob, onError, storageKey }) {
   const videoRef = useRef(null);
   const [blobUrl, setBlobUrl] = useState(null);
 
@@ -25,14 +25,25 @@ export default function InlineVideo({ blob, onError }) {
       URL.revokeObjectURL(url);
     };
   }, [blob]);
+  
+  
+  
 
-  if (!blobUrl) return <div className={styles.fallback}>Loading...</div>;
+  const r2Base = (
+    process.env.NEXT_PUBLIC_R2_PUBLIC_URL ||
+    'https://pub-8b315ef3f1df45c59435035c3f2cd82a.r2.dev'
+  ).replace(/\/+$/, '');
+  const videoSrc = storageKey
+    ? `${r2Base}/${String(storageKey).replace(/^\/+/, '')}`
+    : blobUrl;
+
+  if (!videoSrc) return <div className={styles.fallback}>Loading...</div>;
 
   return (
     <div className={styles.inlineVideoBox}>
       <video
         ref={videoRef}
-        src={blobUrl}
+        src={videoSrc}
         className={styles.inlineVideo}
         controls
         autoPlay

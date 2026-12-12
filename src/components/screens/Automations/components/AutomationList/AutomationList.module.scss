@@ -1,0 +1,356 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.015em;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.emptyState {
+  background-color: $surface;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-card;
+  padding: $space-2xl $space-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-xs;
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-control;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-xs;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.emptyText {
+  font-size: $text-xs;
+  color: $text-muted;
+  max-width: 400px;
+  line-height: 1.55;
+}
+
+.emptyBtn {
+  margin-top: $space-sm;
+  height: 38px;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.listCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: $space-md;
+  padding: 12px $space-lg;
+  background-color: $surface-muted;
+  border-bottom: 1px solid $border;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+
+  @include respond-below(lg) {
+    display: none;
+  }
+}
+
+.actionsCol {
+  text-align: right;
+  min-width: 224px;
+}
+
+.listRows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: $space-md;
+  padding: 14px $space-lg;
+  border-bottom: 1px solid $border;
+  transition: background-color $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: $surface-muted;
+  }
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: $space-md;
+  }
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rowIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-lg;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.nameText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowName {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $primary-navy;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSub {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.triggerCell,
+.statusCell,
+.activityCell {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  font-size: $text-xs;
+  color: $text-secondary;
+
+  @include respond-below(lg) {
+    justify-content: space-between;
+  }
+}
+
+.mobileLabel {
+  display: none;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+
+  @include respond-below(lg) {
+    display: inline;
+  }
+}
+
+.triggerPill {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $primary-navy;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  padding: 3px 10px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: currentColor;
+}
+
+.statusActive {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.statusPaused {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.statusDraft {
+  background-color: $surface-hover;
+  color: $text-muted;
+  border: 1px solid $border;
+}
+
+.actionsCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 224px;
+
+  @include respond-below(lg) {
+    min-width: 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+}
+
+.actionBtn {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.deleteBtn {
+  padding: 0 8px;
+  color: $text-muted;
+
+  &:hover:not(:disabled) {
+    color: $status-error;
+    border-color: $status-error-border;
+    background-color: $status-error-bg;
+  }
+}
+
+.skeletonCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.skeletonRow {
+  height: 52px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

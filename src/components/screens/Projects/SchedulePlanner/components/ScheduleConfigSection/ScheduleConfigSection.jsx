@@ -80,13 +80,16 @@ export default function ScheduleConfigSection({
           <div className={styles.customIntervalRow}>
             <input
               type="number"
-              min="1"
+              min={intervalUnit === 'minutes' ? 5 : 1}
               max="9999"
               className={styles.customInput}
               value={intervalValue || ''}
               disabled={disabled}
-              placeholder="e.g. 45"
-              onChange={(e) => onIntervalValueChange(Math.max(1, parseInt(e.target.value, 10) || 1))}
+              placeholder={intervalUnit === 'minutes' ? 'e.g. 15' : 'e.g. 6'}
+              onChange={(e) => {
+                const minVal = intervalUnit === 'minutes' ? 5 : 1;
+                onIntervalValueChange(Math.max(minVal, parseInt(e.target.value, 10) || minVal));
+              }}
             />
             <select
               className={styles.unitSelect}

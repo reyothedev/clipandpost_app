@@ -10,9 +10,10 @@ export const INTERVAL_PRESETS = [
   { id: '6h', label: 'Every 6 hours', value: 6, unit: 'hours' },
   { id: '12h', label: 'Every 12 hours', value: 12, unit: 'hours' },
   { id: '24h', label: 'Every 24 hours', value: 24, unit: 'hours' },
-  { id: 'custom', label: 'Custom', value: null, unit: 'hours' }
+  { id: 'custom', label: 'Custom', value: null, unit: 'minutes' }
 ];
 
+export const MIN_INTERVAL_MINUTES = 5;
 export const MAX_CAPTION_LENGTH = 2200;
 
 /**
@@ -93,9 +94,14 @@ export const validateScheduleConfig = ({
     return { valid: false, error: "Interval unit must be 'minutes' or 'hours'." };
   }
 
+  const totalMinutes = intervalUnit === 'minutes' ? num : num * 60;
+  if (totalMinutes < MIN_INTERVAL_MINUTES) {
+    return { valid: false, error: `Posting interval must be at least ${MIN_INTERVAL_MINUTES} minutes.` };
+  }
+
   // Prevent unreasonable interval spans (e.g. over 1 year per post)
   const maxHours = 365 * 24;
-  const totalHours = intervalUnit === 'minutes' ? num / 60 : num;
+  const totalHours = totalMinutes / 60;
   if (totalHours > maxHours) {
     return { valid: false, error: 'Posting interval is too large.' };
   }

@@ -2,54 +2,36 @@
 
 import React, { useState, useEffect } from 'react';
 import styles from './DashboardConnectedAccounts.module.scss';
+import AppIcon from '@/components/common/AppIcon/AppIcon';
 import DisconnectConfirmModal from './DisconnectConfirmModal';
 import {
-  getConnectedAccount,
   initiateInstagramConnect,
-  disconnectAccount
+  disconnectAccount,
 } from '@/services/instagram/instagramService';
+import { getInstagramAvailability } from '../../dashboardUtils';
 
-export default function DashboardConnectedAccounts() {
-  const [account, setAccount] = useState(null);
-  const [isConfigured, setIsConfigured] = useState(true);
-  const [loading, setLoading] = useState(true);
+export default function DashboardConnectedAccounts({
+  account = null,
+  isConfigured = true,
+  loading = false,
+  fetchError = null,
+  initialSuccessMessage = null,
+  initialError = null,
+  onAccountUpdated,
+}) {
   const [isConnecting, setIsConnecting] = useState(false);
   const [isDisconnecting, setIsDisconnecting] = useState(false);
   const [showDisconnectModal, setShowDisconnectModal] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(() => {
-    if (typeof window === 'undefined') return null;
-    return new URLSearchParams(window.location.search).get('instagram_connected') === 'true'
-      ? 'Instagram account successfully connected.'
-      : null;
-  });
-  const [error, setError] = useState(() => {
-    if (typeof window === 'undefined') return null;
-    const err = new URLSearchParams(window.location.search).get('instagram_error');
-    return err ? decodeURIComponent(err) : null;
-  });
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const [successMessage, setSuccessMessage] = useState(initialSuccessMessage);
+  const [error, setError] = useState(initialError);
 
   useEffect(() => {
-    let active = true;
-    async function fetchAccountData() {
-      try {
-        const result = await getConnectedAccount();
-        if (!active) return;
-        setIsConfigured(result.configured);
-        setAccount(result.connected && result.account ? result.account : null);
-      } finally {
-        if (active) setLoading(false);
-      }
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('instagram_connected') || params.has('instagram_error') || params.has('session_id')) {
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
-
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('instagram_connected') || params.has('instagram_error')) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-    }
-
-    fetchAccountData();
-    return () => { active = false; };
   }, []);
 
   const handleConnect = async () => {
@@ -69,7 +51,7 @@ export default function DashboardConnectedAccounts() {
     setError(null);
     const result = await disconnectAccount(account?.instagram_user_id);
     if (result.success) {
-      setAccount(null);
+      onAccountUpdated?.(null);
       setShowDisconnectModal(false);
       setSuccessMessage('Instagram account disconnected.');
     } else {
@@ -78,110 +60,117 @@ export default function DashboardConnectedAccounts() {
     setIsDisconnecting(false);
   };
 
-  const isConnected = Boolean(account && account.username);
+  const info = getInstagramAvailability(account);
+  const activeError = error || fetchError;
+  const statusToneClass = !info.isConnected
+    ? styles.statusDisconnected
+    : info.isTokenExpired
+    ? styles.statusExpired
+    : styles.statusConnected;
+
+  const alertNotice = activeError
+    ? { message: activeError, isError: true, onDismiss: () => setError(null) }
+    : successMessage
+    ? { message: successMessage, isError: false, onDismiss: () => setSuccessMessage(null) }
+    : null;
 
   return (
-    <section className={styles.section} aria-label="Connected Accounts">
-      <div className={styles.sectionHeader}>
-        <h3 className={styles.sectionTitle}>Connected Accounts</h3>
-        <p className={styles.sectionSubtitle}>Manage social accounts connected to ClipAndPost.</p>
-      </div>
-
-      {error && (
-        <div className={`${styles.alertBox} ${styles.alertError}`} role="alert">
-          <span>{error}</span>
-          <button type="button" className={styles.alertDismiss} onClick={() => setError(null)}>✕</button>
+    <section className={styles.card} aria-label="Instagram Account">
+      <div className={styles.cardHeader}>
+        <div>
+          <h2 className={styles.cardTitle}>Instagram Account</h2>
+          <p className={styles.cardSubtitle}>Publishing identity &amp; connection health</p>
         </div>
-      )}
-
-      {successMessage && (
-        <div className={`${styles.alertBox} ${styles.alertSuccess}`} role="status">
-          <span>{successMessage}</span>
-          <button type="button" className={styles.alertDismiss} onClick={() => setSuccessMessage(null)}>✕</button>
-        </div>
-      )}
-
-      <div className={styles.accountsGrid}>
-        {loading ? (
-          <div className={styles.skeletonCard} aria-busy="true">
-            <div className={styles.skeletonHeader}>
-              <div className={`${styles.skeletonIcon} ${styles.shimmer}`} />
-              <div className={`${styles.skeletonLineSm} ${styles.shimmer}`} />
-            </div>
-            <div className={`${styles.skeletonLineMd} ${styles.shimmer}`} />
-            <div className={`${styles.skeletonBtn} ${styles.shimmer}`} />
-          </div>
-        ) : (
-          <div className={`${styles.accountCard} ${isConnected ? styles.cardConnected : styles.cardDisconnected}`}>
-            <div className={styles.cardTop}>
-              <div className={styles.platformInfo}>
-                <div className={styles.platformIconWrapper}>
-                  <svg className={styles.instagramSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                </div>
-                <div className={styles.platformDetails}>
-                  <h4 className={styles.platformName}>Instagram</h4>
-                  <p className={styles.platformSubtext}>
-                    {isConnected ? 'Professional Publishing' : 'Direct Publishing & Scheduling'}
-                  </p>
-                </div>
-              </div>
-
-              <span className={`${styles.statusBadge} ${isConnected ? styles.statusConnected : styles.statusNotConnected}`}>
-                <span className={styles.statusDot} />
-                {isConnected ? 'Connected' : 'Not connected'}
-              </span>
-            </div>
-
-            {!isConfigured && !isConnected && (
-              <div className={styles.configNotice}>
-                ⚠️ Meta credentials not configured. Please set App ID &amp; Secret in environment.
-              </div>
-            )}
-
-            <div className={styles.cardBody}>
-              {isConnected ? (
-                <div className={styles.userProfile}>
-                  {account.profile_picture_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={account.profile_picture_url} alt={account.username} className={styles.profileAvatar} />
-                  ) : (
-                    <div className={styles.avatarFallback}>{(account.username || 'IG').slice(0, 2).toUpperCase()}</div>
-                  )}
-                  <span className={styles.userHandle}>@{account.username}</span>
-                </div>
-              ) : (
-                <span className={styles.platformSubtext}>Status: Not connected</span>
-              )}
-
-              <div className={styles.cardActions}>
-                {isConnected ? (
-                  <button
-                    type="button"
-                    className={styles.disconnectBtn}
-                    onClick={() => setShowDisconnectModal(true)}
-                    disabled={isDisconnecting}
-                  >
-                    Disconnect
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.connectBtn}
-                    onClick={handleConnect}
-                    disabled={isConnecting || !isConfigured}
-                  >
-                    {isConnecting ? 'Connecting...' : 'Connect Instagram'}
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
+        {!loading && (
+          <span className={`${styles.statusBadge} ${statusToneClass}`}>
+            <span className={styles.statusDot} />
+            {info.badgeLabel}
+          </span>
         )}
       </div>
+
+      {alertNotice && (
+        <div className={`${styles.alertBox} ${alertNotice.isError ? styles.alertError : styles.alertSuccess}`} role={alertNotice.isError ? 'alert' : 'status'}>
+          <span>{alertNotice.message}</span>
+          <button type="button" className={styles.alertDismiss} onClick={alertNotice.onDismiss} aria-label="Dismiss notice">
+            <AppIcon name="x" />
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className={styles.skeletonBox} aria-busy="true">
+          <div className={styles.skeletonIdentity} />
+          <div className={styles.skeletonAvailability} />
+          <div className={styles.skeletonBtn} />
+        </div>
+      ) : (
+        <>
+          <div className={styles.identityPanel}>
+            {info.isConnected ? (
+              <div className={styles.profileRow}>
+                {account.profile_picture_url && !avatarFailed ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={account.profile_picture_url} alt={`@${account.username}`} className={styles.profileAvatar} onError={() => setAvatarFailed(true)} />
+                ) : (
+                  <div className={styles.avatarFallback}>{(account.username || 'IG').slice(0, 2).toUpperCase()}</div>
+                )}
+                <div className={styles.profileDetails}>
+                  <span className={styles.userHandle}>@{account.username}</span>
+                  <span className={styles.accountMeta}>
+                    {account.account_name && account.account_name !== account.username ? account.account_name : 'Instagram Professional Account'}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className={styles.profileRow}>
+                <div className={styles.instagramPlaceholder}><AppIcon name="instagram" /></div>
+                <div className={styles.profileDetails}>
+                  <span className={styles.disconnectedTitle}>No account connected</span>
+                  <span className={styles.accountMeta}>Connect an Instagram Business or Creator account</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className={`${styles.availabilityBox} ${info.isConnected && !info.isTokenExpired ? styles.availabilityReady : styles.availabilityPaused}`}>
+            <span className={styles.availabilityIcon}>
+              <AppIcon name={info.isConnected && !info.isTokenExpired ? 'shieldCheck' : 'alertCircle'} />
+            </span>
+            <div className={styles.availabilityCopy}>
+              <div className={styles.availabilityTitle}>{info.title}</div>
+              <p className={styles.availabilityDesc}>{info.description}</p>
+            </div>
+          </div>
+
+          {!isConfigured && !info.isConnected && (
+            <div className={styles.configNotice}>
+              <AppIcon name="alertTriangle" />
+              <span>Meta App ID &amp; Secret are not configured in the backend environment.</span>
+            </div>
+          )}
+
+          <div className={styles.cardActions}>
+            {info.isConnected ? (
+              <>
+                <button type="button" className={styles.reconnectBtn} onClick={handleConnect} disabled={isConnecting || isDisconnecting}>
+                  <AppIcon name="refreshCw" spin={isConnecting} />
+                  <span>{isConnecting ? 'Redirecting...' : 'Reconnect'}</span>
+                </button>
+                <button type="button" className={styles.disconnectBtn} onClick={() => setShowDisconnectModal(true)} disabled={isDisconnecting || isConnecting}>
+                  <AppIcon name="unlink" />
+                  <span>Disconnect</span>
+                </button>
+              </>
+            ) : (
+              <button type="button" className={styles.connectBtn} onClick={handleConnect} disabled={isConnecting || !isConfigured}>
+                <AppIcon name="instagram" />
+                <span>{isConnecting ? 'Connecting...' : 'Connect Instagram'}</span>
+              </button>
+            )}
+          </div>
+        </>
+      )}
 
       <DisconnectConfirmModal
         isOpen={showDisconnectModal}

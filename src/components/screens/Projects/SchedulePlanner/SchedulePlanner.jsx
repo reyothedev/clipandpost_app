@@ -56,7 +56,7 @@ export default function SchedulePlanner({ projectId }) {
           <p className={styles.emptyDesc}>
             To plan a publishing schedule, clips must first be generated and uploaded to Cloudflare storage from your workspace.
           </p>
-          <Link href={`/projects/${projectId}`} className={styles.returnWorkspaceBtn}>
+          <Link href={`/app/projects/${projectId}`} className={styles.returnWorkspaceBtn}>
             Return to Project Workspace
           </Link>
         </div>

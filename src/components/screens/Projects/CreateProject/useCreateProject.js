@@ -164,7 +164,7 @@ export function useCreateProject({ router }) {
       });
 
       setSubmitStatus('Starting clip generation...');
-      router.push(`/projects/${newProject.id}?autostart=1`);
+      router.push(`/app/projects/${newProject.id}?autostart=1`);
     } catch (err) {
       if (createdProjectId) {
         try { await deleteProject(createdProjectId); } catch { /* ignore */ }

@@ -1,0 +1,143 @@
+.pageContainer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.introCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pageTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+}
+
+.pageDescription {
+  font-size: $text-sm;
+  color: $text-muted;
+}
+
+.createBtn {
+  height: 40px;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: $shadow-sm;
+  white-space: nowrap;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.alertBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 12px $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+}
+
+.alertError {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.alertSuccess {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.alertContent {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.alertActions {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  flex-shrink: 0;
+}
+
+.retryBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  padding: 4px 10px;
+  border: 1px solid $status-error-border;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.dismissBtn {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-sm;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}

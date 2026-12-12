@@ -1,0 +1,148 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.015em;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.templatesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.templateCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $primary-border;
+    box-shadow: $shadow-md;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.iconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-control;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.triggerTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-muted;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  padding: 2px 9px;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.templateTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.templateDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.5;
+}
+
+.useTemplateBtn {
+  margin-top: auto;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface-muted;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $text-muted;
+    transition: color $transition-fast;
+  }
+
+  &:hover {
+    background-color: $primary-light;
+    border-color: $primary-border;
+    color: $primary;
+
+    svg {
+      color: $primary;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}

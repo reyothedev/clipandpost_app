@@ -1,10 +1,7 @@
-import CreateProject from '@/components/screens/Projects/CreateProject/CreateProject';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Create Project — ClipAndPost',
-  description: 'Create a project, choose a local video, and generate clips.',
-};
-
-export default function NewProjectPage() {
-  return <CreateProject />;
+export default async function LegacyNewProjectPage({ searchParams }) {
+  const resolved = searchParams ? await searchParams : {};
+  const qs = new URLSearchParams(resolved).toString();
+  redirect(qs ? `/app/projects/new?${qs}` : '/app/projects/new');
 }

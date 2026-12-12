@@ -24,9 +24,9 @@ export default function CreateProject() {
     <div className={styles.pageWrapper}>
       <div className={styles.container}>
         <nav className={styles.breadcrumb}>
-          <Link href="/dashboard" className={styles.crumbLink}>Dashboard</Link>
+          <Link href="/app/dashboard" className={styles.crumbLink}>Dashboard</Link>
           <span className={styles.crumbSep}>/</span>
-          <Link href="/projects" className={styles.crumbLink}>Projects</Link>
+          <Link href="/app/projects" className={styles.crumbLink}>Projects</Link>
           <span className={styles.crumbSep}>/</span>
           <span className={styles.crumbActive}>Create Project</span>
         </nav>
@@ -185,7 +185,7 @@ export default function CreateProject() {
             </div>
 
             <div className={styles.footerButtons}>
-              <Link href="/projects" className={styles.cancelLink}>Cancel</Link>
+              <Link href="/app/projects" className={styles.cancelLink}>Cancel</Link>
               <button type="submit" className={styles.submitBtn} disabled={!p.canSubmit}>
                 {p.isSubmitting ? p.submitStatus || 'Creating...' : 'Create Project & Generate Clips'}
               </button>

@@ -1,6 +1,4 @@
-import { Poppins as Font1 } from "next/font/google";
-import { Oxanium as Font2 } from "next/font/google";
-// import localFont from "next/font/local";
+import { Poppins as Font1, Oxanium as Font2, Inter } from "next/font/google";
 
 const font1 = Font1({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -12,26 +10,16 @@ const font2 = Font2({
   subsets: ["latin"],
   variable: "--font-primary",
 });
-
-// If local font requires
-
-// const localFont1 = localFont({
-//   src: [
-//     {
-//       path: "../../public/fonts/fontName.woff",
-//       weight: "500",
-//       style: "normal",
-//     },
-//   ],
-//   variable: "--font-local1",
-// });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export const FONTS = {
   font1: font1.className,
   font2: font2.className,
-  // font2: localFont1.className,
+  inter: inter.className,
+  interVariable: inter.variable,
 };
-
-// export const FONT_VARIABLES = `${font1.variable} ${localFont1.variable}`;
 
 export default FONTS;

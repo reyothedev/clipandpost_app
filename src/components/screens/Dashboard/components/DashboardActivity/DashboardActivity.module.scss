@@ -1,0 +1,159 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.015em;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.activityCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+.activityList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  border-bottom: 1px solid $border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.activityLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px $space-lg;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+  }
+
+  @include respond-below(sm) {
+    padding: 12px $space-md;
+  }
+}
+
+.eventIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.eventMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.eventTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: $text-sm;
+}
+
+.eventVerb {
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.eventClip {
+  font-weight: 500;
+  color: $text-secondary;
+}
+
+.eventMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.statusTag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  @include respond-below(sm) {
+    display: none;
+  }
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.tone_processing {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_error {
+  background-color: $status-error-bg;
+  color: $status-error;
+  border: 1px solid $status-error-border;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.tone_neutral {
+  background-color: $surface-hover;
+  color: $text-muted;
+  border: 1px solid $border;
+}

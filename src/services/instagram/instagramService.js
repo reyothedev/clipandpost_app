@@ -21,10 +21,16 @@ export const getConnectedAccount = async () => {
     }
 
     const data = await res.json();
+    const accounts = Array.isArray(data.accounts)
+      ? data.accounts
+      : data.account
+      ? [data.account]
+      : [];
     return {
       configured: data.configured !== false,
       connected: Boolean(data.connected && data.account),
       account: data.account || null,
+      accounts,
       message: data.message || ''
     };
   } catch (err) {
@@ -33,6 +39,7 @@ export const getConnectedAccount = async () => {
       configured: true,
       connected: false,
       account: null,
+      accounts: [],
       error: err.message
     };
   }

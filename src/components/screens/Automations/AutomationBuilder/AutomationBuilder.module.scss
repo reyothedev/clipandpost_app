@@ -1,0 +1,214 @@
+.pageContainer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  width: fit-content;
+  padding: 4px 0;
+  transition: color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    color: $primary-navy;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.pageTitle {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.draftBtn,
+.activateBtn {
+  height: 40px;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.draftBtn {
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  color: $primary-navy;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+}
+
+.activateBtn {
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+  box-shadow: $shadow-sm;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px $space-md;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.builderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: $space-lg;
+  align-items: start;
+
+  @include respond-below(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.configColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  min-width: 0;
+}
+
+.previewColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  position: sticky;
+  top: 88px;
+  height: clamp(460px, calc(100vh - 112px), 720px);
+
+  @include respond-below(lg) {
+    position: static;
+    height: auto;
+  }
+}
+
+.previewFooterActions {
+  display: flex;
+  flex-shrink: 0;
+
+  .activateBtn {
+    width: 100%;
+    height: 44px;
+    justify-content: center;
+    font-size: $text-sm;
+  }
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: $space-lg;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeletonMain {
+  height: 460px;
+  border-radius: $radius-card;
+  background-color: $surface-hover;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonSide {
+  height: 360px;
+  border-radius: $radius-card;
+  background-color: $surface-hover;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

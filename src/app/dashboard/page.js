@@ -1,10 +1,7 @@
-import Dashboard from '@/components/screens/Dashboard/Dashboard';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Dashboard — ClipAndPost',
-  description: 'Manage your videos and publishing workflow.',
-};
-
-export default function DashboardPage() {
-  return <Dashboard />;
+export default async function LegacyDashboardPage({ searchParams }) {
+  const resolved = searchParams ? await searchParams : {};
+  const qs = new URLSearchParams(resolved).toString();
+  redirect(qs ? `/app/dashboard?${qs}` : '/app/dashboard');
 }

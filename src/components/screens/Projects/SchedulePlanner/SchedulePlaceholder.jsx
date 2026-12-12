@@ -41,15 +41,15 @@ export default function SchedulePlaceholder({ projectId }) {
     <div className={styles.container}>
       {/* Breadcrumb Navigation */}
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/dashboard" className={styles.crumbLink}>
+        <Link href="/app/dashboard" className={styles.crumbLink}>
           Dashboard
         </Link>
         <span className={styles.crumbSeparator}>/</span>
-        <Link href="/projects" className={styles.crumbLink}>
+        <Link href="/app/projects" className={styles.crumbLink}>
           Projects
         </Link>
         <span className={styles.crumbSeparator}>/</span>
-        <Link href={`/projects/${projectId}`} className={styles.crumbLink}>
+        <Link href={`/app/projects/${projectId}`} className={styles.crumbLink}>
           {projectName}
         </Link>
         <span className={styles.crumbSeparator}>/</span>
@@ -91,7 +91,7 @@ export default function SchedulePlaceholder({ projectId }) {
         )}
 
         <div className={styles.actions}>
-          <Link href={`/projects/${projectId}`} className={styles.backBtn}>
+          <Link href={`/app/projects/${projectId}`} className={styles.backBtn}>
             ← Back to Workspace
           </Link>
         </div>

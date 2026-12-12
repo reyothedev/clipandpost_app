@@ -1,0 +1,260 @@
+.topHeader {
+  min-height: 68px;
+  background-color: $surface;
+  border-bottom: 1px solid $border;
+  padding: $space-sm $space-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+
+  @include respond-below(md) {
+    padding: $space-sm $space-md;
+    gap: $space-sm;
+  }
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  min-width: 0;
+
+  @include respond-below(sm) {
+    gap: $space-sm;
+  }
+}
+
+.menuToggleBtn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $surface;
+  color: $primary-navy;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(lg) {
+    display: inline-flex;
+  }
+
+  @include respond-below(sm) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.titleBlock {
+  min-width: 0;
+}
+
+.pageTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+
+  @include respond-below(sm) {
+    font-size: $text-base;
+  }
+}
+
+.pageSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @include respond-below(sm) {
+    display: none;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+
+  @include respond-below(sm) {
+    gap: 6px;
+  }
+}
+
+.newProjectBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 $space-md;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border: 1px solid $primary;
+  border-radius: $radius-control;
+  box-shadow: $shadow-sm;
+  transition: background-color $transition-fast, border-color $transition-fast, transform $transition-fast;
+  white-space: nowrap;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+    border-color: $primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(sm) {
+    height: 34px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+}
+
+.iconBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  color: $text-secondary;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+    color: $primary-navy;
+    border-color: $border-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(sm) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.avatarBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-control;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  border: 1px solid $primary-navy;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.92;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  @include respond-below(sm) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.profileMenuWrap {
+  position: relative;
+}
+
+.profileMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 210px;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  box-shadow: $shadow-lg;
+  padding: 6px;
+  z-index: $z-header;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profileEmail {
+  font-size: $text-xs;
+  color: $text-muted;
+  padding: 6px 10px;
+  border-bottom: 1px solid $border;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.signOutMenuItem {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  border-radius: $radius-lg;
+  transition: background-color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
