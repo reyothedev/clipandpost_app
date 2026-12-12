@@ -162,79 +162,160 @@ export function hydrateFollowGateState(existing = {}, accountUsername = '') {
   };
 }
 
+export function buildAutomationDisplayName({ triggerType, triggerConfig }) {
+  const keywords = parseKeywords(triggerConfig?.keywordsText);
+  const kwSuffix = keywords.length > 0 ? `: ${keywords.slice(0, 2).join(', ')}` : '';
+  if (triggerType === 'comment_post') {
+    if (kwSuffix) return `Comment${kwSuffix}`;
+    return triggerConfig?.postScope === 'specific'
+      ? 'Comment on Specific Post'
+      : 'Comment on a Post';
+  }
+  if (triggerType === 'story_reply') {
+    return kwSuffix ? `Story Reply${kwSuffix}` : 'Story Reply';
+  }
+  return kwSuffix ? `Keyword DM${kwSuffix}` : 'Keyword in DM';
+}
+
+function keywordsTargetId(triggerType) {
+  if (triggerType === 'comment_post') return 'comment-keywords-input';
+  if (triggerType === 'story_reply') return 'story-keywords-input';
+  return 'dm-keywords-input';
+}
+
 export function validateAutomationForm({
-  name,
   triggerType,
   triggerConfig,
   followGate,
   replyMessage,
-  hasButton,
   buttonLabel,
   buttonUrl,
   targetStatus,
   followGateCapability,
 }) {
-  if (!name.trim()) return 'Please enter an automation name.';
-
   if (targetStatus === 'active') {
     if (followGate?.enabled && !followGateCapability?.supported) {
-      return (
-        followGateCapability?.limitation ||
-        'Follow to Continue cannot be activated because the connected Instagram account lacks Messaging permissions.'
-      );
+      return {
+        field: 'followGateSection',
+        targetId: 'follow-gate-section',
+        message:
+          followGateCapability?.limitation ||
+          'Follow to Continue cannot be activated until Direct Messaging permissions are enabled for your connected Instagram account.',
+      };
     }
     if (triggerType === 'keyword_dm' && parseKeywords(triggerConfig.keywordsText).length === 0) {
-      return 'Add at least one trigger keyword before activating.';
+      return {
+        field: 'keywordsText',
+        targetId: 'dm-keywords-input',
+        message: 'Add at least one trigger keyword before activating.',
+      };
     }
     if (
       triggerType === 'comment_post' &&
       triggerConfig.postScope === 'specific' &&
       !String(triggerConfig.postReference || '').trim()
     ) {
-      return 'Select or enter a target Instagram post before activating.';
+      return {
+        field: 'postReference',
+        targetId: 'specific-post-input',
+        message: 'Select or enter a target Instagram post before activating.',
+      };
     }
     if (triggerType === 'comment_post') {
-      const validReplies = (Array.isArray(triggerConfig.commentReplies)
+      const rawReplies = Array.isArray(triggerConfig.commentReplies)
         ? triggerConfig.commentReplies
-        : []
-      )
-        .map((r) => String(r || '').trim())
-        .filter(Boolean);
+        : [];
+      const validReplies = rawReplies.map((r) => String(r || '').trim()).filter(Boolean);
+      const firstEmptyIdx = rawReplies.findIndex((r) => !String(r || '').trim());
+      const replyTargetId =
+        firstEmptyIdx >= 0 ? `comment-reply-input-${firstEmptyIdx}` : 'comment-reply-input-0';
       if (validReplies.length < 3) {
-        return 'Please enter at least 3 comment replies before activating.';
+        return {
+          field: 'commentReplies',
+          targetId: replyTargetId,
+          message: 'Please enter at least 3 comment replies before activating.',
+        };
       }
       if (validReplies.length > 5) {
-        return 'You can add up to 5 comment replies.';
+        return {
+          field: 'commentReplies',
+          targetId: 'comment-reply-input-0',
+          message: 'You can add up to 5 comment replies.',
+        };
       }
     }
     if (!replyMessage.trim()) {
-      return 'Please enter a DM message before activating.';
+      return {
+        field: 'replyMessage',
+        targetId: 'reply-message-editor',
+        message: 'Please enter a DM message before activating.',
+      };
     }
     if (followGate?.enabled) {
       if (!String(followGate.followRequestMessage || '').trim()) {
-        return 'Please enter a follow request message before activating.';
+        return {
+          field: 'followRequestMessage',
+          targetId: 'follow-request-message',
+          message: 'Please enter a follow request message before activating.',
+        };
       }
       if (!String(followGate.postFollowMessage || '').trim()) {
-        return 'Please enter a post-follow success message before activating.';
+        return {
+          field: 'postFollowMessage',
+          targetId: 'post-follow-message',
+          message: 'Please enter a post-follow success message before activating.',
+        };
       }
-    }
-  }
-
-  if (followGate?.enabled) {
-    const gUrl = String(followGate.gatedButtonUrl || '').trim();
-    if (gUrl && !/^https?:\/\/.+/i.test(gUrl)) {
-      return 'Gated link URL must begin with http:// or https://.';
     }
   }
 
   if (buttonUrl.trim()) {
     if (!buttonLabel.trim()) {
-      return 'Please enter a button label for your Link URL.';
+      return {
+        field: 'buttonLabel',
+        targetId: 'button-label-input',
+        message: 'Please enter a button label for your Link URL.',
+      };
     }
     if (!/^https?:\/\/.+/i.test(buttonUrl.trim())) {
-      return 'Link URL must begin with http:// or https://.';
+      return {
+        field: 'buttonUrl',
+        targetId: 'button-url-input',
+        message: 'Link URL must begin with http:// or https://.',
+      };
     }
   }
 
+  return null;
+}
+
+export function mapApiErrorToField(message, triggerType) {
+  const text = String(message || '').trim();
+  const lower = text.toLowerCase();
+  if (!text) return null;
+  if (lower.includes('keyword')) {
+    return { field: 'keywordsText', targetId: keywordsTargetId(triggerType), message: text };
+  }
+  if (lower.includes('target instagram post')) {
+    return { field: 'postReference', targetId: 'specific-post-input', message: text };
+  }
+  if (lower.includes('comment repl')) {
+    return { field: 'commentReplies', targetId: 'comment-reply-input-0', message: text };
+  }
+  if (lower.includes('dm message')) {
+    return { field: 'replyMessage', targetId: 'reply-message-editor', message: text };
+  }
+  if (lower.includes('follow request message')) {
+    return { field: 'followRequestMessage', targetId: 'follow-request-message', message: text };
+  }
+  if (lower.includes('post-follow success message')) {
+    return { field: 'postFollowMessage', targetId: 'post-follow-message', message: text };
+  }
+  if (lower.includes('button label')) {
+    return { field: 'buttonLabel', targetId: 'button-label-input', message: text };
+  }
+  if (lower.includes('link url') || lower.includes('button url')) {
+    return { field: 'buttonUrl', targetId: 'button-url-input', message: text };
+  }
   return null;
 }

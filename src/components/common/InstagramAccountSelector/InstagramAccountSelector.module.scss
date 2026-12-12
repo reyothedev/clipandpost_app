@@ -1,0 +1,87 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  .label {
+    white-space: nowrap;
+  }
+
+  .select {
+    height: 36px;
+    min-width: 190px;
+  }
+
+  @include respond-below(sm) {
+    flex-direction: column;
+    align-items: stretch;
+
+    .select {
+      min-width: 0;
+    }
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $primary;
+    flex-shrink: 0;
+  }
+}
+
+.selectWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border-strong;
+  background-color: $surface;
+  color: $primary-navy;
+  font-family: inherit;
+  font-size: $text-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background-color: $surface-muted;
+    color: $text-muted;
+    cursor: not-allowed;
+  }
+}
+
+.helperText {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}

@@ -1,0 +1,290 @@
+.previewShell {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-lg;
+  overflow: hidden;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding: 10px $space-md;
+  background-color: $surface-muted;
+  border-bottom: 1px solid $border;
+}
+
+.windowDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: $radius-full;
+  background-color: $border-strong;
+}
+
+.previewTitle {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.previewTag {
+  font-size: 11px;
+  font-weight: 500;
+  color: $primary;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  border-radius: $radius-full;
+  padding: 2px 8px;
+
+  @include respond-below(sm) {
+    display: none;
+  }
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+  padding: $space-md;
+
+  @include respond-below(sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panelCard {
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panelIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-md;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.panelLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.reelStage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reelFrame {
+  width: 56px;
+  height: 84px;
+  border-radius: $radius-lg;
+  background: linear-gradient(160deg, $primary-navy 0%, $navy-surface 100%);
+  border: 1px solid $navy-surface;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.reelBadge {
+  align-self: flex-end;
+  font-size: 9px;
+  font-weight: 600;
+  color: $surface;
+  background-color: rgba($surface, 0.16);
+  padding: 1px 5px;
+  border-radius: $radius-sm;
+}
+
+.playBadge {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  background-color: rgba($surface, 0.2);
+  color: $surface;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.reelBars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barWide {
+  width: 100%;
+  height: 3px;
+  border-radius: $radius-full;
+  background-color: rgba($surface, 0.45);
+}
+
+.barShort {
+  width: 65%;
+  height: 3px;
+  border-radius: $radius-full;
+  background-color: rgba($surface, 0.25);
+}
+
+.reelMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.metaLineStrong {
+  height: 8px;
+  width: 82%;
+  border-radius: $radius-full;
+  background-color: $border-strong;
+}
+
+.metaLineMuted {
+  height: 7px;
+  width: 58%;
+  border-radius: $radius-full;
+  background-color: $border;
+}
+
+.schedulePill {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: $radius-md;
+  background-color: $surface;
+  border: 1px solid $border;
+  font-size: 11px;
+  font-weight: 500;
+  color: $text-secondary;
+  width: fit-content;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    color: $primary;
+    flex-shrink: 0;
+  }
+}
+
+.flowStack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.triggerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: $radius-md;
+  background-color: $surface;
+  border: 1px solid $border;
+  font-size: 11px;
+  font-weight: 500;
+  color: $text-secondary;
+  width: fit-content;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    color: $primary;
+    flex-shrink: 0;
+  }
+}
+
+.dmBubble {
+  background-color: $surface;
+  border: 1px solid $primary-border;
+  border-radius: $radius-lg;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dmText {
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.dmCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: $radius-md;
+  background-color: $primary-light;
+  color: $primary;
+  font-size: 11px;
+  font-weight: 600;
+
+  svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+  }
+}
+
+.flowFooter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: $text-muted;
+
+  svg {
+    width: 11px;
+    height: 11px;
+    color: $status-success;
+    flex-shrink: 0;
+  }
+}

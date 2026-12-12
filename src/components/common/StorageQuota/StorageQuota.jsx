@@ -34,14 +34,14 @@ export default function StorageQuota({ onQuotaChange }) {
       setPersisting(true);
       const granted = await requestPersistentStorage();
       if (granted) {
-        setPersistMessage('Persistent browser storage granted.');
+        setPersistMessage('Device storage protection enabled.');
       } else {
-        setPersistMessage('Persistent storage denied or managed by browser.');
+        setPersistMessage('Storage protection was declined by your browser.');
       }
       await fetchQuota();
       setTimeout(() => setPersistMessage(null), 4000);
     } catch {
-      setPersistMessage('Failed to request persistent storage.');
+      setPersistMessage('Unable to update device storage protection.');
     } finally {
       setPersisting(false);
     }
@@ -70,13 +70,13 @@ export default function StorageQuota({ onQuotaChange }) {
             <line x1="6" y1="6" x2="6.01" y2="6" />
             <line x1="6" y1="18" x2="6.01" y2="18" />
           </svg>
-          <span className={styles.title}>Browser Local Storage</span>
+          <span className={styles.title}>Device Storage</span>
           <span
             className={`${styles.persistenceBadge} ${
               isPersistent ? styles.badgePersistent : styles.badgeVolatile
             }`}
           >
-            {isPersistent ? 'Persistent' : 'Standard'}
+            {isPersistent ? 'Protected' : 'Standard'}
           </span>
         </div>
 
@@ -86,9 +86,9 @@ export default function StorageQuota({ onQuotaChange }) {
             className={styles.persistButton}
             onClick={handleRequestPersist}
             disabled={persisting}
-            title="Request the browser to prevent automatic cache clearing"
+            title="Ask your browser to protect saved project videos from automatic cleanup"
           >
-            {persisting ? 'Requesting...' : 'Enable Persistence'}
+            {persisting ? 'Requesting...' : 'Protect Storage'}
           </button>
         )}
       </div>

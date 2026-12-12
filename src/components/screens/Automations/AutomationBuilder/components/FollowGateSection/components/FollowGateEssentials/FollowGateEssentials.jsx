@@ -2,12 +2,16 @@
 
 import React from 'react';
 import styles from './FollowGateEssentials.module.scss';
+import FieldError from '../../../FieldError/FieldError';
 
 export default function FollowGateEssentials({
   followGate,
   handleDisplay,
   onUpdateField,
+  fieldError = null,
 }) {
+  const errField = fieldError?.field;
+  const errMsg = fieldError?.message;
   return (
     <div className={styles.stack}>
       <div className={styles.fieldGroup}>
@@ -18,11 +22,13 @@ export default function FollowGateEssentials({
           id="follow-request-message"
           rows={2}
           maxLength={1000}
-          className={styles.textarea}
+          className={`${styles.textarea} ${errField === 'followRequestMessage' ? styles.inputError : ''}`.trim()}
           placeholder={`Hey! Please follow ${handleDisplay} first, then tap "I'm Following" so I can verify and send your link.`}
           value={followGate.followRequestMessage ?? ''}
           onChange={(e) => onUpdateField({ followRequestMessage: e.target.value })}
+          aria-invalid={errField === 'followRequestMessage'}
         />
+        {errField === 'followRequestMessage' && <FieldError message={errMsg} />}
       </div>
 
       <div className={styles.twoCol}>
@@ -65,11 +71,13 @@ export default function FollowGateEssentials({
           id="post-follow-message"
           rows={2}
           maxLength={1000}
-          className={styles.textarea}
+          className={`${styles.textarea} ${errField === 'postFollowMessage' ? styles.inputError : ''}`.trim()}
           placeholder="Thanks for following! Here is the content you requested:"
           value={followGate.postFollowMessage ?? ''}
           onChange={(e) => onUpdateField({ postFollowMessage: e.target.value })}
+          aria-invalid={errField === 'postFollowMessage'}
         />
+        {errField === 'postFollowMessage' && <FieldError message={errMsg} />}
       </div>
     </div>
   );

@@ -1,8 +1,19 @@
-import { redirect } from 'next/navigation';
+import ProjectWorkspace from '@/components/screens/Projects/ProjectWorkspace/ProjectWorkspace';
 
-export default async function LegacyProjectWorkspacePage({ params, searchParams }) {
+export const metadata = {
+  title: 'Project Workspace — ClipAndPost',
+  description: 'Local video import, clip generation, and scheduling workspace.',
+};
+
+export default async function ProjectWorkspacePage({ params, searchParams }) {
   const resolvedParams = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
-  const qs = new URLSearchParams(resolvedSearchParams).toString();
-  redirect(qs ? `/app/projects/${resolvedParams.id}?${qs}` : `/app/projects/${resolvedParams.id}`);
+  const initialStage = resolvedSearchParams?.stage === 'schedule' ? 'schedule' : 'clips';
+
+  return (
+    <ProjectWorkspace
+      projectId={resolvedParams.id}
+      initialStage={initialStage}
+    />
+  );
 }

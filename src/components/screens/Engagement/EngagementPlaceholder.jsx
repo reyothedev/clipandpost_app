@@ -34,11 +34,11 @@ export default function EngagementPlaceholder({ mode = 'conversations' }) {
         <p className={styles.description}>{copy.description}</p>
 
         <div className={styles.actions}>
-          <Link href="/app/automations" className={styles.primaryLink}>
+          <Link href="/automations" className={styles.primaryLink}>
             <AppIcon name="zap" />
             <span>Open DM Automations</span>
           </Link>
-          <Link href="/app/dashboard" className={styles.secondaryLink}>
+          <Link href="/" className={styles.secondaryLink}>
             Back to Dashboard
           </Link>
         </div>

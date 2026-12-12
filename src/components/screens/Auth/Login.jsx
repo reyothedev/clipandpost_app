@@ -8,7 +8,7 @@ import FONTS from '@/styles/fonts';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
 import { getSupabaseBrowserClient, syncAuthCookies } from '@/lib/supabaseClient';
 
-export default function Login({ nextPath = '/app/dashboard', initialError = null }) {
+export default function Login({ nextPath = '/', initialError = null }) {
   const router = useRouter();
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('');
@@ -24,7 +24,7 @@ export default function Login({ nextPath = '/app/dashboard', initialError = null
 
     const supabase = getSupabaseBrowserClient();
     if (!supabase) {
-      setError('Authentication is not configured. Please check Supabase environment variables.');
+      setError('Sign-in is temporarily unavailable. Please try again shortly.');
       return;
     }
 

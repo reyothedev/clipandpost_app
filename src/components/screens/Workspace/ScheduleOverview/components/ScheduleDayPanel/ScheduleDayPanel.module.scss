@@ -1,0 +1,263 @@
+.panelCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  align-self: start;
+  position: sticky;
+  top: 84px;
+
+  @include respond-below(lg) {
+    position: static;
+  }
+}
+
+.panelHeader {
+  padding-bottom: $space-sm;
+  border-bottom: 1px solid $border;
+}
+
+.panelTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.panelSub {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.emptyBox {
+  padding: $space-xl $space-md;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  border: 1px dashed $border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-xs;
+}
+
+.emptyIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-control;
+  background-color: $primary-light;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.emptyText {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.5;
+}
+
+.projectsBtn {
+  margin-top: $space-xs;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.entryList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.entryCard {
+  padding: 12px;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entryTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.timeTag {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.tone_active,
+.tone_processing {
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+}
+
+.tone_error {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.tone_neutral {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  color: $text-secondary;
+}
+
+.entryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.clipTitle {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $primary-navy;
+  word-break: break-word;
+}
+
+.projectLink {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  width: fit-content;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.errorText {
+  font-size: 11px;
+  color: $status-error;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.entryActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.secondaryBtn,
+.dangerBtn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: $radius-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.primaryBtn {
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+}
+
+.secondaryBtn {
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $primary-navy;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+}
+
+.dangerBtn {
+  padding: 0 8px;
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $text-muted;
+
+  &:hover:not(:disabled) {
+    color: $status-error;
+    background-color: $status-error-bg;
+    border-color: $status-error-border;
+  }
+}

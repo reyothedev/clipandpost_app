@@ -164,7 +164,7 @@ export function useProjectUpload({ projectId, clips, isGenerating, onLocalCleanu
       console.error('[useProjectUpload] Local IndexedDB cleanup failed:', err);
       setCleanupFailed(true);
       setUploadError(
-        'All clips uploaded to cloud, but local IndexedDB cleanup failed. Click Retry Cleanup.'
+        'All clips are uploaded, but temporary device cleanup did not finish. Click Retry Cleanup.'
       );
       return false;
     }
@@ -200,7 +200,7 @@ export function useProjectUpload({ projectId, clips, isGenerating, onLocalCleanu
         // Step 1 & 2: Upload to R2 only if not already uploaded
         if (!alreadyInR2) {
           if (!clip.blob) {
-            throw new Error(`Clip "${clip.name}" has no local video data.`);
+            throw new Error(`Clip "${clip.name}" is missing video data on this device.`);
           }
           const mimeType = clip.blob.type || 'video/mp4';
           const presignData = await requestPresignedUrl({
@@ -256,7 +256,7 @@ export function useProjectUpload({ projectId, clips, isGenerating, onLocalCleanu
             uploadStatus: 'metadata_failed',
             r2Uploaded: true,
             storageKey,
-            lastError: metaErr?.message || 'Supabase metadata save failed.'
+            lastError: metaErr?.message || "We couldn't save your clip details."
           }).catch(() => {});
           throw metaErr;
         }
@@ -326,17 +326,16 @@ export function useProjectUpload({ projectId, clips, isGenerating, onLocalCleanu
         const statusData = await statusRes.json();
 
         if (!statusRes.ok || !statusData.success) {
-          throw new Error(statusData.error || 'Failed to verify upload backend status.');
+          throw new Error(statusData.error || 'Unable to prepare uploads right now. Please try again.');
         }
         if (!statusData.r2Configured) {
-          throw new Error('Cloudflare R2 credentials are not configured on the server.');
+          throw new Error('Media storage is temporarily unavailable. Please try again later.');
         }
         if (!statusData.bucket?.isConfigured || !statusData.bucket?.bucketExists) {
-          const bucketName = statusData.bucket?.bucketName || 'clipandpost-media';
-          throw new Error(`Cloudflare R2 bucket "${bucketName}" is not ready or does not exist.`);
+          throw new Error('Media storage is temporarily unavailable. Please try again later.');
         }
         if (!statusData.supabaseConfigured) {
-          throw new Error('Supabase is not configured on the server.');
+          throw new Error('Something went wrong connecting to your account data. Please try again later.');
         }
 
         const verifiedIds = new Set(

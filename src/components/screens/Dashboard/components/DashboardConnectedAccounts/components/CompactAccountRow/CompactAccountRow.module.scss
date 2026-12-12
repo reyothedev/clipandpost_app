@@ -1,0 +1,153 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  border: 1px solid $border;
+  flex-shrink: 0;
+}
+
+.avatarFallback {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.username {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: $radius-full;
+  background-color: currentColor;
+}
+
+.toneConnected {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.toneExpired {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+}
+
+.subText {
+  font-size: $text-xs;
+  color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $text-secondary;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+    color: $primary-navy;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.disconnectIconBtn {
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+    border-color: $status-error-border;
+    color: $status-error;
+  }
+}

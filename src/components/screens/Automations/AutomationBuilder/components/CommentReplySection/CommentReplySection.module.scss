@@ -113,6 +113,15 @@
   }
 }
 
+.inputError {
+  border-color: $status-error;
+
+  &:focus {
+    border-color: $status-error;
+    box-shadow: 0 0 0 3px $status-error-bg;
+  }
+}
+
 .removeBtn {
   width: 34px;
   height: 34px;

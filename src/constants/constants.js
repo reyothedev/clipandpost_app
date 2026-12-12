@@ -2,37 +2,30 @@ export const DASHBOARD_NAV_ITEMS = [
   {
     id: 'dashboard',
     label: 'Dashboard',
-    href: '/app/dashboard',
+    href: '/',
     implemented: true,
     iconName: 'layoutGrid',
   },
   {
     id: 'projects',
     label: 'Projects',
-    href: '/app/projects',
+    href: '/projects',
     implemented: true,
     iconName: 'folder',
   },
   {
     id: 'schedule',
     label: 'Schedule',
-    href: null,
-    implemented: false,
+    href: '/schedule',
+    implemented: true,
     iconName: 'calendar',
   },
   {
     id: 'published',
     label: 'Published',
-    href: null,
-    implemented: false,
+    href: '/published',
+    implemented: true,
     iconName: 'checkCircle',
-  },
-  {
-    id: 'settings',
-    label: 'Settings',
-    href: null,
-    implemented: false,
-    iconName: 'settings',
   },
 ];
 
@@ -40,21 +33,21 @@ export const ENGAGEMENT_NAV_ITEMS = [
   {
     id: 'automations',
     label: 'DM Automations',
-    href: '/app/automations',
+    href: '/automations',
     implemented: true,
     iconName: 'zap',
   },
   {
     id: 'conversations',
     label: 'Conversations',
-    href: '/app/conversations',
+    href: '/conversations',
     implemented: true,
     iconName: 'messageSquare',
   },
   {
     id: 'contacts',
     label: 'Contacts',
-    href: '/app/contacts',
+    href: '/contacts',
     implemented: true,
     iconName: 'users',
   },
@@ -122,50 +115,68 @@ export const AUTOMATION_TRIGGERS = [
 ];
 
 export function getDashboardHeaderMeta(pathname) {
-  if (pathname === '/app/automations/new') {
+  if (pathname === '/automations/new') {
     return {
       title: 'Create Automation',
       subtitle: 'Configure trigger settings, connected Instagram account, and automated DM reply.',
     };
   }
-  if (pathname?.startsWith('/app/automations')) {
+  if (pathname?.startsWith('/automations')) {
     return {
       title: 'DM Automations',
       subtitle: 'Configure automated Instagram DM triggers, templates, and reply workflows.',
     };
   }
-  if (pathname?.startsWith('/app/conversations')) {
+  if (pathname?.startsWith('/conversations')) {
     return {
       title: 'Conversations',
       subtitle: 'Review Instagram DM threads and automated message activity.',
     };
   }
-  if (pathname?.startsWith('/app/contacts')) {
+  if (pathname?.startsWith('/schedule')) {
+    return {
+      title: 'Schedule',
+      subtitle: 'Manage queued Instagram posts, schedules, and immediate publishing across projects.',
+    };
+  }
+  if (pathname?.startsWith('/published')) {
+    return {
+      title: 'Published',
+      subtitle: 'History of video clips published to your connected Instagram account.',
+    };
+  }
+  if (pathname?.startsWith('/settings')) {
+    return {
+      title: 'Settings',
+      subtitle: 'Manage your connected Instagram Professional accounts and workspace integrations.',
+    };
+  }
+  if (pathname?.startsWith('/contacts')) {
     return {
       title: 'Contacts',
       subtitle: 'View and organize engaged Instagram audience contacts.',
     };
   }
-  if (pathname === '/app/projects/new' || pathname === '/projects/new') {
+  if (pathname === '/projects/new') {
     return {
       title: 'Create Project',
       subtitle: 'Add project details, select a local video, and pick clip duration.',
     };
   }
-  if (pathname === '/app/projects' || pathname === '/projects') {
+  if (pathname === '/projects') {
     return {
       title: 'Projects',
-      subtitle: 'Manage local video projects stored privately in your browser.',
+      subtitle: 'Manage your video projects and prepare clips for Instagram.',
     };
   }
-  if (pathname?.startsWith('/app/projects/') || pathname?.startsWith('/projects/')) {
+  if (pathname?.startsWith('/projects/')) {
     return {
       title: 'Processing & Results',
       subtitle: 'Monitor local clip generation and manage your generated clips.',
     };
   }
   return {
-    title: 'Dashboard',
-    subtitle: 'Overview of your video clipping projects, Instagram connection, and publishing queue.',
+    title: 'Welcome back!',
+    subtitle: "Here's what's happening with your content.",
   };
 }

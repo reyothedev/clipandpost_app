@@ -26,16 +26,6 @@
   color: $text-muted;
 }
 
-.twoCol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-md;
-
-  @include respond-below(sm) {
-    grid-template-columns: 1fr;
-  }
-}
-
 .subPanel {
   display: flex;
   flex-direction: column;

@@ -61,7 +61,7 @@ export default function UploadConfirmModal({
 
         <div className={styles.modalBody}>
           <p id="continue-dialog-desc" className={styles.modalText}>
-            Your generated clips will be uploaded to Cloudflare storage so they
+            Your generated clips will be uploaded to Media Storage so they
             can be scheduled for publishing.
           </p>
         </div>

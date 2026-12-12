@@ -1,215 +1,52 @@
 .gateRoot {
   min-height: 100vh;
   background-color: $background;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba($primary, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 86%, rgba($accent, 0.07) 0%, transparent 40%);
   color: $foreground;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $space-lg $space-md;
+  padding: $space-xl $space-lg;
+
+  @include respond-below(lg) {
+    align-items: flex-start;
+    padding: $space-lg $space-md $space-xl;
+  }
 }
 
-.gateCard {
+.gateShell {
   width: 100%;
-  max-width: 480px;
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-card;
-  box-shadow: $shadow-lg;
-  padding: $space-xl;
-  display: flex;
-  flex-direction: column;
-  gap: $space-lg;
-
-  @include respond-below(sm) {
-    padding: $space-lg;
-  }
-}
-
-.topRow {
-  display: flex;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  justify-content: space-between;
-  gap: $space-md;
-}
+  gap: $space-2xl;
 
-.brandGroup {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logoImage {
-  border-radius: $radius-lg;
-  object-fit: cover;
-  border: 1px solid $border;
-}
-
-.brandName {
-  font-size: $text-base;
-  font-weight: 700;
-  color: $primary-navy;
-  letter-spacing: -0.02em;
-}
-
-.signOutBtn {
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $text-muted;
-  padding: 6px 10px;
-  border: 1px solid $border;
-  border-radius: $radius-lg;
-  background-color: $surface;
-  transition: color $transition-fast, background-color $transition-fast, border-color $transition-fast;
-
-  &:hover:not(:disabled) {
-    color: $primary-navy;
-    background-color: $surface-hover;
-    border-color: $border-strong;
+  @include respond-below(xl) {
+    gap: $space-xl;
   }
 
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
+  @include respond-below(lg) {
+    max-width: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-xl;
   }
 }
 
-.heroIcon {
-  width: 52px;
-  height: 52px;
-  border-radius: $radius-card;
-  background-color: $primary-light;
-  border: 1px solid $primary-border;
-  color: $primary;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.introColumn {
+  min-width: 0;
 
-  svg {
-    width: 26px;
-    height: 26px;
+  @include respond-below(lg) {
+    order: 2;
   }
 }
 
-.copyBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.cardColumn {
+  min-width: 0;
 
-.heading {
-  font-size: $text-2xl;
-  font-weight: 700;
-  color: $primary-navy;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-.description {
-  font-size: $text-sm;
-  color: $text-muted;
-  line-height: 1.55;
-}
-
-.errorBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  border-radius: $radius-control;
-  font-size: $text-xs;
-  background-color: $status-error-bg;
-  border: 1px solid $status-error-border;
-  color: $status-error;
-  line-height: 1.45;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    margin-top: 1px;
+  @include respond-below(lg) {
+    order: 1;
   }
-}
-
-.noticeBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  border-radius: $radius-control;
-  font-size: $text-xs;
-  background-color: $status-warning-bg;
-  border: 1px solid $status-warning-border;
-  color: $status-warning;
-  line-height: 1.45;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-}
-
-.connectBtn {
-  height: 44px;
-  padding: 0 $space-lg;
-  border-radius: $radius-control;
-  background-color: $primary;
-  border: 1px solid $primary;
-  color: $surface;
-  font-size: $text-sm;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-shadow: $shadow-sm;
-  transition: background-color $transition-fast;
-
-  svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  &:hover:not(:disabled) {
-    background-color: $primary-hover;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
-  }
-}
-
-.footerMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: $space-md;
-  border-top: 1px solid $border;
-}
-
-.securityNote {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: $text-xs;
-  color: $text-muted;
-
-  svg {
-    width: 14px;
-    height: 14px;
-    color: $status-success;
-    flex-shrink: 0;
-  }
-}
-
-.userEmail {
-  font-size: 11px;
-  color: $text-light;
 }

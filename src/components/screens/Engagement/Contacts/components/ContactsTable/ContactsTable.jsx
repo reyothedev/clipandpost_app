@@ -155,7 +155,7 @@ export default function ContactsTable({ contacts = [], loading = false, busyId =
                   <td className={styles.timeCell}>{formatRelative(contact.lastInteractionAt)}</td>
                   <td>
                     <Link
-                      href={`/app/conversations?contact=${encodeURIComponent(contact.igScopedUserId)}`}
+                      href={`/conversations?contact=${encodeURIComponent(contact.igScopedUserId)}`}
                       className={styles.chatLink}
                     >
                       <AppIcon name="messageSquare" />

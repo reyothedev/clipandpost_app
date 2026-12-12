@@ -2,13 +2,17 @@
 
 import React from 'react';
 import styles from './TriggerSettingsFields.module.scss';
+import FieldError from '../FieldError/FieldError';
 
 export default function TriggerSettingsFields({
   triggerType,
   triggerConfig,
   onTriggerConfigChange,
   mediaList = [],
+  fieldError = null,
 }) {
+  const errField = fieldError?.field;
+  const errMsg = fieldError?.message;
   const updateConfig = (patch) => {
     onTriggerConfigChange({ ...triggerConfig, ...patch });
   };
@@ -23,14 +27,19 @@ export default function TriggerSettingsFields({
           <input
             id="dm-keywords-input"
             type="text"
-            className={styles.input}
+            className={`${styles.input} ${errField === 'keywordsText' ? styles.inputError : ''}`.trim()}
             placeholder="e.g. price, pricing, link, guide"
             value={triggerConfig.keywordsText || ''}
             onChange={(e) => updateConfig({ keywordsText: e.target.value })}
+            aria-invalid={errField === 'keywordsText'}
           />
-          <span className={styles.helperText}>
-            Triggers when an incoming DM matches any of these keywords.
-          </span>
+          {errField === 'keywordsText' ? (
+            <FieldError message={errMsg} />
+          ) : (
+            <span className={styles.helperText}>
+              Triggers when an incoming DM matches any of these keywords.
+            </span>
+          )}
         </div>
 
         <div className={styles.fieldGroup}>
@@ -89,7 +98,7 @@ export default function TriggerSettingsFields({
         {triggerConfig.postScope === 'specific' && (
           <div className={styles.fieldGroup}>
             <label htmlFor="specific-post-input" className={styles.label}>
-              Select Post or Enter Post URL / ID
+              Select Post or Enter Post Link
             </label>
             {mediaList.length > 0 && (
               <select
@@ -101,7 +110,7 @@ export default function TriggerSettingsFields({
                 <option value="">Choose a recent post...</option>
                 {mediaList.map((m) => (
                   <option key={m.id} value={m.permalink || m.id}>
-                    {m.caption ? `${m.caption.slice(0, 52)}...` : `${m.mediaType} (${m.id})`}
+                    {m.caption ? `${m.caption.slice(0, 52)}...` : `${m.mediaType || 'Instagram'} post`}
                   </option>
                 ))}
               </select>
@@ -109,11 +118,13 @@ export default function TriggerSettingsFields({
             <input
               id="specific-post-input"
               type="text"
-              className={styles.input}
-              placeholder="https://www.instagram.com/reel/... or Media ID"
+              className={`${styles.input} ${errField === 'postReference' ? styles.inputError : ''}`.trim()}
+              placeholder="https://www.instagram.com/reel/..."
               value={triggerConfig.postReference || ''}
               onChange={(e) => updateConfig({ postReference: e.target.value })}
+              aria-invalid={errField === 'postReference'}
             />
+            {errField === 'postReference' && <FieldError message={errMsg} />}
           </div>
         )}
 
@@ -125,11 +136,13 @@ export default function TriggerSettingsFields({
             <input
               id="comment-keywords-input"
               type="text"
-              className={styles.input}
+              className={`${styles.input} ${errField === 'keywordsText' ? styles.inputError : ''}`.trim()}
               placeholder="e.g. send, template, info"
               value={triggerConfig.keywordsText || ''}
               onChange={(e) => updateConfig({ keywordsText: e.target.value })}
+              aria-invalid={errField === 'keywordsText'}
             />
+            {errField === 'keywordsText' && <FieldError message={errMsg} />}
           </div>
         )}
       </div>
@@ -161,11 +174,13 @@ export default function TriggerSettingsFields({
           <input
             id="story-keywords-input"
             type="text"
-            className={styles.input}
+            className={`${styles.input} ${errField === 'keywordsText' ? styles.inputError : ''}`.trim()}
             placeholder="e.g. yes, interested, link"
             value={triggerConfig.keywordsText || ''}
             onChange={(e) => updateConfig({ keywordsText: e.target.value })}
+            aria-invalid={errField === 'keywordsText'}
           />
+          {errField === 'keywordsText' && <FieldError message={errMsg} />}
         </div>
       )}
     </div>

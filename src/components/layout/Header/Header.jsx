@@ -9,19 +9,24 @@ import styles from './Header.module.scss';
 export default function Header() {
   const pathname = usePathname();
 
-  // Dashboard/app and login routes use their own dedicated layout without the sandbox header
+  // Workspace, dashboard, and login routes use their own dedicated layout without the sandbox header
   if (
-    pathname?.startsWith('/app') ||
+    pathname === '/' ||
     pathname?.startsWith('/dashboard') ||
     pathname?.startsWith('/projects') ||
+    pathname?.startsWith('/schedule') ||
+    pathname?.startsWith('/published') ||
+    pathname?.startsWith('/automations') ||
+    pathname?.startsWith('/conversations') ||
+    pathname?.startsWith('/contacts') ||
     pathname === '/login'
   ) {
     return null;
   }
 
-  const isDashboard = pathname?.startsWith('/app/dashboard') || pathname?.startsWith('/dashboard');
-  const isProjects = pathname?.startsWith('/app/projects') || pathname?.startsWith('/projects');
-  const isSandbox = pathname === '/';
+  const isDashboard = pathname === '/' || pathname?.startsWith('/dashboard');
+  const isProjects = pathname?.startsWith('/projects');
+  const isSandbox = pathname === '/sample';
 
   return (
     <header className={styles.header}>
@@ -43,22 +48,22 @@ export default function Header() {
 
         <nav className={styles.nav}>
           <Link
-            href="/app/dashboard"
+            href="/"
             className={`${styles.navLink} ${isDashboard ? styles.active : ''}`}
           >
             Dashboard
           </Link>
           <Link
-            href="/app/projects"
+            href="/projects"
             className={`${styles.navLink} ${isProjects ? styles.active : ''}`}
           >
             Projects
           </Link>
           <Link
-            href="/"
+            href="/sample"
             className={`${styles.navLink} ${isSandbox ? styles.active : ''}`}
           >
-            Instagram Sandbox
+            Sample
           </Link>
         </nav>
 

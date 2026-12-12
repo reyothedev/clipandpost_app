@@ -3,6 +3,7 @@
 import React from 'react';
 import styles from './FollowGateSection.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
+import FieldError from '../FieldError/FieldError';
 import FollowGateEssentials from './components/FollowGateEssentials/FollowGateEssentials';
 import FollowGateLeadOptions from './components/FollowGateLeadOptions/FollowGateLeadOptions';
 import FollowGateAdvanced from './components/FollowGateAdvanced/FollowGateAdvanced';
@@ -14,6 +15,7 @@ export default function FollowGateSection({
   capability = null,
   couponSummary = null,
   stepNumber = 3,
+  fieldError = null,
 }) {
   const isEnabled = Boolean(followGate?.enabled);
   const isUnsupported = Boolean(capability && !capability.supported);
@@ -25,7 +27,12 @@ export default function FollowGateSection({
   };
 
   return (
-    <section className={styles.sectionCard} aria-label="Follow to Continue">
+    <section
+      id="follow-gate-section"
+      tabIndex={-1}
+      className={styles.sectionCard}
+      aria-label="Follow to Continue"
+    >
       <div className={styles.headerRow}>
         <div className={styles.titleBlock}>
           <div className={styles.titleLine}>
@@ -59,12 +66,14 @@ export default function FollowGateSection({
           <AppIcon name="alertTriangle" />
           <div className={styles.limitationCopy}>
             <span className={styles.limitationTitle}>
-              Follower verification unavailable on current Meta permissions
+              Follow check unavailable for this connected account
             </span>
             <p className={styles.limitationDesc}>{capability.limitation}</p>
           </div>
         </div>
       )}
+
+      {fieldError?.field === 'followGateSection' && <FieldError message={fieldError.message} />}
 
       {isEnabled && (
         <div className={styles.fieldsWrap}>
@@ -72,6 +81,7 @@ export default function FollowGateSection({
             followGate={followGate}
             handleDisplay={handleDisplay}
             onUpdateField={updateField}
+            fieldError={fieldError}
           />
           <FollowGateLeadOptions
             followGate={followGate}

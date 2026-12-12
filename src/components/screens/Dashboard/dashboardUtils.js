@@ -54,6 +54,7 @@ export function buildScheduleOverview(schedules, projectMap, isInstagramConnecte
           scheduledAt: entry.scheduled_at,
           status: entry.status,
           scheduleStatus: sch.status,
+          thumbnailStorageKey: sch.thumbnailStorageKey || null,
         });
       }
     });
@@ -97,10 +98,7 @@ export function getInstagramAvailability(account) {
       isConnected: true,
       isTokenExpired: false,
       badgeLabel: 'Connected',
-      title: 'Publishing available',
-      description: validDate
-        ? `Direct Reels publishing and automated schedules active (token valid through ${formatDisplayDate(tokenExpiresAt)}).`
-        : 'Direct Reels publishing and automated schedules are active.',
+      description: 'Your Instagram account is connected.',
     };
   }
 
@@ -109,8 +107,7 @@ export function getInstagramAvailability(account) {
       isConnected: true,
       isTokenExpired: true,
       badgeLabel: 'Reconnect Needed',
-      title: 'Session expired — reconnect required',
-      description: 'Reconnect via Meta OAuth to resume scheduled and immediate Reels publishing.',
+      description: 'Instagram connection expired. Please reconnect your account.',
     };
   }
 
@@ -118,8 +115,6 @@ export function getInstagramAvailability(account) {
     isConnected: false,
     isTokenExpired: false,
     badgeLabel: 'Disconnected',
-    title: 'Publishing unavailable',
-    description:
-      'Connect your Instagram account via OAuth to publish clips directly or run scheduled posts.',
+    description: 'Connect your Instagram account to schedule and publish posts.',
   };
 }

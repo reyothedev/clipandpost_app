@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import styles from './GeneratedClipsLibrary.module.scss';
 import WorkspaceClipCard from '../WorkspaceClipCard/WorkspaceClipCard';
 import ClipCardSkeleton from '../ClipCardSkeleton/ClipCardSkeleton';
-import { formatBytes, deleteClip } from '@/services/storage';
+import { deleteClip } from '@/services/storage';
 
 export default function GeneratedClipsLibrary({
   clips = [],
@@ -15,11 +15,11 @@ export default function GeneratedClipsLibrary({
   clipUploadStates = {},
   isUploading = false,
   scheduleEntries = [],
-  sharedCaption = '',
   onPublishNow,
   onRetryEntry,
   onCancelEntry,
-  onUnpublishEntry
+  onUnpublishEntry,
+  onEditSchedule
 }) {
   const [playingClipId, setPlayingClipId] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -28,19 +28,16 @@ export default function GeneratedClipsLibrary({
 
   if (isLoading) {
     return (
-      <div className={styles.libraryContainer} aria-busy="true">
+      <section className={styles.libraryContainer} aria-busy="true" aria-label="Generated Clips">
         <div className={styles.libraryHeader}>
-          <div>
-            <h3 className={styles.libraryTitle}>Generated Clips</h3>
-            <p className={styles.librarySubtitle}>Loading clips from IndexedDB...</p>
-          </div>
+          <h3 className={styles.libraryTitle}>Generated Clips</h3>
         </div>
         <div className={styles.clipsGrid}>
-          {[1, 2, 3].map((n) => (
+          {[1, 2, 3, 4].map((n) => (
             <ClipCardSkeleton key={n} showSchedule={scheduleEntries.length > 0} />
           ))}
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -64,26 +61,18 @@ export default function GeneratedClipsLibrary({
       setConfirmDeleteId(null);
       await onClipsChanged?.(result?.remainingClips);
     } catch (err) {
-      setActionError(err?.message || 'Failed to delete clip.');
+      setActionError(err?.message || 'Unable to delete this clip right now.');
     } finally {
       setDeletingId(null);
     }
   };
 
-  const totalSize = clips.reduce((acc, c) => acc + (c.size || 0), 0);
-
   return (
-    <div className={styles.libraryContainer}>
+    <section className={styles.libraryContainer} aria-label="Generated Clips">
       <div className={styles.libraryHeader}>
-        <div>
-          <h3 className={styles.libraryTitle}>Generated Clips ({clips.length})</h3>
-          <p className={styles.librarySubtitle}>
-            {clips.length > 0
-              ? `Total local clip footprint: ${formatBytes(totalSize)} • Stored in IndexedDB`
-              : isGenerating
-              ? 'Clips will appear here as each segment finishes processing.'
-              : 'No clips saved for this project.'}
-          </p>
+        <div className={styles.titleRow}>
+          <h3 className={styles.libraryTitle}>Generated Clips</h3>
+          <span className={styles.countPill}>{clips.length}</span>
         </div>
       </div>
 
@@ -98,7 +87,7 @@ export default function GeneratedClipsLibrary({
         <div className={styles.emptyBox}>
           <span>
             {isGenerating
-              ? 'Processing clips locally... Completed clips will appear in this gallery.'
+              ? 'Generating clips... Completed clips will appear here.'
               : 'No clips available yet.'}
           </span>
         </div>
@@ -106,8 +95,6 @@ export default function GeneratedClipsLibrary({
         <div className={styles.clipsGrid}>
           {clips.map((clip, index) => {
             const isPlaying = !isUploadLocked && playingClipId === clip.id;
-            const isConfirmingDelete = confirmDeleteId === clip.id;
-            const isDeleting = deletingId === clip.id;
             const uploadState = clipUploadStates[clip.id];
             const scheduleEntry =
               scheduleEntries.find((e) => (e.clip_id || e.clipId) === clip.id) || scheduleEntries[index];
@@ -116,28 +103,27 @@ export default function GeneratedClipsLibrary({
               <WorkspaceClipCard
                 key={clip.id}
                 clip={clip}
-                clipIndex={index}
                 isPlaying={isPlaying}
                 onPlayToggle={() => {
                   if (!isUploadLocked) setPlayingClipId(isPlaying ? null : clip.id);
                 }}
                 onDelete={() => handleDeleteClick(clip.id)}
-                isConfirmingDelete={isConfirmingDelete}
-                isDeleting={isDeleting}
+                isConfirmingDelete={confirmDeleteId === clip.id}
+                isDeleting={deletingId === clip.id}
                 isUploadLocked={isUploadLocked}
                 uploadState={uploadState}
                 uploadPhase={uploadPhase}
                 scheduleEntry={scheduleEntry}
-                sharedCaption={sharedCaption}
                 onPublishNow={onPublishNow}
                 onRetryEntry={onRetryEntry}
                 onCancelEntry={onCancelEntry}
                 onUnpublishEntry={onUnpublishEntry}
+                onEditSchedule={onEditSchedule}
               />
             );
           })}
         </div>
       )}
-    </div>
+    </section>
   );
 }

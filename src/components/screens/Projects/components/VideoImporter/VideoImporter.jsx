@@ -65,7 +65,7 @@ export default function VideoImporter({
       }
 
       // 5. Save raw File/Blob directly into IndexedDB without Base64 encoding
-      setStatusMessage('Storing original video in local browser IndexedDB...');
+      setStatusMessage('Saving your video...');
       const savedVideo = await saveSourceVideo(projectId, file, {
         name: file.name,
         duration: meta.duration,
@@ -196,7 +196,7 @@ export default function VideoImporter({
 
           <div className={styles.localNotice}>
             <span className={styles.shieldIcon}>🔒</span>
-            <span>100% Local-First: File is stored directly in browser IndexedDB. Never uploaded to external servers.</span>
+            <span>Private on-device import: Your video stays on this device until you schedule or publish clips.</span>
           </div>
         </div>
 

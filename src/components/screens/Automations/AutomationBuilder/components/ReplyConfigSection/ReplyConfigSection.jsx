@@ -2,6 +2,7 @@
 
 import React from 'react';
 import styles from './ReplyConfigSection.module.scss';
+import FieldError from '../FieldError/FieldError';
 
 export default function ReplyConfigSection({
   replyMessage,
@@ -12,7 +13,10 @@ export default function ReplyConfigSection({
   onButtonUrlChange,
   followGateEnabled = false,
   stepNumber = 4,
+  fieldError = null,
 }) {
+  const errField = fieldError?.field;
+  const errMsg = fieldError?.message;
   return (
     <section className={styles.sectionCard} aria-label="DM Message">
       <div className={styles.sectionHeader}>
@@ -34,13 +38,15 @@ export default function ReplyConfigSection({
 
         <textarea
           id="reply-message-editor"
-          className={styles.textarea}
+          className={`${styles.textarea} ${errField === 'replyMessage' ? styles.inputError : ''}`.trim()}
           rows={3}
           maxLength={1000}
           placeholder="Thanks for showing interest! Your link is just one tap away. 👇"
           value={replyMessage}
           onChange={(e) => onReplyMessageChange(e.target.value)}
+          aria-invalid={errField === 'replyMessage'}
         />
+        {errField === 'replyMessage' && <FieldError message={errMsg} />}
       </div>
 
       <div className={styles.twoCol}>
@@ -52,11 +58,13 @@ export default function ReplyConfigSection({
             id="button-label-input"
             type="text"
             maxLength={40}
-            className={styles.input}
+            className={`${styles.input} ${errField === 'buttonLabel' ? styles.inputError : ''}`.trim()}
             placeholder="Get Link"
             value={buttonLabel}
             onChange={(e) => onButtonLabelChange(e.target.value)}
+            aria-invalid={errField === 'buttonLabel'}
           />
+          {errField === 'buttonLabel' && <FieldError message={errMsg} />}
         </div>
 
         <div className={styles.fieldGroup}>
@@ -66,11 +74,13 @@ export default function ReplyConfigSection({
           <input
             id="button-url-input"
             type="url"
-            className={styles.input}
+            className={`${styles.input} ${errField === 'buttonUrl' ? styles.inputError : ''}`.trim()}
             placeholder="https://example.com/resource"
             value={buttonUrl}
             onChange={(e) => onButtonUrlChange(e.target.value)}
+            aria-invalid={errField === 'buttonUrl'}
           />
+          {errField === 'buttonUrl' && <FieldError message={errMsg} />}
         </div>
       </div>
     </section>

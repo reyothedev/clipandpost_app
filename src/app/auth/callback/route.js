@@ -9,7 +9,7 @@ import {
 export async function GET(request) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
-  const nextPath = sanitizeRedirectPath(url.searchParams.get('next'), '/app/dashboard');
+  const nextPath = sanitizeRedirectPath(url.searchParams.get('next'), '/');
 
   if (!code) {
     return NextResponse.redirect(new URL('/login?error=missing_auth_code', url.origin));

@@ -1,14 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from './WorkspaceHeader.module.scss';
-import { formatBytes } from '@/services/storage';
-import { formatDuration } from '@/services/video/metadata';
+import AppIcon from '@/components/common/AppIcon/AppIcon';
 
 export default function WorkspaceHeader({
   project,
-  sourceVideo,
   clipsCount,
   isGenerating,
   isUploading,
@@ -22,32 +20,50 @@ export default function WorkspaceHeader({
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [editTitle, setEditTitle] = useState(project?.name || '');
   const [editDesc, setEditDesc] = useState(project?.description || '');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [menuOpen]);
 
   const handleSave = async () => {
     const saved = await onSaveDetails(editTitle, editDesc);
     if (saved) setIsEditingTitle(false);
   };
 
+  const primaryLabel =
+    uploadPhase === 'completed'
+      ? showScheduleControls
+        ? 'Edit Schedule'
+        : 'Configure Schedule'
+      : isUploading
+      ? 'Preparing Clips...'
+      : 'Configure Schedule';
+
   return (
     <>
-      <div className={styles.breadcrumbRow}>
-        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/app/dashboard" className={styles.crumbLink}>Dashboard</Link>
-          <span className={styles.crumbSeparator}>/</span>
-          <Link href="/app/projects" className={styles.crumbLink}>Projects</Link>
-          <span className={styles.crumbSeparator}>/</span>
-          <span className={styles.crumbActive}>{project?.name}</span>
-        </nav>
-
-        <button
-          type="button"
-          className={`${styles.deleteBtn} ${confirmDeleteProject ? styles.deleteConfirm : ''}`}
-          onClick={onDeleteProject}
-          title={confirmDeleteProject ? 'Click again to confirm project deletion' : 'Delete this project'}
-        >
-          {confirmDeleteProject ? 'Confirm Delete?' : 'Delete Project'}
-        </button>
-      </div>
+      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+        <Link href="/" className={styles.crumbLink}>Dashboard</Link>
+        <span className={styles.crumbSeparator}>/</span>
+        <Link href="/projects" className={styles.crumbLink}>Projects</Link>
+        <span className={styles.crumbSeparator}>/</span>
+        <span className={styles.crumbActive}>{project?.name}</span>
+      </nav>
 
       <header className={styles.header}>
         <div className={styles.headerMain}>
@@ -100,24 +116,11 @@ export default function WorkspaceHeader({
                   title="Rename Project"
                   aria-label="Rename Project"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                  </svg>
+                  <AppIcon name="pencil" />
                 </button>
-
-                {sourceVideo ? (
-                  <span className={styles.sourceMetaBadge}>
-                    {sourceVideo.name} • {formatDuration(sourceVideo.duration)} •{' '}
-                    {formatBytes(sourceVideo.size)}
-                  </span>
-                ) : null}
-
-                {project?.clipDurationSeconds ? (
-                  <span className={styles.durationBadge}>
-                    {Math.round(project.clipDurationSeconds / 60)} min clips
-                  </span>
-                ) : null}
+                <span className={styles.clipsBadge}>
+                  {clipsCount} {clipsCount === 1 ? 'clip' : 'clips'}
+                </span>
               </div>
 
               {project?.description ? (
@@ -127,36 +130,46 @@ export default function WorkspaceHeader({
           )}
         </div>
 
-        {!isGenerating ? (
-          <div className={styles.headerActions}>
+        <div className={styles.headerActions}>
+          {!isGenerating ? (
             <button
               type="button"
               className={styles.continueBtn}
               disabled={clipsCount === 0 || isUploading}
               onClick={onContinueClick}
             >
-              {uploadPhase === 'completed'
-                ? showScheduleControls
-                  ? 'Configure Schedule'
-                  : 'Proceed to Scheduling'
-                : isUploading
-                ? 'Uploading Clips...'
-                : 'Continue'}
-              <svg
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className={styles.continueIcon}
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                  clipRule="evenodd"
-                />
-              </svg>
+              <AppIcon name="calendar" />
+              <span>{primaryLabel}</span>
             </button>
+          ) : null}
+
+          <div className={styles.moreWrap} ref={menuRef}>
+            <button
+              type="button"
+              className={styles.moreBtn}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Project options"
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+            >
+              <AppIcon name="moreHorizontal" />
+            </button>
+
+            {menuOpen && (
+              <div className={styles.moreMenu} role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`${styles.deleteMenuItem} ${confirmDeleteProject ? styles.deleteConfirm : ''}`}
+                  onClick={onDeleteProject}
+                >
+                  <AppIcon name="trash" />
+                  <span>{confirmDeleteProject ? 'Confirm Delete?' : 'Delete Project'}</span>
+                </button>
+              </div>
+            )}
           </div>
-        ) : null}
+        </div>
       </header>
     </>
   );

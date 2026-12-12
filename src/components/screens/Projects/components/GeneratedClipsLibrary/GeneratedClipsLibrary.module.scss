@@ -1,8 +1,4 @@
 .libraryContainer {
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-md;
-  padding: $space-lg;
   display: flex;
   flex-direction: column;
   gap: $space-md;
@@ -15,28 +11,39 @@
   gap: $space-md;
 }
 
-.libraryTitle {
-  font-size: $text-base;
-  font-weight: 700;
-  color: $navy-base;
-  margin: 0;
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
 }
 
-.librarySubtitle {
-  font-size: $text-xs;
-  color: $text-muted;
-  margin: 2px 0 0 0;
+.libraryTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.countPill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: $radius-full;
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $text-secondary;
 }
 
 .errorAlert {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: $space-xs $space-sm;
+  padding: 10px 12px;
   background-color: $status-error-bg;
   border: 1px solid $status-error-border;
   color: $status-error;
-  border-radius: $radius-sm;
+  border-radius: $radius-control;
   font-size: $text-xs;
 
   button {
@@ -49,9 +56,9 @@
 
 .emptyBox {
   padding: $space-xl;
-  border: 1px dashed $border-strong;
-  border-radius: $radius-sm;
-  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  background-color: $surface;
   text-align: center;
   font-size: $text-xs;
   color: $text-muted;
@@ -59,404 +66,18 @@
 
 .clipsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $space-md;
 
   @include respond-below(lg) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include respond-below(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include respond-below(sm) {
     grid-template-columns: 1fr;
   }
-}
-
-.clipCard {
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-md;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color $transition-fast;
-
-  &:hover {
-    border-color: $border-strong;
-  }
-}
-
-.clipCardActive {
-  border-color: $primary;
-}
-
-.inlineVideoBox {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #000000;
-  border-bottom: 1px solid $border;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.inlineVideo {
-  width: 100%;
-  height: 100%;
-  display: block;
-  background-color: #000000;
-}
-
-.thumbButton {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: $navy-base;
-  border: none;
-  border-bottom: 1px solid $border;
-  padding: 0;
-  cursor: pointer;
-  overflow: hidden;
-  display: block;
-
-  &:hover .playOverlay {
-    opacity: 1;
-  }
-}
-
-.thumbImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.thumbFallback {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: $text-light;
-
-  svg {
-    width: 28px;
-    height: 28px;
-  }
-}
-
-.durationOverlay {
-  position: absolute;
-  bottom: $space-xs;
-  right: $space-xs;
-  background-color: rgba(15, 23, 42, 0.88);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: $radius-xs;
-}
-
-.playOverlay {
-  position: absolute;
-  top: $space-xs;
-  left: $space-xs;
-  background-color: $primary;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: $radius-xs;
-  opacity: 0.9;
-  transition: opacity $transition-fast;
-}
-
-.cardBody {
-  padding: $space-md;
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
-  flex: 1;
-}
-
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-xs;
-}
-
-.titleMain {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  flex: 1;
-}
-
-.clipName {
-  font-size: $text-sm;
-  font-weight: 700;
-  color: $navy-base;
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sizeTag {
-  font-size: 11px;
-  color: $text-muted;
-  background-color: $surface-hover;
-  border: 1px solid $border;
-  padding: 1px 6px;
-  border-radius: $radius-xs;
-  flex-shrink: 0;
-}
-
-.renameForm {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.renameInput {
-  width: 100%;
-  border: 1px solid $primary;
-  border-radius: $radius-sm;
-  padding: 4px 8px;
-  font-size: $text-xs;
-  color: $navy-base;
-  outline: none;
-}
-
-.renameActions {
-  display: flex;
-  gap: 6px;
-}
-
-.saveRenameBtn {
-  font-size: 11px;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: $primary;
-  border: none;
-  border-radius: $radius-xs;
-  padding: 3px 8px;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-  }
-}
-
-.cancelRenameBtn {
-  font-size: 11px;
-  font-weight: 500;
-  color: $text-secondary;
-  background: none;
-  border: 1px solid $border;
-  border-radius: $radius-xs;
-  padding: 3px 8px;
-  cursor: pointer;
-}
-
-.metaList {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: $space-xs $space-sm;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-  border-radius: $radius-sm;
-}
-
-.metaRow {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-}
-
-.metaKey {
-  color: $text-muted;
-}
-
-.metaVal {
-  color: $navy-base;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.cardActions {
-  display: flex;
-  gap: 6px;
-  margin-top: auto;
-}
-
-.playActionBtn {
-  flex: 1;
-  height: 30px;
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $primary;
-  background-color: $primary-light;
-  border: 1px solid $primary-border;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
-
-  &:hover:not(:disabled) {
-    background-color: $primary;
-    color: #ffffff;
-    border-color: $primary;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.playActionBtnActive {
-  background-color: $primary;
-  color: #ffffff;
-  border-color: $primary;
-}
-
-.secondaryBtn {
-  height: 30px;
-  padding: 0 $space-sm;
-  font-size: $text-xs;
-  font-weight: 500;
-  color: $text-secondary;
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-sm;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    border-color: $border-strong;
-    color: $navy-base;
-    background-color: $surface-hover;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.deleteBtn {
-  height: 30px;
-  padding: 0 $space-sm;
-  font-size: $text-xs;
-  font-weight: 500;
-  color: $text-muted;
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-sm;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    color: $status-error;
-    border-color: $status-error-border;
-    background-color: $status-error-bg;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.thumbButton:disabled {
-  cursor: not-allowed;
-  opacity: 0.75;
-}
-
-.uploadStatusBox {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: $space-xs $space-sm;
-  border-radius: $radius-sm;
-  border: 1px solid $border;
-  background-color: $surface-muted;
-  font-size: 11px;
-
-  &.uploading {
-    background-color: $status-processing-bg;
-    border-color: $status-processing-border;
-  }
-
-  &.uploaded {
-    background-color: $status-success-bg;
-    border-color: $status-success-border;
-  }
-
-  &.failed {
-    background-color: $status-error-bg;
-    border-color: $status-error-border;
-  }
-}
-
-.uploadStatusHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-xs;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.uploadStatusLabel {
-  color: $navy-base;
-
-  .waiting & {
-    color: $text-muted;
-    font-weight: 500;
-  }
-
-  .uploading & {
-    color: $status-processing;
-  }
-
-  .uploaded & {
-    color: $status-success;
-  }
-
-  .failed & {
-    color: $status-error;
-  }
-}
-
-.uploadBytesText {
-  color: $text-secondary;
-  font-weight: 500;
-}
-
-.uploadProgressTrack {
-  width: 100%;
-  height: 5px;
-  background-color: $primary-border;
-  border-radius: $radius-xs;
-  overflow: hidden;
-}
-
-.uploadProgressFill {
-  height: 100%;
-  background-color: $primary;
-  transition: width $transition-fast;
-}
-
-.uploadErrorText {
-  color: $status-error;
-  font-size: 11px;
-  line-height: 1.3;
-}
-
-.deleteConfirmBtn {
-  color: #ffffff !important;
-  background-color: $status-error !important;
-  border-color: $status-error !important;
 }

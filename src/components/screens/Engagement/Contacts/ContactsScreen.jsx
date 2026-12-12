@@ -3,13 +3,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import styles from './ContactsScreen.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
+import InstagramAccountSelector from '@/components/common/InstagramAccountSelector/InstagramAccountSelector';
 import ContactsStats from './components/ContactsStats/ContactsStats';
 import ContactsTable from './components/ContactsTable/ContactsTable';
-import {
-  listContacts,
-  updateContactTags,
-  downloadContactsCsv,
-} from '@/services/engagement/engagementService';
+import { getConnectedAccount } from '@/services/instagram/instagramService';
+import { listContacts, updateContactTags, downloadContactsCsv } from '@/services/engagement/engagementService';
 
 const FUNNEL_FILTERS = [
   { id: 'all', label: 'All Contacts' },
@@ -21,13 +19,10 @@ const FUNNEL_FILTERS = [
 ];
 
 export default function ContactsScreen() {
+  const [accounts, setAccounts] = useState([]);
+  const [selectedAccountId, setSelectedAccountId] = useState('all');
   const [contacts, setContacts] = useState([]);
-  const [stats, setStats] = useState({
-    total: 0,
-    convertedFollowers: 0,
-    pendingFollow: 0,
-    emailsCaptured: 0,
-  });
+  const [stats, setStats] = useState({ total: 0, convertedFollowers: 0, pendingFollow: 0, emailsCaptured: 0 });
   const [availableTags, setAvailableTags] = useState([]);
   const [funnel, setFunnel] = useState('all');
   const [selectedTag, setSelectedTag] = useState('');
@@ -37,11 +32,20 @@ export default function ContactsScreen() {
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState(null);
 
-  const loadData = useCallback(async (nextFunnel, nextTag, nextSearch) => {
+  useEffect(() => {
+    let active = true;
+    getConnectedAccount().then((res) => {
+      if (active) setAccounts(res?.accounts || []);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const loadData = useCallback(async (nextAccId, nextFunnel, nextTag, nextSearch) => {
     setLoading(true);
     setError(null);
     try {
       const res = await listContacts({
+        instagramAccountId: nextAccId,
         funnel: nextFunnel,
         tag: nextTag,
         search: nextSearch,
@@ -58,26 +62,22 @@ export default function ContactsScreen() {
 
   useEffect(() => {
     let active = true;
-    async function init() {
-      try {
-        const res = await listContacts({ funnel, tag: selectedTag, search });
+    listContacts({ instagramAccountId: selectedAccountId, funnel, tag: selectedTag, search })
+      .then((res) => {
         if (!active) return;
         setContacts(res.contacts);
         setStats(res.stats);
         setAvailableTags(res.availableTags);
         setError(null);
-      } catch (err) {
-        if (!active) return;
-        setError(err.message || 'Unable to load contacts.');
-      } finally {
+      })
+      .catch((err) => {
+        if (active) setError(err.message || 'Unable to load contacts.');
+      })
+      .finally(() => {
         if (active) setLoading(false);
-      }
-    }
-    init();
-    return () => {
-      active = false;
-    };
-  }, [funnel, selectedTag, search]);
+      });
+    return () => { active = false; };
+  }, [selectedAccountId, funnel, selectedTag, search]);
 
   const handleUpdateTags = async (contactId, nextTags) => {
     setBusyId(contactId);
@@ -85,10 +85,7 @@ export default function ContactsScreen() {
     try {
       const updated = await updateContactTags(contactId, nextTags);
       setContacts((prev) => prev.map((c) => (c.id === contactId ? updated : c)));
-      setAvailableTags((prev) => {
-        const set = new Set([...prev, ...(updated.tags || [])]);
-        return Array.from(set).sort();
-      });
+      setAvailableTags((prev) => Array.from(new Set([...prev, ...(updated.tags || [])])).sort());
     } catch (err) {
       setError(err.message || 'Failed to update contact tags.');
     } finally {
@@ -100,7 +97,7 @@ export default function ContactsScreen() {
     setExporting(true);
     setError(null);
     try {
-      await downloadContactsCsv({ funnel, tag: selectedTag, search });
+      await downloadContactsCsv({ instagramAccountId: selectedAccountId, funnel, tag: selectedTag, search });
     } catch (err) {
       setError(err.message || 'Failed to export CSV.');
     } finally {
@@ -119,21 +116,11 @@ export default function ContactsScreen() {
         </div>
 
         <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={styles.secondaryBtn}
-            onClick={() => loadData(funnel, selectedTag, search)}
-            disabled={loading}
-          >
+          <button type="button" className={styles.secondaryBtn} onClick={() => loadData(selectedAccountId, funnel, selectedTag, search)} disabled={loading}>
             <AppIcon name="refreshCw" spin={loading} />
             <span>Refresh</span>
           </button>
-          <button
-            type="button"
-            className={styles.primaryBtn}
-            onClick={handleExport}
-            disabled={exporting || contacts.length === 0}
-          >
+          <button type="button" className={styles.primaryBtn} onClick={handleExport} disabled={exporting || contacts.length === 0}>
             <AppIcon name="externalLink" />
             <span>{exporting ? 'Exporting...' : 'Export CSV'}</span>
           </button>
@@ -166,6 +153,17 @@ export default function ContactsScreen() {
         </div>
 
         <div className={styles.filterRow}>
+          {accounts.length > 1 && (
+            <InstagramAccountSelector
+              id="contacts-account-filter"
+              label=""
+              accounts={accounts}
+              value={selectedAccountId}
+              onChange={setSelectedAccountId}
+              includeAll
+              compact
+            />
+          )}
           <input
             type="search"
             value={search}
@@ -173,28 +171,14 @@ export default function ContactsScreen() {
             placeholder="Search @username, email, tag, or coupon..."
             className={styles.searchInput}
           />
-          <select
-            value={selectedTag}
-            onChange={(e) => setSelectedTag(e.target.value)}
-            aria-label="Filter by tag"
-            className={styles.tagSelect}
-          >
+          <select value={selectedTag} onChange={(e) => setSelectedTag(e.target.value)} aria-label="Filter by tag" className={styles.tagSelect}>
             <option value="">All Tags</option>
-            {availableTags.map((t) => (
-              <option key={t} value={t}>
-                #{t}
-              </option>
-            ))}
+            {availableTags.map((t) => (<option key={t} value={t}>#{t}</option>))}
           </select>
         </div>
       </div>
 
-      <ContactsTable
-        contacts={contacts}
-        loading={loading}
-        busyId={busyId}
-        onUpdateTags={handleUpdateTags}
-      />
+      <ContactsTable contacts={contacts} loading={loading} busyId={busyId} onUpdateTags={handleUpdateTags} />
     </div>
   );
 }

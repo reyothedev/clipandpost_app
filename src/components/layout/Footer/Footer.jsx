@@ -8,9 +8,14 @@ export default function Footer() {
   const pathname = usePathname();
 
   if (
-    pathname?.startsWith('/app') ||
+    pathname === '/' ||
     pathname?.startsWith('/dashboard') ||
     pathname?.startsWith('/projects') ||
+    pathname?.startsWith('/schedule') ||
+    pathname?.startsWith('/published') ||
+    pathname?.startsWith('/automations') ||
+    pathname?.startsWith('/conversations') ||
+    pathname?.startsWith('/contacts') ||
     pathname === '/login'
   ) {
     return null;

@@ -1,7 +1,15 @@
 import { apiFetch } from '@/lib/apiClient';
 
-export async function listContacts({ funnel = 'all', tag = '', search = '' } = {}) {
+export async function listContacts({
+  instagramAccountId = '',
+  funnel = 'all',
+  tag = '',
+  search = '',
+} = {}) {
   const params = new URLSearchParams();
+  if (instagramAccountId && instagramAccountId !== 'all') {
+    params.set('instagramAccountId', instagramAccountId);
+  }
   if (funnel && funnel !== 'all') params.set('funnel', funnel);
   if (tag) params.set('tag', tag);
   if (search) params.set('search', search);
@@ -13,7 +21,7 @@ export async function listContacts({ funnel = 'all', tag = '', search = '' } = {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to load contacts (HTTP ${res.status})`);
+    throw new Error(data.error || 'Something went wrong while loading contacts.');
   }
   return {
     contacts: data.contacts || [],
@@ -30,13 +38,21 @@ export async function updateContactTags(contactId, tags) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to update contact tags (HTTP ${res.status})`);
+    throw new Error(data.error || "We couldn't update contact tags. Please try again.");
   }
   return data.contact;
 }
 
-export async function downloadContactsCsv({ funnel = 'all', tag = '', search = '' } = {}) {
+export async function downloadContactsCsv({
+  instagramAccountId = '',
+  funnel = 'all',
+  tag = '',
+  search = '',
+} = {}) {
   const params = new URLSearchParams();
+  if (instagramAccountId && instagramAccountId !== 'all') {
+    params.set('instagramAccountId', instagramAccountId);
+  }
   if (funnel && funnel !== 'all') params.set('funnel', funnel);
   if (tag) params.set('tag', tag);
   if (search) params.set('search', search);
@@ -46,7 +62,7 @@ export async function downloadContactsCsv({ funnel = 'all', tag = '', search = '
     method: 'GET',
   });
   if (!res.ok) {
-    throw new Error(`Failed to export contacts CSV (HTTP ${res.status})`);
+    throw new Error("We couldn't export your contacts right now. Please try again.");
   }
   const blob = await res.blob();
   const url = URL.createObjectURL(blob);
@@ -59,25 +75,34 @@ export async function downloadContactsCsv({ funnel = 'all', tag = '', search = '
   URL.revokeObjectURL(url);
 }
 
-export async function listConversations() {
-  const res = await apiFetch('/api/engagement/conversations', {
+export async function listConversations(instagramAccountId = '') {
+  const qs = instagramAccountId
+    ? `?instagramAccountId=${encodeURIComponent(instagramAccountId)}`
+    : '';
+  const res = await apiFetch(`/api/engagement/conversations${qs}`, {
     method: 'GET',
     headers: { 'Cache-Control': 'no-cache' },
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to load conversations (HTTP ${res.status})`);
+    throw new Error(data.error || 'Something went wrong while loading conversations.');
   }
   return {
     account: data.account || null,
+    accounts: Array.isArray(data.accounts) ? data.accounts : [],
     threads: data.threads || [],
     metaWarning: data.metaWarning || null,
   };
 }
 
-export async function getConversationMessages(conversationId, igScopedUserId = '') {
+export async function getConversationMessages(
+  conversationId,
+  igScopedUserId = '',
+  instagramAccountId = ''
+) {
   const params = new URLSearchParams();
   if (igScopedUserId) params.set('igScopedUserId', igScopedUserId);
+  if (instagramAccountId) params.set('instagramAccountId', instagramAccountId);
   const qs = params.toString();
 
   const res = await apiFetch(
@@ -89,7 +114,7 @@ export async function getConversationMessages(conversationId, igScopedUserId = '
   );
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to load messages (HTTP ${res.status})`);
+    throw new Error(data.error || 'Something went wrong while loading messages.');
   }
   return {
     messages: data.messages || [],
@@ -99,15 +124,20 @@ export async function getConversationMessages(conversationId, igScopedUserId = '
   };
 }
 
-export async function sendConversationReply({ igScopedUserId, igUsername = '', messageText }) {
+export async function sendConversationReply({
+  instagramAccountId = '',
+  igScopedUserId,
+  igUsername = '',
+  messageText,
+}) {
   const res = await apiFetch('/api/engagement/conversations/reply', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ igScopedUserId, igUsername, messageText }),
+    body: JSON.stringify({ instagramAccountId, igScopedUserId, igUsername, messageText }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to send DM reply (HTTP ${res.status})`);
+    throw new Error(data.error || "We couldn't send your reply. Please try again.");
   }
   return data;
 }

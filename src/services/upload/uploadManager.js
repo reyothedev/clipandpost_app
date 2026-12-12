@@ -137,7 +137,7 @@ export const requestPresignedUrl = async ({
   if (!response.ok || !data.success || !data.uploadUrl) {
     throw new Error(
       data.error ||
-        `Failed to request presigned upload URL (HTTP ${response.status}).`,
+        'Unable to prepare media upload right now. Please try again.',
     );
   }
 
@@ -172,7 +172,7 @@ export const notifyUploadComplete = async (metadata) => {
   if (!response.ok || !data.success) {
     throw new Error(
       data.error ||
-        `Failed to persist clip metadata in Supabase (HTTP ${response.status}).`,
+        "We couldn't save your clip details. Please try again.",
     );
   }
 
@@ -197,7 +197,7 @@ export const uploadSingleClip = async (clip, options = {}) => {
 
   if (!clip.blob || !(clip.blob instanceof Blob)) {
     throw new Error(
-      `Clip ${clip.name || clip.id} does not have a valid video Blob in IndexedDB.`,
+      `Clip ${clip.name || clip.id} is missing video data on this device.`,
     );
   }
 

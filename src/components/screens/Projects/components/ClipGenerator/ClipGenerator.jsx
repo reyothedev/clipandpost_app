@@ -152,7 +152,7 @@ export default function ClipGenerator({
         const savedCount = result.completedClips?.length || 0;
         setResultNotice(
           savedCount > 0
-            ? `Generation cancelled. Saved ${savedCount} completed clip${savedCount === 1 ? '' : 's'} to local storage.`
+            ? `Generation cancelled. Saved ${savedCount} completed clip${savedCount === 1 ? '' : 's'}.`
             : 'Clip generation cancelled. Existing project data was preserved.'
         );
       } else if (result.error) {
@@ -166,7 +166,7 @@ export default function ClipGenerator({
         setResultNotice(
           `Successfully generated and saved ${result.completedClips.length} clip${
             result.completedClips.length === 1 ? '' : 's'
-          } to local IndexedDB.`
+          }.`
         );
       }
     } catch (err) {
@@ -193,10 +193,10 @@ export default function ClipGenerator({
     <section className={styles.generatorCard} aria-label="Clip Generation">
       <div className={styles.cardHeader}>
         <div>
-          <span className={styles.sectionBadge}>Local FFmpeg WASM</span>
+          <span className={styles.sectionBadge}>Fast In-Device Processing</span>
           <h2 className={styles.sectionTitle}>Clip Generation</h2>
           <p className={styles.sectionSubtitle}>
-            Split your source video into sequential clips locally in your browser using stream copying. No files are uploaded.
+            Split your source video into sequential clips directly on your device—no upload wait required.
           </p>
         </div>
       </div>

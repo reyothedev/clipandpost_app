@@ -49,7 +49,7 @@ export default function AutomationList({
             Create your first DM automation or pick a template above to set up keyword, comment, or
             story reply triggers.
           </p>
-          <Link href="/app/automations/new" className={styles.emptyBtn}>
+          <Link href="/automations/new" className={styles.emptyBtn}>
             <AppIcon name="plus" strokeWidth={2.25} />
             <span>Create Automation</span>
           </Link>
@@ -113,7 +113,7 @@ export default function AutomationList({
 
                   <div className={styles.actionsCell}>
                     <Link
-                      href={`/app/automations/new?id=${encodeURIComponent(item.id)}`}
+                      href={`/automations/new?id=${encodeURIComponent(item.id)}`}
                       className={styles.actionBtn}
                       aria-label={`Edit ${item.name}`}
                     >

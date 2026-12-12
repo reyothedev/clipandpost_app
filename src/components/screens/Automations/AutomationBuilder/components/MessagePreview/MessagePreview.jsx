@@ -4,7 +4,7 @@ import React from 'react';
 import styles from './MessagePreview.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
 
-function getIncomingPreviewText(triggerType, triggerConfig) {
+function getContactTriggerText(triggerType, triggerConfig, handle) {
   const firstKeyword = String(triggerConfig?.keywordsText || '')
     .split(',')
     .map((s) => s.trim())
@@ -12,15 +12,36 @@ function getIncomingPreviewText(triggerType, triggerConfig) {
 
   if (triggerType === 'comment_post') {
     return firstKeyword
-      ? `Commented on your post: "${firstKeyword}"`
-      : 'Commented on your Instagram post';
+      ? `Commented "${firstKeyword}" on ${handle}'s post`
+      : `Commented on ${handle}'s post`;
   }
   if (triggerType === 'story_reply') {
     return firstKeyword
-      ? `Replied to your Story: "${firstKeyword}"`
-      : 'Replied to your Instagram Story';
+      ? `Replied to ${handle}'s story: "${firstKeyword}"`
+      : `Replied to ${handle}'s story`;
   }
   return firstKeyword || 'Hey, can you send the link?';
+}
+
+function ContactBubble({ label, text, action = false }) {
+  return (
+    <div className={styles.contactWrap}>
+      <span className={styles.bubbleLabel}>{label}</span>
+      <div className={action ? styles.contactActionBubble : styles.contactBubble}>{text}</div>
+    </div>
+  );
+}
+
+function CreatorCard({ label, text, followRequest = false, children }) {
+  return (
+    <div className={styles.receivedWrap}>
+      <span className={styles.bubbleLabel}>{label}</span>
+      <div className={followRequest ? styles.followRequestCard : styles.receivedCard}>
+        <p className={styles.receivedText}>{text}</p>
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export default function MessagePreview({
@@ -32,12 +53,8 @@ export default function MessagePreview({
   buttonLabel = '',
   buttonUrl = '',
 }) {
-  const isCommentTrigger = triggerType === 'comment_post';
-  const firstCommentReply = Array.isArray(triggerConfig?.commentReplies)
-    ? triggerConfig.commentReplies.map((r) => String(r || '').trim()).find(Boolean)
-    : '';
   const handle = accountUsername ? `@${accountUsername}` : '@instagram_account';
-  const incomingText = getIncomingPreviewText(triggerType, triggerConfig);
+  const contactText = getContactTriggerText(triggerType, triggerConfig, handle);
   const gateEnabled = Boolean(followGate?.enabled);
 
   const initialIntro =
@@ -83,7 +100,7 @@ export default function MessagePreview({
           <AppIcon name="eye" />
           <h2 className={styles.previewTitle}>Live Message Preview</h2>
         </div>
-        <span className={styles.previewTag}>Instagram DM</span>
+        <span className={styles.previewTag}>Contact&apos;s View</span>
       </div>
 
       <div className={styles.phoneFrame}>
@@ -92,95 +109,72 @@ export default function MessagePreview({
           <div className={styles.accountText}>
             <span className={styles.accountHandle}>{handle}</span>
             <span className={styles.accountSub}>
-              {gateEnabled ? 'Follow-Gated Flow' : 'Automated Reply'}
+              {gateEnabled ? 'Instagram · Follow-Gated Flow' : 'Instagram · Automated DM'}
             </span>
           </div>
         </div>
 
         <div className={styles.threadArea}>
-          <div className={styles.incomingWrap}>
-            <span className={styles.bubbleLabel}>Follower trigger</span>
-            <div className={styles.incomingBubble}>{incomingText}</div>
-          </div>
-
-          {isCommentTrigger && firstCommentReply && (
-            <div className={styles.outgoingWrap}>
-              <span className={styles.bubbleLabel}>Public comment reply (rotated)</span>
-              <div className={styles.incomingBubble}>{firstCommentReply}</div>
-            </div>
-          )}
+          <ContactBubble label="You (Contact)" text={contactText} />
 
           {gateEnabled ? (
             <>
-              <div className={styles.outgoingWrap}>
-                <span className={styles.bubbleLabel}>First DM · After comment</span>
-                <div className={styles.outgoingCard}>
-                  <p className={styles.outgoingText}>{initialIntro}</p>
+              <CreatorCard label={`${handle} · First DM`} text={initialIntro}>
+                <div className={styles.ctaPreviewBtn}>
+                  <AppIcon name="link" />
+                  <span>{initialBtnLabel}</span>
+                </div>
+              </CreatorCard>
+
+              <ContactBubble label="You tapped" text={initialBtnLabel} action />
+
+              <CreatorCard label={`${handle} · If not following`} text={followPrompt} followRequest>
+                <div className={styles.followActionRow}>
                   <div className={styles.ctaPreviewBtn}>
                     <AppIcon name="link" />
-                    <span>{initialBtnLabel}</span>
+                    <span>{visitProfileLabel}</span>
+                  </div>
+                  <div className={styles.ctaPreviewBtn}>
+                    <AppIcon name="userCheck" />
+                    <span>{imFollowingLabel}</span>
                   </div>
                 </div>
-              </div>
+              </CreatorCard>
 
-              <div className={styles.outgoingWrap}>
-                <span className={styles.bubbleLabel}>If not following · Follow request</span>
-                <div className={styles.followRequestCard}>
-                  <p className={styles.outgoingText}>{followPrompt}</p>
-                  <div className={styles.followActionRow}>
-                    <div className={styles.ctaPreviewBtn}>
-                      <AppIcon name="link" />
-                      <span>{visitProfileLabel}</span>
-                    </div>
-                    <div className={styles.ctaPreviewBtn}>
-                      <AppIcon name="userCheck" />
-                      <span>{imFollowingLabel}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ContactBubble label="You tapped" text={imFollowingLabel} action />
 
               {captureEmail && (
-                <div className={styles.outgoingWrap}>
-                  <span className={styles.bubbleLabel}>After follow verified · Email capture</span>
-                  <div className={styles.outgoingCard}>
-                    <p className={styles.outgoingText}>{emailPrompt}</p>
-                  </div>
-                </div>
+                <>
+                  <CreatorCard label={`${handle} · Email capture`} text={emailPrompt} />
+                  <ContactBubble label="You replied" text="alex@example.com" />
+                </>
               )}
 
-              <div className={styles.outgoingWrap}>
-                <span className={styles.bubbleLabel}>
-                  {captureEmail ? 'After email reply · Delivery' : 'After following verified · Success'}
-                </span>
-                <div className={styles.outgoingCard}>
-                  <p className={styles.outgoingText}>{postFollowReply}</p>
-                  {gatedContent && <p className={styles.gatedNote}>{gatedContent}</p>}
-                  {sampleCoupon && (
-                    <p className={styles.gatedNote}>Your personal code: {sampleCoupon}</p>
-                  )}
-                  {showGatedBtn && (
-                    <div className={styles.ctaPreviewBtn}>
-                      <AppIcon name="link" />
-                      <span>{gatedBtnLabel}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className={styles.outgoingWrap}>
-              <span className={styles.bubbleLabel}>Your reply</span>
-              <div className={styles.outgoingCard}>
-                <p className={styles.outgoingText}>{normalReply}</p>
-                {showNormalCta && (
+              <CreatorCard
+                label={`${handle} · ${captureEmail ? 'After email reply' : 'After follow verified'}`}
+                text={postFollowReply}
+              >
+                {gatedContent && <p className={styles.gatedNote}>{gatedContent}</p>}
+                {sampleCoupon && (
+                  <p className={styles.gatedNote}>Your personal code: {sampleCoupon}</p>
+                )}
+                {showGatedBtn && (
                   <div className={styles.ctaPreviewBtn}>
                     <AppIcon name="link" />
-                    <span>{buttonLabel.trim() || 'Get Link'}</span>
+                    <span>{gatedBtnLabel}</span>
                   </div>
                 )}
-              </div>
-            </div>
+              </CreatorCard>
+            </>
+          ) : (
+            <CreatorCard label={handle} text={normalReply}>
+              {showNormalCta && (
+                <div className={styles.ctaPreviewBtn}>
+                  <AppIcon name="link" />
+                  <span>{buttonLabel.trim() || 'Get Link'}</span>
+                </div>
+              )}
+            </CreatorCard>
           )}
         </div>
       </div>

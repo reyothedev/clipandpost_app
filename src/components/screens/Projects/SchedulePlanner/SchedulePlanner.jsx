@@ -54,9 +54,9 @@ export default function SchedulePlanner({ projectId }) {
           </div>
           <h2 className={styles.emptyTitle}>No Uploaded Clips Available</h2>
           <p className={styles.emptyDesc}>
-            To plan a publishing schedule, clips must first be generated and uploaded to Cloudflare storage from your workspace.
+            To plan a publishing schedule, clips must first be generated and uploaded to Media Storage from your workspace.
           </p>
-          <Link href={`/app/projects/${projectId}`} className={styles.returnWorkspaceBtn}>
+          <Link href={`/projects/${projectId}`} className={styles.returnWorkspaceBtn}>
             Return to Project Workspace
           </Link>
         </div>
@@ -64,6 +64,7 @@ export default function SchedulePlanner({ projectId }) {
         <SavedScheduleView
           schedule={sp.savedSchedule}
           entries={sp.savedEntries.length > 0 ? sp.savedEntries : sp.calculatedEntries}
+          accounts={sp.accounts}
           onEdit={() => sp.setViewMode('planning')}
           onDelete={sp.handleDeleteSchedule}
           projectId={projectId}
@@ -73,6 +74,9 @@ export default function SchedulePlanner({ projectId }) {
       ) : (
         <div className={styles.planningLayout}>
           <ScheduleConfigSection
+            accounts={sp.accounts}
+            selectedAccountId={sp.selectedAccountId}
+            onSelectAccount={sp.setSelectedAccountId}
             startDate={sp.startDate}
             onStartDateChange={sp.setStartDate}
             startTime={sp.startTime}

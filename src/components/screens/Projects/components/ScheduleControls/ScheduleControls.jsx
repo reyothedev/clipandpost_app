@@ -9,8 +9,16 @@ import SharedCaptionSection from '@/components/screens/Projects/SchedulePlanner/
 import SharedThumbnailSection from '@/components/screens/Projects/SchedulePlanner/components/SharedThumbnailSection/SharedThumbnailSection';
 import ScheduleSummaryCard from '@/components/screens/Projects/SchedulePlanner/components/ScheduleSummaryCard/ScheduleSummaryCard';
 
-export default function ScheduleControls({ planner, totalClips = 0 }) {
-  const [isEditing, setIsEditing] = useState(false);
+export default function ScheduleControls({
+  planner,
+  totalClips = 0,
+  isEditing: controlledEditing,
+  onEditingChange,
+  embedded = false,
+}) {
+  const [localEditing, setLocalEditing] = useState(false);
+  const isEditing = controlledEditing !== undefined ? controlledEditing : localEditing;
+  const setIsEditing = onEditingChange || setLocalEditing;
 
   if (!planner) return null;
 
@@ -22,11 +30,14 @@ export default function ScheduleControls({ planner, totalClips = 0 }) {
 
   if (isSaved && !isEditing) {
     return (
-      <section className={styles.container} aria-label="Configured Publishing Schedule">
+      <section
+        id={embedded ? undefined : 'project-schedule-section'}
+        className={embedded ? styles.containerEmbedded : styles.container}
+        aria-label="Configured Publishing Schedule"
+      >
         <ReadonlyScheduleDetails
           schedule={planner.savedSchedule}
           entries={planner.savedEntries.length > 0 ? planner.savedEntries : planner.calculatedEntries}
-          summary={planner.summary}
           thumbnailPreviewUrl={planner.thumbnailPreviewUrl}
           onEdit={() => setIsEditing(true)}
           onDelete={planner.handleDeleteSchedule}
@@ -44,7 +55,11 @@ export default function ScheduleControls({ planner, totalClips = 0 }) {
   };
 
   return (
-    <section className={styles.container} aria-label="Publishing Schedule Controls">
+    <section
+      id={embedded ? undefined : 'project-schedule-section'}
+      className={embedded ? styles.containerEmbedded : styles.container}
+      aria-label="Publishing Schedule Controls"
+    >
       <div className={styles.header}>
         <div className={styles.titleArea}>
           <div className={styles.titleRow}>

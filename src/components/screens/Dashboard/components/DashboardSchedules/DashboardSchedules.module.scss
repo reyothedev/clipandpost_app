@@ -50,7 +50,7 @@
   font-weight: 600;
   color: $primary;
   white-space: nowrap;
-  padding: 6px 10px;
+  padding: 5px 8px;
   border-radius: $radius-lg;
   transition: background-color $transition-fast;
 
@@ -69,89 +69,6 @@
   }
 }
 
-.summaryStrip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: $space-sm;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-  border-radius: $radius-control;
-  padding: 12px 14px;
-
-  @include respond-below(sm) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.summaryItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.summaryLabel {
-  font-size: 11px;
-  font-weight: 600;
-  color: $text-muted;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.summaryValue {
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $primary-navy;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.statusBadge,
-.entryBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: $radius-full;
-  white-space: nowrap;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: $radius-full;
-  background-color: currentColor;
-}
-
-.tone_active,
-.tone_processing {
-  background-color: $primary-light;
-  color: $primary;
-  border: 1px solid $primary-border;
-}
-
-.tone_success {
-  background-color: $status-success-bg;
-  color: $status-success;
-  border: 1px solid $status-success-border;
-}
-
-.tone_warning {
-  background-color: $status-warning-bg;
-  color: $status-warning;
-  border: 1px solid $status-warning-border;
-}
-
-.tone_neutral {
-  background-color: $surface-hover;
-  color: $text-muted;
-  border: 1px solid $border;
-}
-
 .listArea {
   flex: 1;
   display: flex;
@@ -162,21 +79,18 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .upcomingRow {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: $radius-control;
-  border: 1px solid $border;
-  background-color: $surface;
-  transition: border-color $transition-fast, background-color $transition-fast;
+  transition: background-color $transition-fast;
 
   &:hover {
-    border-color: $primary-border;
     background-color: $surface-muted;
   }
 
@@ -186,21 +100,30 @@
   }
 }
 
-.rowIcon {
-  width: 32px;
-  height: 32px;
+.thumbBox {
+  width: 40px;
+  height: 40px;
   border-radius: $radius-lg;
-  background-color: $primary-light;
+  background-color: $surface-hover;
+  border: 1px solid $border;
   color: $primary;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .rowMain {
@@ -229,6 +152,43 @@
   text-overflow: ellipsis;
 }
 
+.entryBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tone_active,
+.tone_processing {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.tone_neutral {
+  background-color: $surface-hover;
+  color: $text-muted;
+  border: 1px solid $border;
+}
+
 .emptyBox {
   flex: 1;
   display: flex;
@@ -236,24 +196,19 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: $space-xl $space-md;
-  border: 1px dashed $border-strong;
-  border-radius: $radius-control;
-  background-color: $surface-muted;
-  gap: 6px;
+  padding: $space-lg $space-md;
+  gap: 8px;
 }
 
 .emptyIcon {
   width: 36px;
   height: 36px;
   border-radius: $radius-control;
-  background-color: $surface;
-  border: 1px solid $border;
-  color: $text-muted;
+  background-color: $primary-light;
+  color: $primary;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 4px;
 
   svg {
     width: 18px;
@@ -270,52 +225,42 @@
 .emptyText {
   font-size: $text-xs;
   color: $text-muted;
-  max-width: 340px;
+  max-width: 280px;
   line-height: 1.5;
+}
+
+.scheduleCta {
+  margin-top: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
 }
 
 .skeletonList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .skeletonRow {
-  height: 54px;
+  height: 52px;
   border-radius: $radius-control;
-  background-color: $surface-hover;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.skeletonPill {
-  width: 72px;
-  height: 20px;
-  border-radius: $radius-full;
-  background-color: $surface-hover;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.skeletonLine {
-  width: 110px;
-  height: 16px;
-  border-radius: $radius-sm;
-  background-color: $surface-hover;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.skeletonShort {
-  width: 60px;
-  height: 16px;
-  border-radius: $radius-sm;
-  background-color: $surface-hover;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 0.45;
-  }
+  background-color: $surface-muted;
 }

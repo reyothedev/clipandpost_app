@@ -52,7 +52,14 @@ export async function getServerAuthContext() {
 
 export async function getServerInstagramStatus(accessToken) {
   if (!accessToken) {
-    return { configured: true, connected: false, account: null, error: null };
+    return {
+      configured: true,
+      connected: false,
+      account: null,
+      accounts: [],
+      previousAccounts: [],
+      error: null,
+    };
   }
 
   try {
@@ -77,10 +84,17 @@ export async function getServerInstagramStatus(accessToken) {
     }
 
     const data = await res.json();
+    const accounts = Array.isArray(data.accounts)
+      ? data.accounts
+      : data.account
+      ? [data.account]
+      : [];
     return {
       configured: data.configured !== false,
       connected: Boolean(data.connected && data.account),
       account: data.account || null,
+      accounts,
+      previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
       error: null,
     };
   } catch (err) {
@@ -88,18 +102,20 @@ export async function getServerInstagramStatus(accessToken) {
       configured: true,
       connected: false,
       account: null,
+      accounts: [],
+      previousAccounts: [],
       error: err.message || 'Failed to check Instagram connection status.',
     };
   }
 }
 
-export function sanitizeRedirectPath(rawPath, fallback = '/app/dashboard') {
+export function sanitizeRedirectPath(rawPath, fallback = '/') {
   if (!rawPath || typeof rawPath !== 'string') return fallback;
   if (!rawPath.startsWith('/') || rawPath.startsWith('//')) return fallback;
   return rawPath;
 }
 
-export async function requireConnectedWorkspace(nextPath = '/app/dashboard') {
+export async function requireConnectedWorkspace(nextPath = '/') {
   const { user, accessToken } = await getServerAuthContext();
   if (!user) {
     redirect(`/login?next=${encodeURIComponent(nextPath)}`);
@@ -107,7 +123,7 @@ export async function requireConnectedWorkspace(nextPath = '/app/dashboard') {
 
   const instagramStatus = await getServerInstagramStatus(accessToken);
   if (!instagramStatus.connected) {
-    redirect('/app/dashboard');
+    redirect('/');
   }
 
   return { user, accessToken, instagramStatus };

@@ -11,6 +11,12 @@
   gap: $space-sm;
 }
 
+.progressCardEmbedded {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
 .progressCardSuccess {
   background-color: $status-success-bg;
   border-color: $status-success-border;

@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './CreateProject.module.scss';
+import InstagramAccountSelector from '@/components/common/InstagramAccountSelector/InstagramAccountSelector';
 import VideoPreview from '../components/VideoPreview/VideoPreview';
 import VideoTrimmer from '../components/VideoTrimmer/VideoTrimmer';
 import VideoDropzone from './components/VideoDropzone/VideoDropzone';
@@ -24,9 +25,9 @@ export default function CreateProject() {
     <div className={styles.pageWrapper}>
       <div className={styles.container}>
         <nav className={styles.breadcrumb}>
-          <Link href="/app/dashboard" className={styles.crumbLink}>Dashboard</Link>
+          <Link href="/" className={styles.crumbLink}>Dashboard</Link>
           <span className={styles.crumbSep}>/</span>
-          <Link href="/app/projects" className={styles.crumbLink}>Projects</Link>
+          <Link href="/projects" className={styles.crumbLink}>Projects</Link>
           <span className={styles.crumbSep}>/</span>
           <span className={styles.crumbActive}>Create Project</span>
         </nav>
@@ -67,27 +68,16 @@ export default function CreateProject() {
                   placeholder="e.g., Founder Podcast Ep. 14"
                   value={p.name}
                   disabled={p.isSubmitting}
-                  onChange={(e) => {
-                    p.setName(e.target.value);
-                    if (p.validationError) p.setValidationError(null);
-                  }}
+                  onChange={(e) => { p.setName(e.target.value); if (p.validationError) p.setValidationError(null); }}
                   required
                 />
               </div>
-
               <div className={styles.fieldGroup}>
-                <label htmlFor="new-project-desc" className={styles.label}>
-                  Description <span className={styles.optional}>(Optional)</span>
-                </label>
-                <textarea
-                  id="new-project-desc"
-                  rows={2}
-                  className={styles.textarea}
-                  placeholder="Optional notes about this video or clip batch..."
-                  value={p.description}
-                  disabled={p.isSubmitting}
-                  onChange={(e) => p.setDescription(e.target.value)}
-                />
+                <InstagramAccountSelector id="new-project-ig-account" label="Instagram Account" accounts={p.accounts} value={p.selectedAccountId} valueField="id" onChange={p.setSelectedAccountId} disabled={p.isSubmitting} />
+              </div>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="new-project-desc" className={styles.label}>Description <span className={styles.optional}>(Optional)</span></label>
+                <textarea id="new-project-desc" rows={2} className={styles.textarea} placeholder="Optional notes about this video or clip batch..." value={p.description} disabled={p.isSubmitting} onChange={(e) => p.setDescription(e.target.value)} />
               </div>
             </div>
           </section>
@@ -185,7 +175,7 @@ export default function CreateProject() {
             </div>
 
             <div className={styles.footerButtons}>
-              <Link href="/app/projects" className={styles.cancelLink}>Cancel</Link>
+              <Link href="/projects" className={styles.cancelLink}>Cancel</Link>
               <button type="submit" className={styles.submitBtn} disabled={!p.canSubmit}>
                 {p.isSubmitting ? p.submitStatus || 'Creating...' : 'Create Project & Generate Clips'}
               </button>

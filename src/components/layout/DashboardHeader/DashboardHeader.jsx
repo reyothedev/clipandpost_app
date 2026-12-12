@@ -12,8 +12,8 @@ export default function DashboardHeader({
   onOpenMobileMenu,
 }) {
   const pathname = usePathname();
-  const isAutomationsList = pathname === '/app/automations';
-  const isProjectsList = pathname === '/app/projects' || pathname === '/projects';
+  const isAutomationsList = pathname === '/automations';
+  const isProjectsList = pathname === '/projects';
 
   return (
     <header className={styles.topHeader}>
@@ -36,12 +36,12 @@ export default function DashboardHeader({
       {(isAutomationsList || isProjectsList) && (
         <div className={styles.headerActions}>
           {isAutomationsList ? (
-            <Link href="/app/automations/new" className={styles.newProjectBtn}>
+            <Link href="/automations/new" className={styles.newProjectBtn}>
               <AppIcon name="plus" strokeWidth={2.25} />
               <span>Create Automation</span>
             </Link>
           ) : (
-            <Link href="/app/projects/new" className={styles.newProjectBtn}>
+            <Link href="/projects/new" className={styles.newProjectBtn}>
               <AppIcon name="plus" strokeWidth={2.25} />
               <span>New Project</span>
             </Link>

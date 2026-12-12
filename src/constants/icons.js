@@ -105,8 +105,16 @@ export const LUCIDE_ICON_MAP = {
     { tag: 'line', props: { x1: 16, x2: 16, y1: 19, y2: 22 } },
     { tag: 'line', props: { x1: 19, x2: 22, y1: 16, y2: 16 } },
   ],
+  chevronLeft: [
+    { tag: 'path', props: { d: 'm15 18-6-6 6-6' } },
+  ],
   chevronRight: [
     { tag: 'path', props: { d: 'm9 18 6-6-6-6' } },
+  ],
+  moreHorizontal: [
+    { tag: 'circle', props: { cx: 12, cy: 12, r: 1 } },
+    { tag: 'circle', props: { cx: 19, cy: 12, r: 1 } },
+    { tag: 'circle', props: { cx: 5, cy: 12, r: 1 } },
   ],
   film: [
     { tag: 'rect', props: { width: 18, height: 18, x: 3, y: 3, rx: 2 } },

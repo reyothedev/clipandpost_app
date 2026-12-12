@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { getProject, getClipsByProject } from '@/services/storage';
+import { getConnectedAccount } from '@/services/instagram/instagramService';
 import {
   getDefaultStartDate,
   getMinStartDate,
@@ -33,6 +34,8 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
   const [viewMode, setViewMode] = useState('planning');
   const [savedSchedule, setSavedSchedule] = useState(null);
   const [savedEntries, setSavedEntries] = useState([]);
+  const [accounts, setAccounts] = useState([]);
+  const [selectedAccountId, setSelectedAccountId] = useState('');
 
   const [startDate, setStartDate] = useState(getDefaultStartDate());
   const [startTime, setStartTime] = useState(getDefaultStartTime());
@@ -59,14 +62,25 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
     async function loadData() {
       try {
         setLoading(true);
-        const [proj, clipList, existing] = await Promise.all([
+        const [proj, clipList, existing, igRes] = await Promise.all([
           getProject(projectId),
           getClipsByProject(projectId),
-          getProjectSchedule(projectId)
+          getProjectSchedule(projectId),
+          getConnectedAccount()
         ]);
         if (!isMounted) return;
+        const connectedAccounts = igRes?.accounts || [];
+        setAccounts(connectedAccounts);
         setProject(proj);
         setClips(clipList || []);
+
+        const resolvedAccId =
+          existing?.schedule?.instagram_account_id ||
+          proj?.instagramAccountId ||
+          proj?.instagram_account_id ||
+          connectedAccounts[0]?.id ||
+          '';
+        setSelectedAccountId(resolvedAccId);
 
         if (existing?.schedule) {
           const s = existing.schedule;
@@ -140,7 +154,7 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
       let finalMeta = thumbnailMetadata;
 
       if (thumbnailFile) {
-        setSaveStatus('Uploading shared cover image to Cloudflare R2...');
+        setSaveStatus('Uploading shared cover image to Media Storage...');
         const up = await uploadSharedThumbnail({ projectId, file: thumbnailFile });
         finalKey = up.storageKey;
         finalMeta = up.metadata;
@@ -149,10 +163,11 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
         setThumbnailPreviewUrl(getR2PublicUrl(finalKey));
       }
 
-      setSaveStatus('Saving schedule plan to Supabase...');
+      setSaveStatus('Saving publishing schedule...');
       const payload = {
         schedule: {
-          id: savedSchedule?.id, projectId, startDate, startTime, intervalValue,
+          id: savedSchedule?.id, projectId, instagramAccountId: selectedAccountId || null,
+          startDate, startTime, intervalValue,
           intervalUnit, timezone, caption: caption.trim(),
           thumbnailStorageKey: finalKey, thumbnailMetadata: finalMeta, status: 'scheduled'
         },
@@ -265,6 +280,7 @@ export function useSchedulePlanner({ projectId, clips: externalClips }) {
 
   return {
     project, uploadedClips, loading, isSaving, saveStatus, error, setError,
+    accounts, selectedAccountId, setSelectedAccountId,
     viewMode, setViewMode, savedSchedule, savedEntries,
     startDate, setStartDate, startTime, setStartTime,
     selectedPreset, handleSelectPreset,

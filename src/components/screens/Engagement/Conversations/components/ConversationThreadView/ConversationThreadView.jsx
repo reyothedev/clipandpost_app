@@ -93,7 +93,7 @@ export default function ConversationThreadView({
           </div>
         </div>
 
-        <Link href="/app/contacts" className={styles.contactsLink}>
+        <Link href="/contacts" className={styles.contactsLink}>
           <AppIcon name="users" />
           <span>Contacts</span>
         </Link>
@@ -134,7 +134,7 @@ export default function ConversationThreadView({
           type="text"
           value={replyText}
           onChange={(e) => setReplyText(e.target.value)}
-          placeholder={`Reply to @${thread.igUsername || 'user'} (within Meta 24h DM window)...`}
+          placeholder={`Reply to @${thread.igUsername || 'user'} (within Instagram's 24h reply window)...`}
           className={styles.composerInput}
           disabled={sending}
         />

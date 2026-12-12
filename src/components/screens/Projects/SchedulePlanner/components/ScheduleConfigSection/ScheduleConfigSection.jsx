@@ -3,8 +3,12 @@
 import React from 'react';
 import styles from './ScheduleConfigSection.module.scss';
 import { INTERVAL_PRESETS } from '@/services/schedule/scheduleCalculator';
+import InstagramAccountSelector from '@/components/common/InstagramAccountSelector/InstagramAccountSelector';
 
 export default function ScheduleConfigSection({
+  accounts = [],
+  selectedAccountId = '',
+  onSelectAccount,
   startDate,
   onStartDateChange,
   startTime,
@@ -24,6 +28,18 @@ export default function ScheduleConfigSection({
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>1. Posting Schedule</h2>
         <span className={styles.timezoneBadge}>Timezone: {timezone}</span>
+      </div>
+
+      <div className={styles.accountRow}>
+        <InstagramAccountSelector
+          id="schedule-ig-account"
+          label="Publish to Instagram Account"
+          accounts={accounts}
+          value={selectedAccountId}
+          valueField="id"
+          onChange={onSelectAccount}
+          disabled={disabled}
+        />
       </div>
 
       <div className={styles.grid}>

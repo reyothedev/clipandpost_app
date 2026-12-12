@@ -1,0 +1,126 @@
+@use '../../../../../styles/scss/variables' as *;
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.projectTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $primary-navy;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.editIconBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+  background: none;
+  color: $text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: $primary;
+    background-color: $primary-light;
+    border-color: $primary-border;
+  }
+}
+
+.clipsBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: $radius-full;
+  background-color: $surface-hover;
+  color: $text-secondary;
+  border: 1px solid $border;
+}
+
+.projectDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  max-width: 480px;
+}
+
+.titleInput,
+.descInput {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: $text-sm;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  color: $primary-navy;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+}
+
+.titleInput {
+  font-size: $text-base;
+  font-weight: 700;
+}
+
+.editActions {
+  display: flex;
+  gap: $space-sm;
+}
+
+.saveBtn,
+.cancelBtn {
+  height: 32px;
+  font-size: $text-xs;
+  font-weight: 600;
+  padding: 0 $space-md;
+  border-radius: $radius-lg;
+}
+
+.saveBtn {
+  color: $surface;
+  background-color: $primary;
+  border: none;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.cancelBtn {
+  color: $text-secondary;
+  background: $surface;
+  border: 1px solid $border;
+
+  &:hover {
+    background-color: $surface-muted;
+  }
+}

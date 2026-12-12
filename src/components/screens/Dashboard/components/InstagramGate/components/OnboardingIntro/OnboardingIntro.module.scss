@@ -1,0 +1,107 @@
+.introSection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.copyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+}
+
+.eyebrowDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: $primary;
+}
+
+.headline {
+  font-size: $text-3xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+
+  @include respond-below(md) {
+    font-size: $text-2xl;
+  }
+}
+
+.description {
+  font-size: $text-base;
+  color: $text-secondary;
+  line-height: 1.6;
+  max-width: 520px;
+
+  @include respond-below(sm) {
+    font-size: $text-sm;
+  }
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.featureIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  background-color: $surface;
+  border: 1px solid $border;
+  box-shadow: $shadow-sm;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.featureText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.featureTitle {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $primary-navy;
+  line-height: 1.4;
+}
+
+.featureDescription {
+  font-size: $text-sm;
+  color: $text-muted;
+  line-height: 1.5;
+}

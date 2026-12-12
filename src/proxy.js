@@ -2,6 +2,16 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from '@/lib/serverAuth';
 
+const PROTECTED_PREFIXES = [
+  '/projects',
+  '/schedule',
+  '/published',
+  '/automations',
+  '/conversations',
+  '/contacts',
+  '/settings',
+];
+
 function getSupabaseForProxy() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -14,7 +24,7 @@ function getSupabaseForProxy() {
 function buildLoginRedirect(request, clearCookies = false) {
   const loginUrl = new URL('/login', request.url);
   const nextTarget = `${request.nextUrl.pathname}${request.nextUrl.search}`;
-  if (nextTarget && nextTarget !== '/app/dashboard') {
+  if (nextTarget && nextTarget !== '/') {
     loginUrl.searchParams.set('next', nextTarget);
   }
   const res = NextResponse.redirect(loginUrl);
@@ -25,18 +35,21 @@ function buildLoginRedirect(request, clearCookies = false) {
   return res;
 }
 
+function isProtectedWorkspacePath(pathname) {
+  if (pathname === '/') return true;
+  return PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
 export async function proxy(request) {
   const { pathname, search } = request.nextUrl;
 
   if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
-    return NextResponse.redirect(new URL(`/app/dashboard${search}`, request.url));
+    return NextResponse.redirect(new URL(`/${search}`, request.url));
   }
 
-  if (pathname === '/projects' || pathname.startsWith('/projects/')) {
-    return NextResponse.redirect(new URL(`/app${pathname}${search}`, request.url));
-  }
-
-  if (pathname.startsWith('/app')) {
+  if (isProtectedWorkspacePath(pathname)) {
     const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value || '';
     const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value || '';
 
@@ -104,5 +117,23 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/app/:path*', '/dashboard', '/dashboard/:path*', '/projects', '/projects/:path*'],
+  matcher: [
+    '/',
+    '/dashboard',
+    '/dashboard/:path*',
+    '/projects',
+    '/projects/:path*',
+    '/schedule',
+    '/schedule/:path*',
+    '/published',
+    '/published/:path*',
+    '/automations',
+    '/automations/:path*',
+    '/conversations',
+    '/conversations/:path*',
+    '/contacts',
+    '/contacts/:path*',
+    '/settings',
+    '/settings/:path*',
+  ],
 };

@@ -1,0 +1,279 @@
+@use '../../../../../styles/scss/variables' as *;
+@use '../../../../../styles/scss/media_queries' as *;
+
+.detailsCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    padding: $space-md;
+  }
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $space-md;
+
+  @include respond-below(md) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.titleArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.projectTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $primary-navy;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.editIconBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-lg;
+  border: 1px solid transparent;
+  background: none;
+  color: $text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: $primary;
+    background-color: $primary-light;
+    border-color: $primary-border;
+  }
+}
+
+.clipsBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: $radius-full;
+  background-color: $surface-hover;
+  color: $text-secondary;
+  border: 1px solid $border;
+}
+
+.projectDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  max-width: 480px;
+}
+
+.titleInput,
+.descInput {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: $text-sm;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  color: $primary-navy;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+}
+
+.titleInput {
+  font-size: $text-base;
+  font-weight: 700;
+}
+
+.editActions {
+  display: flex;
+  gap: $space-sm;
+}
+
+.saveBtn,
+.cancelBtn {
+  height: 32px;
+  font-size: $text-xs;
+  font-weight: 600;
+  padding: 0 $space-md;
+  border-radius: $radius-lg;
+}
+
+.saveBtn {
+  color: $surface;
+  background-color: $primary;
+  border: none;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.cancelBtn {
+  color: $text-secondary;
+  background: $surface;
+  border: 1px solid $border;
+
+  &:hover {
+    background-color: $surface-muted;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-shrink: 0;
+
+  @include respond-below(md) {
+    justify-content: flex-end;
+  }
+}
+
+.primaryBtn {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $primary;
+  border: 1px solid $primary;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  transition: background-color $transition-fast;
+  white-space: nowrap;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.moreWrap {
+  position: relative;
+}
+
+.moreBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $text-secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+    color: $primary-navy;
+    border-color: $border-strong;
+  }
+}
+
+.moreMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 168px;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  box-shadow: $shadow-lg;
+  padding: 5px;
+  z-index: $z-header;
+}
+
+.deleteMenuItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: $radius-lg;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  text-align: left;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: $status-error-bg;
+  }
+}
+
+.deleteConfirm {
+  background-color: $status-error;
+  color: $surface;
+
+  &:hover {
+    background-color: $status-error;
+  }
+}
+
+.subContent {
+  padding-top: $space-md;
+  border-top: 1px solid $border;
+}

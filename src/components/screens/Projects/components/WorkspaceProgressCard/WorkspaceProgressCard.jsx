@@ -21,11 +21,16 @@ export default function WorkspaceProgressCard({
   onResumeUpload,
   cleanupFailed = false,
   onRetryCleanup,
-  onProceedToSchedule
+  onProceedToSchedule,
+  embedded = false
 }) {
   if (mode === 'generating' && progressState) {
     return (
-      <section className={styles.progressCard} role="status" aria-live="polite">
+      <section
+        className={embedded ? styles.progressCardEmbedded : styles.progressCard}
+        role="status"
+        aria-live="polite"
+      >
         <div className={styles.progressHeader}>
           <div>
             <h3 className={styles.progressTitle}>Generating Clips</h3>
@@ -72,7 +77,9 @@ export default function WorkspaceProgressCard({
 
   return (
     <section
-      className={`${styles.progressCard} ${stateSuffix ? styles[`progressCard${stateSuffix}`] : ''}`}
+      className={`${embedded ? styles.progressCardEmbedded : styles.progressCard} ${
+        !embedded && stateSuffix ? styles[`progressCard${stateSuffix}`] : ''
+      }`.trim()}
       role="status"
       aria-live="polite"
     >
@@ -89,7 +96,7 @@ export default function WorkspaceProgressCard({
               ? 'Upload interrupted'
               : uploadPhase === 'retrying'
               ? 'Retrying failed clips'
-              : 'Uploading clips to Cloudflare R2'}
+              : 'Uploading clips'}
           </h3>
           <p className={styles.progressMeta}>
             {completedCount} of {totalClips} clips uploaded • {formatBytes(uploadedBytes)} / {formatBytes(totalBytes)}
@@ -119,8 +126,8 @@ export default function WorkspaceProgressCard({
         <span className={styles.progressStatus}>
           {isCompleted
             ? cleanupFailed
-              ? uploadError || 'All clips uploaded, but local IndexedDB cleanup failed.'
-              : `${completedCount} of ${totalClips} clips uploaded to Cloudflare R2 and saved to Supabase.`
+              ? 'Clips uploaded successfully.'
+              : `${completedCount} of ${totalClips} clips uploaded and ready to schedule.`
             : isFailed
             ? uploadError || `${failedCount} clip${failedCount === 1 ? '' : 's'} failed to upload.`
             : uploadPhase === 'paused'

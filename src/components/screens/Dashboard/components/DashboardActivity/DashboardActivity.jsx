@@ -110,7 +110,7 @@ export default function DashboardActivity({ schedules = [], projects = [], loadi
           {events.map((ev) => (
             <li key={ev.id} className={styles.activityItem}>
               <Link
-                href={`/app/projects/${ev.projectId}?stage=schedule`}
+                href={`/projects/${ev.projectId}?stage=schedule`}
                 className={styles.activityLink}
               >
                 <span className={`${styles.eventIcon} ${styles[`tone_${ev.tone}`]}`}>

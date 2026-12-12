@@ -52,7 +52,7 @@ export const initFFmpeg = async ({ onStatus } = {}) => {
 
   ffmpegLoadPromise = (async () => {
     try {
-      onStatus?.('Loading local FFmpeg WebAssembly engine...');
+      onStatus?.('Preparing video processor...');
 
       const { FFmpeg } = await import('@ffmpeg/ffmpeg');
       const ffmpeg = new FFmpeg();
@@ -69,7 +69,7 @@ export const initFFmpeg = async ({ onStatus } = {}) => {
     } catch (err) {
       terminateFFmpeg();
       throw new Error(
-        `Failed to initialize browser video engine: ${err?.message || 'WebAssembly failed to load.'}`
+        `Unable to prepare the video processor: ${err?.message || 'Please refresh and try again.'}`
       );
     }
   })();
@@ -127,10 +127,10 @@ export const generateClipsFromSource = async ({
     throw new Error('Project ID is required for clip generation.');
   }
   if (!sourceVideo || !sourceVideo.id) {
-    throw new Error('Source video record not found in local IndexedDB.');
+    throw new Error('Source video could not be found on this device.');
   }
   if (!(sourceVideo.file instanceof Blob) || sourceVideo.file.size <= 0) {
-    throw new Error('Source video data is missing or corrupted in local storage.');
+    throw new Error('Source video file is missing or corrupted.');
   }
   if (!Array.isArray(segments) || segments.length === 0) {
     throw new Error('No valid segments were calculated for clip generation.');
@@ -173,7 +173,7 @@ export const generateClipsFromSource = async ({
 
   emitProgress({
     phase: 'initializing',
-    statusMessage: 'Initializing local FFmpeg WebAssembly engine...',
+    statusMessage: 'Preparing video processor...',
     overallPercent: 2
   });
 
@@ -349,19 +349,14 @@ export const generateClipsFromSource = async ({
       }
 
       if (exitCode !== 0) {
-        const tailLog = recentLogs.slice(-4).join(' | ');
         throw new Error(
-          `Clip segmentation failed on ${seg.name} (FFmpeg exit code ${exitCode}). ${
-            tailLog
-              ? `Details: ${tailLog}`
-              : 'The video codec or container may not support stream-copy splitting.'
-          }`
+          `Clip splitting failed on ${seg.name}. This video format may not support fast splitting.`
         );
       }
 
       emitProgress({
         phase: 'saving',
-        statusMessage: `Saving ${seg.name} to browser storage...`,
+        statusMessage: `Saving ${seg.name}...`,
         currentClipIndex: i,
         currentClipNumber: seg.clipNumber,
         overallPercent: Math.round(((i + 0.85) / totalClips) * 100),

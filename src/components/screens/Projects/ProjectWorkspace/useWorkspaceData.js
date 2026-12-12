@@ -46,11 +46,11 @@ export function useWorkspaceData({ projectId, router }) {
           const cloudProj = projData.project || null;
 
           if (!cloudProj && cloudClips.length === 0) {
-            throw new Error('Project not found in local IndexedDB or cloud storage.');
+            throw new Error('Project not found.');
           }
           resolvedProject = {
             id: projectId,
-            name: cloudProj?.name || `Cloud Project (${projectId.slice(0, 8)})`,
+            name: cloudProj?.name || 'Saved Project',
             description: cloudProj?.description || '',
             status: cloudProj?.status || 'uploaded',
             clipDurationSeconds: cloudProj?.clip_duration_seconds || 60,
@@ -141,7 +141,7 @@ export function useWorkspaceData({ projectId, router }) {
       abortGeneration?.();
       try {
         await deleteProject(projectId);
-        router.push('/app/projects');
+        router.push('/projects');
       } catch (err) {
         setError(err.message || 'Failed to delete project.');
       }

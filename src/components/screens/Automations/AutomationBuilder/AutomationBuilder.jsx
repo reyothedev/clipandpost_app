@@ -23,7 +23,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
     <div className={styles.pageContainer}>
       <div className={styles.topBar}>
         <div className={styles.headingGroup}>
-          <Link href="/app/automations" className={styles.backLink}>
+          <Link href="/automations" className={styles.backLink}>
             <AppIcon name="arrowLeft" />
             <span>Back to DM Automations</span>
           </Link>
@@ -34,7 +34,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
       </div>
 
       {b.error && (
-        <div className={styles.errorBanner} role="alert">
+        <div id="automation-error-banner" className={styles.errorBanner} role="alert">
           <AppIcon name="alertCircle" />
           <span>{b.error}</span>
         </div>
@@ -50,8 +50,6 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
           <div className={styles.configColumn}>
             <TriggerSelector selectedTrigger={b.triggerType} onSelect={b.setTriggerType} />
             <AutomationConfigSection
-              name={b.name}
-              onNameChange={b.setName}
               accounts={b.accounts}
               selectedAccountId={b.selectedAccountId}
               onAccountChange={b.setSelectedAccountId}
@@ -59,6 +57,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
               triggerConfig={b.triggerConfig}
               onTriggerConfigChange={b.setTriggerConfig}
               mediaList={b.mediaList}
+              fieldError={b.fieldError}
             />
             {isCommentTrigger && (
               <CommentReplySection
@@ -67,6 +66,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
                   b.setTriggerConfig((prev) => ({ ...prev, commentReplies: nextReplies }))
                 }
                 stepNumber={3}
+                fieldError={b.fieldError}
               />
             )}
             <ReplyConfigSection
@@ -78,6 +78,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
               onButtonUrlChange={b.setButtonUrl}
               followGateEnabled={b.followGate?.enabled}
               stepNumber={isCommentTrigger ? 4 : 3}
+              fieldError={b.fieldError}
             />
             <FollowGateSection
               accountUsername={b.selectedAccount?.username || ''}
@@ -86,6 +87,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
               capability={b.followGateCapability}
               couponSummary={b.couponSummary}
               stepNumber={isCommentTrigger ? 5 : 4}
+              fieldError={b.fieldError}
             />
             <div className={styles.configActions}>
               <button
@@ -103,7 +105,7 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'com
                 disabled={b.loading || Boolean(b.savingMode) || followGateBlocked}
                 title={
                   followGateBlocked
-                    ? 'Follow to Continue requires instagram_business_manage_messages permission'
+                    ? 'Follow to Continue requires Instagram Direct Messaging permission on your connected account'
                     : undefined
                 }
               >

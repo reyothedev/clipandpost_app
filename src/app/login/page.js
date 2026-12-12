@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function LoginPage({ searchParams }) {
   const resolvedSearchParams = searchParams ? await searchParams : {};
-  const nextPath = sanitizeRedirectPath(resolvedSearchParams?.next, '/app/dashboard');
+  const nextPath = sanitizeRedirectPath(resolvedSearchParams?.next, '/');
 
   const { user } = await getServerAuthContext();
   if (user) {

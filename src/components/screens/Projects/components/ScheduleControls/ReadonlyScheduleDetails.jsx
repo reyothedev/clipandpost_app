@@ -3,13 +3,20 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useState } from 'react';
 import styles from './ReadonlyScheduleDetails.module.scss';
+import AppIcon from '@/components/common/AppIcon/AppIcon';
 import { formatEntryDateTime } from '@/services/schedule/scheduleCalculator';
 import { getR2PublicUrl } from '@/services/schedule/scheduleService';
+
+function getScheduleMeta(scheduleStatus) {
+  if (scheduleStatus === 'paused') return { label: 'Paused', tone: 'warning' };
+  if (scheduleStatus === 'completed') return { label: 'Completed', tone: 'success' };
+  if (scheduleStatus === 'cancelled') return { label: 'Cancelled', tone: 'neutral' };
+  return { label: 'Active', tone: 'success' };
+}
 
 export default function ReadonlyScheduleDetails({
   schedule,
   entries = [],
-  summary,
   thumbnailPreviewUrl,
   onEdit,
   onDelete,
@@ -22,28 +29,20 @@ export default function ReadonlyScheduleDetails({
 
   const firstEntry = entries[0];
   const lastEntry = entries[entries.length - 1];
-
   const firstPostText = formatEntryDateTime(firstEntry);
   const lastPostText = formatEntryDateTime(lastEntry);
+  const postsCount = entries.length || totalClips;
 
   const intervalText =
     schedule?.interval_unit === 'minutes'
-      ? `Every ${schedule.interval_value} minutes`
-      : `Every ${schedule?.interval_value || 6} hours`;
+      ? `Every ${schedule.interval_value} min`
+      : `Every ${schedule?.interval_value || 6} hr`;
 
   const coverUrl = thumbnailPreviewUrl || getR2PublicUrl(schedule?.thumbnail_storage_key);
   const scheduleStatus = schedule?.status || 'scheduled';
   const isPaused = scheduleStatus === 'paused';
   const canTogglePause = scheduleStatus === 'scheduled' || scheduleStatus === 'paused';
-
-  const statusLabel =
-    isPaused
-      ? '⏸ Paused'
-      : scheduleStatus === 'completed'
-      ? '✓ Completed'
-      : scheduleStatus === 'cancelled'
-      ? '✕ Cancelled'
-      : '✓ Active Schedule';
+  const statusMeta = getScheduleMeta(scheduleStatus);
 
   const handleDeleteClick = () => {
     if (!confirmDelete) {
@@ -59,84 +58,81 @@ export default function ReadonlyScheduleDetails({
       <div className={styles.topBar}>
         <div className={styles.titleArea}>
           <h3 className={styles.title}>Publishing Schedule</h3>
-          <span className={styles.badge}>{statusLabel}</span>
+          <span className={`${styles.statusBadge} ${styles[`tone_${statusMeta.tone}`]}`}>
+            {statusMeta.label}
+          </span>
         </div>
 
         <div className={styles.actionButtons}>
           {canTogglePause && onTogglePause && (
             <button
               type="button"
-              className={styles.editBtn}
+              className={styles.secondaryBtn}
               disabled={isManaging}
               onClick={onTogglePause}
             >
-              {isPaused ? 'Resume Schedule' : 'Pause Schedule'}
+              <AppIcon name={isPaused ? 'play' : 'pause'} />
+              <span>{isPaused ? 'Resume' : 'Pause'}</span>
             </button>
           )}
 
           <button type="button" className={styles.editBtn} onClick={onEdit}>
-            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
-              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-            </svg>
-            Edit Schedule
+            <AppIcon name="pencil" />
+            <span>Edit Schedule</span>
           </button>
 
           <button
             type="button"
-            className={styles.deleteBtn}
+            className={`${styles.deleteBtn} ${confirmDelete ? styles.deleteConfirm : ''}`}
             onClick={handleDeleteClick}
           >
-            {confirmDelete ? 'Confirm Delete?' : 'Delete'}
+            {confirmDelete ? 'Confirm?' : 'Delete'}
           </button>
         </div>
       </div>
 
-      <div className={styles.detailsGrid}>
-        <div className={styles.detailCard}>
-          <span className={styles.detailLabel}>First Post</span>
-          <span className={styles.detailValue}>{firstPostText}</span>
+      <div className={styles.summaryStrip}>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Status</span>
+          <span className={styles.summaryValue}>{statusMeta.label}</span>
         </div>
-
-        <div className={styles.detailCard}>
-          <span className={styles.detailLabel}>Last Post</span>
-          <span className={styles.detailValue}>{lastPostText}</span>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>First Post</span>
+          <span className={styles.summaryValue}>{firstPostText}</span>
         </div>
-
-        <div className={styles.detailCard}>
-          <span className={styles.detailLabel}>Posting Interval</span>
-          <span className={styles.detailValue}>{intervalText}</span>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Last Post</span>
+          <span className={styles.summaryValue}>{lastPostText}</span>
         </div>
-
-        <div className={styles.detailCard}>
-          <span className={styles.detailLabel}>Total Timeline Span</span>
-          <span className={styles.detailValue}>{summary?.totalSpan || `${totalClips} posts`}</span>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Interval</span>
+          <span className={styles.summaryValue}>{intervalText}</span>
+        </div>
+        <div className={styles.summaryItem}>
+          <span className={styles.summaryLabel}>Total Scheduled</span>
+          <span className={styles.summaryValue}>
+            {postsCount} {postsCount === 1 ? 'post' : 'posts'}
+          </span>
         </div>
       </div>
 
-      <div className={styles.sharedSection}>
-        <div className={styles.thumbnailCol}>
-          <span className={styles.detailLabel}>Cover Thumbnail</span>
-          {coverUrl && !imgError ? (
+      {(coverUrl && !imgError) || schedule?.caption ? (
+        <div className={styles.sharedRow}>
+          {coverUrl && !imgError && (
             <img
               src={coverUrl}
-              alt="Shared cover thumbnail"
+              alt="Shared cover"
               className={styles.thumbImg}
               onError={() => setImgError(true)}
             />
-          ) : (
-            <div className={styles.thumbEmpty}>Default clip frames</div>
+          )}
+          {schedule?.caption && (
+            <p className={styles.captionText} title={schedule.caption}>
+              {schedule.caption}
+            </p>
           )}
         </div>
-
-        <div className={styles.captionCol}>
-          <span className={styles.detailLabel}>Shared Caption</span>
-          {schedule?.caption ? (
-            <div className={styles.captionBox}>{schedule.caption}</div>
-          ) : (
-            <span className={styles.emptyText}>No shared caption configured.</span>
-          )}
-        </div>
-      </div>
+      ) : null}
     </div>
   );
 }

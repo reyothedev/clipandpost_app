@@ -3,6 +3,7 @@
 import React from 'react';
 import styles from './CommentReplySection.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
+import FieldError from '../FieldError/FieldError';
 
 const MIN_REPLIES = 3;
 const MAX_REPLIES = 5;
@@ -11,8 +12,10 @@ export default function CommentReplySection({
   replies = [],
   onChange,
   stepNumber = 3,
+  fieldError = null,
 }) {
   const safeReplies = Array.isArray(replies) ? replies : [];
+  const hasReplyError = fieldError?.field === 'commentReplies';
   const canRemove = safeReplies.length > MIN_REPLIES;
   const canAdd = safeReplies.length < MAX_REPLIES;
 
@@ -52,33 +55,39 @@ export default function CommentReplySection({
       </div>
 
       <div className={styles.replyList}>
-        {safeReplies.map((text, idx) => (
-          <div key={`comment-reply-${idx}`} className={styles.replyRow}>
-            <label htmlFor={`comment-reply-input-${idx}`} className={styles.indexTag}>
-              #{idx + 1}
-            </label>
-            <input
-              id={`comment-reply-input-${idx}`}
-              type="text"
-              maxLength={300}
-              className={styles.input}
-              placeholder={`Enter comment reply variation #${idx + 1}`}
-              value={text}
-              onChange={(e) => handleEdit(idx, e.target.value)}
-            />
-            <button
-              type="button"
-              className={styles.removeBtn}
-              disabled={!canRemove}
-              title={canRemove ? 'Remove reply' : 'Minimum 3 comment replies required'}
-              aria-label={`Remove reply ${idx + 1}`}
-              onClick={() => handleRemove(idx)}
-            >
-              <AppIcon name="trash" />
-            </button>
-          </div>
-        ))}
+        {safeReplies.map((text, idx) => {
+          const isRowInvalid = hasReplyError && !String(text || '').trim();
+          return (
+            <div key={`comment-reply-${idx}`} className={styles.replyRow}>
+              <label htmlFor={`comment-reply-input-${idx}`} className={styles.indexTag}>
+                #{idx + 1}
+              </label>
+              <input
+                id={`comment-reply-input-${idx}`}
+                type="text"
+                maxLength={300}
+                className={`${styles.input} ${isRowInvalid ? styles.inputError : ''}`.trim()}
+                placeholder={`Enter comment reply variation #${idx + 1}`}
+                value={text}
+                onChange={(e) => handleEdit(idx, e.target.value)}
+                aria-invalid={isRowInvalid}
+              />
+              <button
+                type="button"
+                className={styles.removeBtn}
+                disabled={!canRemove}
+                title={canRemove ? 'Remove reply' : 'Minimum 3 comment replies required'}
+                aria-label={`Remove reply ${idx + 1}`}
+                onClick={() => handleRemove(idx)}
+              >
+                <AppIcon name="trash" />
+              </button>
+            </div>
+          );
+        })}
       </div>
+
+      {hasReplyError && <FieldError message={fieldError.message} />}
 
       <div className={styles.footerRow}>
         <button

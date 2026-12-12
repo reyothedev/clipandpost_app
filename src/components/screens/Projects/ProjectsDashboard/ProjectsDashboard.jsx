@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+/* eslint-disable @next/next/no-img-element */
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import styles from './ProjectsDashboard.module.scss';
-import StorageQuota from '@/components/common/StorageQuota/StorageQuota';
 import ThumbnailImage from '../components/ThumbnailImage/ThumbnailImage';
 import {
   getHydratedProjects,
@@ -11,10 +11,22 @@ import {
   deleteProject,
   formatBytes
 } from '@/services/storage';
+import { getAllSchedules, getR2PublicUrl } from '@/services/schedule/scheduleService';
 import { formatDuration } from '@/services/video/metadata';
+
+function getProjectBadge(proj, schedule, clipTotal) {
+  const schedStatus = schedule?.status || proj.scheduleStatus;
+  if (schedStatus === 'completed') return { label: 'Completed', ready: true };
+  if (schedStatus === 'paused') return { label: 'Paused', ready: false };
+  if (schedStatus === 'scheduled') return { label: 'Scheduled', ready: true };
+  if (clipTotal > 0) return { label: proj.isCloudOnly ? 'Clips Uploaded' : 'Clips Ready', ready: true };
+  if (proj.sourceVideo) return { label: 'Video Imported', ready: true };
+  return { label: 'Draft', ready: false };
+}
 
 export default function ProjectsDashboard() {
   const [projects, setProjects] = useState([]);
+  const [schedules, setSchedules] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -27,11 +39,15 @@ export default function ProjectsDashboard() {
   const loadProjects = useCallback(async () => {
     try {
       setError(null);
-      const hydrated = await getHydratedProjects();
+      const [hydrated, allSchedules] = await Promise.all([
+        getHydratedProjects(),
+        getAllSchedules().catch(() => [])
+      ]);
       setProjects(hydrated);
+      setSchedules(allSchedules || []);
     } catch (err) {
       console.error('[ProjectsDashboard] Load error:', err);
-      setError(err.message || 'Failed to load projects from IndexedDB.');
+      setError(err.message || 'Unable to load your projects.');
     } finally {
       setLoading(false);
     }
@@ -42,14 +58,18 @@ export default function ProjectsDashboard() {
 
     async function initProjects() {
       try {
-        const hydrated = await getHydratedProjects();
+        const [hydrated, allSchedules] = await Promise.all([
+          getHydratedProjects(),
+          getAllSchedules().catch(() => [])
+        ]);
         if (!active) return;
         setProjects(hydrated);
+        setSchedules(allSchedules || []);
         setError(null);
       } catch (err) {
         if (!active) return;
         console.error('[ProjectsDashboard] Load error:', err);
-        setError(err.message || 'Failed to load projects from IndexedDB.');
+        setError(err.message || 'Unable to load your projects.');
       } finally {
         if (active) {
           setLoading(false);
@@ -62,6 +82,14 @@ export default function ProjectsDashboard() {
       active = false;
     };
   }, []);
+
+  const scheduleByProjectId = useMemo(() => {
+    const map = new Map();
+    schedules.forEach((sch) => {
+      if (sch.projectId) map.set(sch.projectId, sch);
+    });
+    return map;
+  }, [schedules]);
 
   const handleRenameSubmit = async (e) => {
     e.preventDefault();
@@ -96,9 +124,6 @@ export default function ProjectsDashboard() {
   return (
     <div className={styles.dashboardWrapper}>
       <div className={styles.container}>
-        {/* Top bar with Storage Quota */}
-        <StorageQuota onQuotaChange={() => {}} />
-
         {error && (
           <div className={styles.alertError}>
             <span>{error}</span>
@@ -125,7 +150,7 @@ export default function ProjectsDashboard() {
               <p className={styles.emptyText}>
                 Create your first project to import long video files (up to 3 hours), preview footage, and prepare Instagram Reels clips.
               </p>
-              <Link href="/app/projects/new" className={styles.createButton}>
+              <Link href="/projects/new" className={styles.createButton}>
                 + Create Your First Project
               </Link>
             </div>
@@ -134,18 +159,41 @@ export default function ProjectsDashboard() {
               {projects.map((proj) => {
                 const video = proj.sourceVideo;
                 const hasVideo = Boolean(video);
+                const schedule = scheduleByProjectId.get(proj.id) || null;
+                const clipTotal = proj.clipCount || schedule?.clipCount || 0;
+                const badge = getProjectBadge(proj, schedule, clipTotal);
+                const localThumb = video?.thumbnail || proj.fallbackThumbnail || null;
+                const coverUrl = getR2PublicUrl(
+                  proj.thumbnailStorageKey || schedule?.thumbnailStorageKey
+                );
+                const firstClipUrl = getR2PublicUrl(proj.firstClipKey);
+                const displayDuration = video?.duration || proj.totalDuration || 0;
 
                 return (
                   <div key={proj.id} className={styles.projectCard}>
                     {/* Thumbnail preview area */}
                     <Link
-                      href={`/app/projects/${proj.id}`}
+                      href={`/projects/${proj.id}`}
                       className={styles.cardThumbnailLink}
                     >
-                      {video?.thumbnail ? (
+                      {localThumb ? (
                         <ThumbnailImage
-                          blob={video.thumbnail}
+                          blob={localThumb}
                           alt={proj.name}
+                          className={styles.cardImg}
+                        />
+                      ) : coverUrl ? (
+                        <img
+                          src={coverUrl}
+                          alt={proj.name}
+                          className={styles.cardImg}
+                        />
+                      ) : firstClipUrl ? (
+                        <video
+                          src={`${firstClipUrl}#t=0.5`}
+                          preload="metadata"
+                          muted
+                          playsInline
                           className={styles.cardImg}
                         />
                       ) : (
@@ -155,14 +203,14 @@ export default function ProjectsDashboard() {
                             <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                           </svg>
                           <span className={styles.placeholderLabel}>
-                            {hasVideo ? 'Video Ready' : 'No Video Imported'}
+                            {clipTotal > 0 ? 'Clips Ready' : hasVideo ? 'Video Ready' : 'No Video Imported'}
                           </span>
                         </div>
                       )}
 
-                      {hasVideo && video.duration && (
+                      {displayDuration > 0 && (
                         <span className={styles.durationBadge}>
-                          {formatDuration(video.duration)}
+                          {formatDuration(displayDuration)}
                         </span>
                       )}
                     </Link>
@@ -170,15 +218,15 @@ export default function ProjectsDashboard() {
                     {/* Card Body */}
                     <div className={styles.cardBody}>
                       <div className={styles.cardHeader}>
-                        <Link href={`/app/projects/${proj.id}`} className={styles.cardTitleLink}>
+                        <Link href={`/projects/${proj.id}`} className={styles.cardTitleLink}>
                           <h2 className={styles.cardTitle}>{proj.name}</h2>
                         </Link>
                         <span
                           className={`${styles.cardStatus} ${
-                            hasVideo ? styles.statusReady : styles.statusDraft
+                            badge.ready ? styles.statusReady : styles.statusDraft
                           }`}
                         >
-                          {hasVideo ? 'Video Imported' : 'Draft'}
+                          {badge.label}
                         </span>
                       </div>
 
@@ -188,25 +236,41 @@ export default function ProjectsDashboard() {
 
                       {/* Video specs & stats */}
                       <div className={styles.cardMeta}>
-                        <div className={styles.metaRow}>
-                          <span className={styles.metaKey}>Source File:</span>
-                          <span className={styles.metaVal}>
-                            {hasVideo ? video.name : '—'}
-                          </span>
-                        </div>
-
-                        {hasVideo && (
-                          <div className={styles.metaRow}>
-                            <span className={styles.metaKey}>Size &amp; Res:</span>
-                            <span className={styles.metaVal}>
-                              {formatBytes(video.size)} • {video.resolution || 'Standard'}
-                            </span>
-                          </div>
+                        {hasVideo ? (
+                          <>
+                            <div className={styles.metaRow}>
+                              <span className={styles.metaKey}>Source File:</span>
+                              <span className={styles.metaVal}>{video.name}</span>
+                            </div>
+                            <div className={styles.metaRow}>
+                              <span className={styles.metaKey}>Size &amp; Res:</span>
+                              <span className={styles.metaVal}>
+                                {formatBytes(video.size)} • {video.resolution || 'Standard'}
+                              </span>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className={styles.metaRow}>
+                              <span className={styles.metaKey}>Clip Length:</span>
+                              <span className={styles.metaVal}>
+                                {Math.max(1, Math.round((proj.clipDurationSeconds || 60) / 60))} min segments
+                              </span>
+                            </div>
+                            {proj.totalClipSize > 0 && (
+                              <div className={styles.metaRow}>
+                                <span className={styles.metaKey}>Media Size:</span>
+                                <span className={styles.metaVal}>{formatBytes(proj.totalClipSize)}</span>
+                              </div>
+                            )}
+                          </>
                         )}
 
                         <div className={styles.metaRow}>
                           <span className={styles.metaKey}>Clips:</span>
-                          <span className={styles.metaVal}>{proj.clipCount} generated</span>
+                          <span className={styles.metaVal}>
+                            {clipTotal} {clipTotal === 1 ? 'clip' : 'clips'}
+                          </span>
                         </div>
 
                         <div className={styles.metaRow}>
@@ -220,7 +284,7 @@ export default function ProjectsDashboard() {
                       {/* Card Actions */}
                       <div className={styles.cardActions}>
                         <Link
-                          href={`/app/projects/${proj.id}`}
+                          href={`/projects/${proj.id}`}
                           className={styles.openBtn}
                         >
                           Open Workspace
@@ -331,7 +395,7 @@ export default function ProjectsDashboard() {
                   <div className={styles.warningBox}>
                     <strong>Warning:</strong> This project contains an imported source video (
                     {deletingProject.sourceVideo.name}, {formatBytes(deletingProject.sourceVideo.size)})
-                    and {deletingProject.clipCount} clips. Deleting will permanently remove all associated media from your local browser storage.
+                    and {deletingProject.clipCount} clips. Deleting will permanently remove all associated media from this device.
                   </div>
                 )}
               </div>

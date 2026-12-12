@@ -1,0 +1,121 @@
+.pageContainer {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.alertBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 12px $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+}
+
+.alertError {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.alertSuccess {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.alertContent {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-width: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.alertActions {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  flex-shrink: 0;
+}
+
+.retryBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  padding: 4px 10px;
+  border: 1px solid $status-error-border;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.dismissBtn {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-sm;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.calendarLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: $space-lg;
+  align-items: start;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+    gap: $space-md;
+  }
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: $space-lg;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeletonCalendar {
+  height: 540px;
+  border-radius: $radius-card;
+  background-color: $surface;
+  border: 1px solid $border;
+}
+
+.skeletonPanel {
+  height: 320px;
+  border-radius: $radius-card;
+  background-color: $surface;
+  border: 1px solid $border;
+}

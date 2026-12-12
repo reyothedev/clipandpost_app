@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { getConnectedAccount } from '@/services/instagram/instagramService';
 import {
   validateVideoFile,
   extractVideoMetadata,
@@ -31,6 +32,21 @@ export function useCreateProject({ router }) {
   const [seekTime, setSeekTime] = useState(null);
 
   const [clipDurationSeconds, setClipDurationSeconds] = useState(null);
+  const [accounts, setAccounts] = useState([]);
+  const [selectedAccountId, setSelectedAccountId] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    getConnectedAccount().then((res) => {
+      if (!active) return;
+      const list = res?.accounts || [];
+      setAccounts(list);
+      if (list[0]) setSelectedAccountId(list[0].id || list[0].instagram_user_id || '');
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('');
@@ -146,13 +162,14 @@ export function useCreateProject({ router }) {
         description: description.trim(),
         status: 'source_video_uploaded',
         clipDurationSeconds,
+        instagramAccountId: selectedAccountId || null,
         trimStart: isTrimmed ? trimStart : 0,
         trimEnd: isTrimmed ? trimEnd : duration,
         sourceDuration: duration
       });
       createdProjectId = newProject.id;
 
-      setSubmitStatus('Saving source video to local IndexedDB...');
+      setSubmitStatus('Saving your video...');
       await saveSourceVideo(newProject.id, selectedFile, {
         name: selectedFile.name,
         mimeType: selectedFile.type,
@@ -164,12 +181,12 @@ export function useCreateProject({ router }) {
       });
 
       setSubmitStatus('Starting clip generation...');
-      router.push(`/app/projects/${newProject.id}?autostart=1`);
+      router.push(`/projects/${newProject.id}?autostart=1`);
     } catch (err) {
       if (createdProjectId) {
         try { await deleteProject(createdProjectId); } catch { /* ignore */ }
       }
-      setSubmitError(err?.message || 'Failed to create project and save video locally.');
+      setSubmitError(err?.message || 'Unable to create project and save your video.');
       setIsSubmitting(false);
       setSubmitStatus('');
     }
@@ -179,7 +196,8 @@ export function useCreateProject({ router }) {
     name, setName, description, setDescription,
     isDragging, isInspectingVideo, selectedFile, videoMeta, videoThumbnail,
     videoError, setVideoError, trimStart, trimEnd, previewTime, setPreviewTime, seekTime,
-    clipDurationSeconds, setClipDurationSeconds, isSubmitting, submitStatus,
+    clipDurationSeconds, setClipDurationSeconds,
+    accounts, selectedAccountId, setSelectedAccountId, isSubmitting, submitStatus,
     submitError, setSubmitError, validationError, setValidationError,
     canSubmit, isNameValid, isVideoValid, isDurationValid,
     handleFilePicked, handleRemoveVideo, handleDragOver, handleDragLeave, handleDrop,

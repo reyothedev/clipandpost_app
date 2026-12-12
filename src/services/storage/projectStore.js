@@ -30,6 +30,7 @@ export const createProject = async ({
   description = "",
   status = "draft",
   clipDurationSeconds = null,
+  instagramAccountId = null,
   trimStart = null,
   trimEnd = null,
   sourceDuration = null,
@@ -43,6 +44,7 @@ export const createProject = async ({
     description:
       description && typeof description === "string" ? description.trim() : "",
     status: status || "draft",
+    instagramAccountId: instagramAccountId || null,
     clipDurationSeconds:
       typeof clipDurationSeconds === "number" && clipDurationSeconds > 0
         ? clipDurationSeconds
@@ -78,12 +80,13 @@ export const createProject = async ({
         description: project.description,
         status: project.status,
         clipDurationSeconds: project.clipDurationSeconds || 60,
+        instagramAccountId: project.instagramAccountId || null,
       }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.success) {
       throw new Error(
-        data.message || data.error || "Failed to save project in Supabase.",
+        data.message || data.error || "We couldn't save your project changes.",
       );
     }
   }
@@ -245,6 +248,10 @@ export const getHydratedProjects = async () => {
         sorted.map(async (proj) => {
           let sourceVideo = null;
           let clipCount = 0;
+          let fallbackThumbnail = null;
+          let totalClipSize = 0;
+          let totalDuration = 0;
+          let firstClipKey = null;
 
           try {
             const videos = await promisifyRequest(videoIndex.getAll(proj.id));
@@ -259,11 +266,13 @@ export const getHydratedProjects = async () => {
           }
 
           try {
-            if (typeof clipIndex.count === "function") {
-              clipCount = await promisifyRequest(clipIndex.count(proj.id));
-            } else {
-              const clips = await promisifyRequest(clipIndex.getAll(proj.id));
-              clipCount = clips ? clips.length : 0;
+            const clips = (await promisifyRequest(clipIndex.getAll(proj.id))) || [];
+            clipCount = clips.length;
+            for (const c of clips) {
+              totalClipSize += Number(c.size) || 0;
+              totalDuration += Number(c.duration) || 0;
+              if (!fallbackThumbnail && c.thumbnail) fallbackThumbnail = c.thumbnail;
+              if (!firstClipKey && c.storageKey) firstClipKey = c.storageKey;
             }
           } catch (err) {
             console.warn(
@@ -276,6 +285,10 @@ export const getHydratedProjects = async () => {
             ...proj,
             sourceVideo,
             clipCount,
+            fallbackThumbnail,
+            totalClipSize,
+            totalDuration,
+            firstClipKey,
           };
         }),
       );
@@ -287,12 +300,54 @@ export const getHydratedProjects = async () => {
       if (!res.ok) return localHydrated;
       const data = await res.json().catch(() => ({}));
       const cloudProjects = data.projects || [];
+      const cloudMap = new Map(cloudProjects.map((cp) => [cp.id, cp]));
       const localIds = new Set(localHydrated.map((p) => p.id));
 
-      const merged = [...localHydrated];
-      for (const cp of cloudProjects) {
-        if (!localIds.has(cp.id)) {
-          merged.push({
+      const merged = localHydrated.map((lp) => {
+        const cp = cloudMap.get(lp.id);
+        if (!cp) return lp;
+        return {
+          ...lp,
+          instagramAccountId: lp.instagramAccountId || cp.instagram_account_id || null,
+          instagramUsername: lp.instagramUsername || cp.instagram_username || null,
+          clipCount: lp.clipCount || cp.clipCount || 0,
+          totalClipSize: lp.totalClipSize || cp.totalClipSize || 0,
+          totalDuration: lp.totalDuration || cp.totalDuration || 0,
+          firstClipKey: lp.firstClipKey || cp.firstClipKey || null,
+          thumbnailStorageKey: cp.thumbnailStorageKey || null,
+          scheduleStatus: cp.scheduleStatus || null,
+        };
+      });
+
+      const missingCloud = cloudProjects.filter((cp) => !localIds.has(cp.id));
+      const hydratedCloud = await Promise.all(
+        missingCloud.map(async (cp) => {
+          let clipCount = cp.clipCount;
+          let totalClipSize = cp.totalClipSize || 0;
+          let totalDuration = cp.totalDuration || 0;
+          let firstClipKey = cp.firstClipKey || null;
+
+          if (clipCount === undefined) {
+            try {
+              const statusRes = await apiFetch(
+                `/api/upload/status?projectId=${encodeURIComponent(cp.id)}`,
+              );
+              const statusData = statusRes.ok
+                ? await statusRes.json().catch(() => ({}))
+                : {};
+              const clips = statusData.uploadedClips || [];
+              clipCount = clips.length;
+              for (const c of clips) {
+                totalClipSize += Number(c.file_size) || 0;
+                totalDuration += Number(c.duration) || 0;
+                if (!firstClipKey && c.storage_key) firstClipKey = c.storage_key;
+              }
+            } catch {
+              clipCount = 0;
+            }
+          }
+
+          return {
             id: cp.id,
             name: cp.name,
             description: cp.description || "",
@@ -301,11 +356,18 @@ export const getHydratedProjects = async () => {
             createdAt: cp.created_at,
             updatedAt: cp.updated_at,
             sourceVideo: null,
-            clipCount: 0,
+            clipCount: clipCount || 0,
+            totalClipSize,
+            totalDuration,
+            firstClipKey,
+            thumbnailStorageKey: cp.thumbnailStorageKey || null,
+            scheduleStatus: cp.scheduleStatus || null,
             isCloudOnly: true,
-          });
-        }
-      }
+          };
+        }),
+      );
+
+      merged.push(...hydratedCloud);
 
       return merged.sort(
         (a, b) =>

@@ -4,12 +4,18 @@
 .container {
   background-color: $surface;
   border: 1px solid $border;
-  border-radius: $radius-md;
+  border-radius: $radius-card;
   padding: $space-lg;
   display: flex;
   flex-direction: column;
-  gap: $space-lg;
+  gap: $space-md;
   box-shadow: $shadow-sm;
+}
+
+.containerEmbedded {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
 }
 
 .header {

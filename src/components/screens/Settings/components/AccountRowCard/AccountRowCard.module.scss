@@ -1,0 +1,198 @@
+.rowCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: $space-md;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+
+  @include respond-below(md) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.identityBlock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatarImg {
+  width: 46px;
+  height: 46px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  border: 1px solid $border;
+  flex-shrink: 0;
+}
+
+.avatarFallback {
+  width: 46px;
+  height: 46px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: $text-sm;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metaColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.username {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.typeBadge {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-secondary;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  padding: 2px 8px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: currentColor;
+}
+
+.tone_connected {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+}
+
+.tone_muted {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  color: $text-muted;
+}
+
+.subMeta {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+
+  @include respond-below(sm) {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+.primaryBtn,
+.secondaryBtn,
+.disconnectBtn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  font-family: inherit;
+  font-size: $text-xs;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.primaryBtn {
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+}
+
+.secondaryBtn {
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $primary-navy;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+}
+
+.disconnectBtn {
+  background-color: $surface;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+  }
+}

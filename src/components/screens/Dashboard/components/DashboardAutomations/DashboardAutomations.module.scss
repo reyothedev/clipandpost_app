@@ -1,0 +1,358 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.01em;
+}
+
+.viewAllLink,
+.manageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary;
+  padding: 5px 8px;
+  border-radius: $radius-lg;
+  white-space: nowrap;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: $primary-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 10px 14px;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+}
+
+.retryBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  padding: 4px 10px;
+  border: 1px solid $status-error-border;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metricCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: 18px 20px;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+  }
+}
+
+.metricTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.metricLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.metricIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.tone_blue {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_navy {
+  background-color: $surface-hover;
+  color: $primary-navy;
+  border: 1px solid $border;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.tone_neutral {
+  background-color: $surface-muted;
+  color: $text-muted;
+  border: 1px solid $border;
+}
+
+.metricValue {
+  font-size: $text-3xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.metricDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metricSkeleton {
+  display: inline-block;
+  width: 56px;
+  height: 28px;
+  background-color: $surface-hover;
+  border-radius: $radius-md;
+}
+
+.descSkeleton {
+  display: inline-block;
+  width: 120px;
+  height: 12px;
+  background-color: $surface-muted;
+  border-radius: $radius-sm;
+}
+
+.activityCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    padding: $space-md;
+  }
+}
+
+.activityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.activityTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.activityList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.activityRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: $radius-control;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-muted;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.rowIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-lg;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.rowMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $primary-navy;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+}
+
+.statusActive {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.statusInactive {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  color: $text-muted;
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $space-lg $space-md;
+  gap: 10px;
+}
+
+.emptyText {
+  font-size: $text-xs;
+  color: $text-muted;
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.createBtn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeletonRow {
+  height: 48px;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+}

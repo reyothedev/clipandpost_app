@@ -17,7 +17,7 @@ export const getConnectedAccount = async () => {
     });
 
     if (!res.ok) {
-      throw new Error(`Failed to check connected account (HTTP ${res.status})`);
+      throw new Error('Unable to check your Instagram connection right now.');
     }
 
     const data = await res.json();
@@ -31,6 +31,7 @@ export const getConnectedAccount = async () => {
       connected: Boolean(data.connected && data.account),
       account: data.account || null,
       accounts,
+      previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
       message: data.message || ''
     };
   } catch (err) {
@@ -40,6 +41,7 @@ export const getConnectedAccount = async () => {
       connected: false,
       account: null,
       accounts: [],
+      previousAccounts: [],
       error: err.message
     };
   }
@@ -50,16 +52,19 @@ export const getConnectedAccount = async () => {
  * Obtains the authorization URL from the server and redirects the browser.
  * @returns {Promise<{ success: boolean, authUrl?: string, error?: string }>}
  */
-export const initiateInstagramConnect = async () => {
+export const initiateInstagramConnect = async (returnTo = '') => {
   try {
-    const res = await apiFetch('/api/instagram/connect?json=true', {
+    const query = returnTo
+      ? `?json=true&returnTo=${encodeURIComponent(returnTo)}`
+      : '?json=true';
+    const res = await apiFetch(`/api/instagram/connect${query}`, {
       method: 'GET'
     });
 
     const data = await res.json();
 
     if (!res.ok || !data.success || !data.authUrl) {
-      throw new Error(data.message || data.error || 'Failed to initiate Instagram OAuth connection.');
+      throw new Error(data.message || data.error || 'Unable to start Instagram account connection.');
     }
 
     return {
@@ -94,7 +99,13 @@ export const disconnectAccount = async (instagramUserId = null) => {
       throw new Error(data.error || 'Failed to disconnect Instagram account.');
     }
 
-    return { success: true };
+    return {
+      success: true,
+      connected: Boolean(data.connected),
+      account: data.account || null,
+      accounts: Array.isArray(data.accounts) ? data.accounts : [],
+      previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
+    };
   } catch (err) {
     return {
       success: false,

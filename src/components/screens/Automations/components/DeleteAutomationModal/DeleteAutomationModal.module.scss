@@ -1,0 +1,124 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background-color: rgba(13, 27, 62, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+}
+
+.modalCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-xl;
+  max-width: 440px;
+  width: 100%;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: $radius-control;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.modalTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.modalBody {
+  margin: 0;
+}
+
+.modalText {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.55;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: $space-sm;
+  margin-top: $space-xs;
+}
+
+.cancelBtn {
+  height: 36px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+    color: $primary-navy;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.confirmBtn {
+  height: 36px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $surface;
+  background-color: $status-error;
+  border: 1px solid $status-error;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  transition: opacity $transition-fast;
+
+  &:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $status-error;
+    outline-offset: 2px;
+  }
+}

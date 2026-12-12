@@ -1,0 +1,16 @@
+.fieldError {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $status-error;
+  line-height: 1.4;
+  margin-top: 2px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}

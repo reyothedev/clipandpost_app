@@ -55,7 +55,7 @@ export default function DashboardSidebar({
   const initials = userEmail ? userEmail.slice(0, 2).toUpperCase() : 'CP';
   const isRouteActive = (item) => {
     if (!item.implemented || !item.href) return false;
-    if (item.href === '/app/dashboard') return pathname === '/app/dashboard';
+    if (item.href === '/') return pathname === '/';
     return pathname?.startsWith(item.href);
   };
 
@@ -68,7 +68,7 @@ export default function DashboardSidebar({
     >
       <div className={styles.sidebarHeader}>
         <Link
-          href="/app/dashboard"
+          href="/"
           className={styles.brandLink}
           onClick={onCloseMobile}
           title="ClipAndPost Dashboard"
@@ -157,18 +157,17 @@ export default function DashboardSidebar({
         <div className={styles.profileMenuWrap} ref={menuRef}>
           {menuOpen && (
             <div className={styles.profileMenu} role="menu">
-              {userEmail && (
-                <div className={styles.profileEmail} title={userEmail}>
-                  {userEmail}
-                </div>
-              )}
-              <button
-                type="button"
+              {userEmail && <div className={styles.profileEmail} title={userEmail}>{userEmail}</div>}
+              <Link
+                href="/settings"
                 role="menuitem"
-                className={styles.signOutMenuItem}
-                onClick={handleSignOut}
-                disabled={signingOut}
+                className={styles.settingsMenuItem}
+                onClick={() => { setMenuOpen(false); onCloseMobile?.(); }}
               >
+                <AppIcon name="settings" />
+                <span>Settings</span>
+              </Link>
+              <button type="button" role="menuitem" className={styles.signOutMenuItem} onClick={handleSignOut} disabled={signingOut}>
                 {signingOut ? 'Signing out...' : 'Sign out'}
               </button>
             </div>

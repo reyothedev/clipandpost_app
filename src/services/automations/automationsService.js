@@ -7,7 +7,7 @@ export async function listAutomations() {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to load automations (HTTP ${res.status})`);
+    throw new Error(data.error || 'Something went wrong while loading your automations.');
   }
   return data.automations || [];
 }
@@ -19,7 +19,7 @@ export async function getAutomation(id) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to load automation (HTTP ${res.status})`);
+    throw new Error(data.error || 'Something went wrong while loading this automation.');
   }
   return data.automation;
 }
@@ -32,7 +32,7 @@ export async function createAutomation(payload) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to create automation (HTTP ${res.status})`);
+    throw new Error(data.error || "We couldn't create your automation. Please try again.");
   }
   return data.automation;
 }
@@ -45,7 +45,7 @@ export async function updateAutomation(id, payload) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to update automation (HTTP ${res.status})`);
+    throw new Error(data.error || "We couldn't save your automation changes.");
   }
   return data.automation;
 }
@@ -56,14 +56,17 @@ export async function deleteAutomation(id) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) {
-    throw new Error(data.error || `Failed to delete automation (HTTP ${res.status})`);
+    throw new Error(data.error || "We couldn't delete this automation. Please try again.");
   }
   return true;
 }
 
-export async function getInstagramMedia() {
+export async function getInstagramMedia(instagramAccountId = '') {
   try {
-    const res = await apiFetch('/api/instagram/media', {
+    const qs = instagramAccountId
+      ? `?instagramAccountId=${encodeURIComponent(instagramAccountId)}`
+      : '';
+    const res = await apiFetch(`/api/instagram/media${qs}`, {
       method: 'GET',
       headers: { 'Cache-Control': 'no-cache' },
     });
@@ -74,9 +77,12 @@ export async function getInstagramMedia() {
   }
 }
 
-export async function getFollowGateCapability() {
+export async function getFollowGateCapability(instagramAccountId = '') {
   try {
-    const res = await apiFetch('/api/automations/capabilities/follow-gate', {
+    const qs = instagramAccountId
+      ? `?instagramAccountId=${encodeURIComponent(instagramAccountId)}`
+      : '';
+    const res = await apiFetch(`/api/automations/capabilities/follow-gate${qs}`, {
       method: 'GET',
       headers: { 'Cache-Control': 'no-cache' },
     });
@@ -85,7 +91,7 @@ export async function getFollowGateCapability() {
       return {
         supported: false,
         reason: 'CAPABILITY_CHECK_FAILED',
-        limitation: data.error || 'Unable to verify Meta follower-status capability for this account.',
+        limitation: data.error || 'Unable to verify follow-check availability for this Instagram account.',
       };
     }
     return data.capability;
@@ -93,7 +99,7 @@ export async function getFollowGateCapability() {
     return {
       supported: false,
       reason: 'CAPABILITY_CHECK_FAILED',
-      limitation: err.message || 'Unable to reach backend to verify Meta follower-status capability.',
+      limitation: err.message || 'Unable to verify follow-check availability right now. Please try again.',
     };
   }
 }

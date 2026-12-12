@@ -129,3 +129,12 @@
     box-shadow: 0 0 0 3px $primary-light;
   }
 }
+
+.inputError {
+  border-color: $status-error;
+
+  &:focus {
+    border-color: $status-error;
+    box-shadow: 0 0 0 3px $status-error-bg;
+  }
+}

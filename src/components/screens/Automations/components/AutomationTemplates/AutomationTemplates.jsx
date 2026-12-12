@@ -32,7 +32,7 @@ export default function AutomationTemplates() {
             </div>
 
             <Link
-              href={`/app/automations/new?trigger=${tpl.id}`}
+              href={`/automations/new?trigger=${tpl.id}`}
               className={styles.useTemplateBtn}
             >
               <span>Use Template</span>

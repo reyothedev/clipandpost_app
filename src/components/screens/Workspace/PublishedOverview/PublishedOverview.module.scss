@@ -1,0 +1,246 @@
+.pageContainer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.alertBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 12px $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+}
+
+.alertError {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.alertContent {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.retryBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $status-error;
+  padding: 4px 10px;
+  border: 1px solid $status-error-border;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-md $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.toneSuccess {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.toneBlue {
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+}
+
+.toneNavy {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  color: $primary-navy;
+}
+
+.statCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statValue {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  line-height: 1.15;
+}
+
+.statValueSmall {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.skeletonCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.skeletonLine {
+  height: 52px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+}
+
+.emptyState {
+  background-color: $surface;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-card;
+  padding: $space-2xl $space-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-xs;
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-control;
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-xs;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.emptyText {
+  font-size: $text-xs;
+  color: $text-muted;
+  max-width: 420px;
+  line-height: 1.55;
+}
+
+.emptyActions {
+  margin-top: $space-sm;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  height: 38px;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.primaryBtn {
+  background-color: $primary;
+  border: 1px solid $primary;
+  color: $surface;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.secondaryBtn {
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $primary-navy;
+
+  &:hover {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+}

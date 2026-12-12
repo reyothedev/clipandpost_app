@@ -91,32 +91,12 @@
   align-items: center;
 }
 
-.metricSubtext {
-  font-size: $text-xs;
-  color: $text-muted;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-height: 18px;
-  display: flex;
-  align-items: center;
-}
-
 .metricSkeleton {
   display: inline-block;
   width: 56px;
   height: 28px;
   background-color: $surface-hover;
   border-radius: $radius-md;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-.subtextSkeleton {
-  display: inline-block;
-  width: 120px;
-  height: 12px;
-  background-color: $surface-muted;
-  border-radius: $radius-sm;
   animation: pulse 1.4s ease-in-out infinite;
 }
 

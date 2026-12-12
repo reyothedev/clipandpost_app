@@ -7,6 +7,7 @@ import SchedulePreviewTable from '../SchedulePreviewTable/SchedulePreviewTable';
 export default function SavedScheduleView({
   schedule,
   entries = [],
+  accounts = [],
   onEdit,
   onDelete,
   sharedThumbnailUrl
@@ -22,6 +23,7 @@ export default function SavedScheduleView({
 
   const firstEntry = entries[0];
   const lastEntry = entries[entries.length - 1];
+  const targetAccount = accounts.find((a) => a.id === schedule.instagram_account_id) || accounts[0] || null;
 
   return (
     <div className={styles.savedContainer}>
@@ -106,9 +108,16 @@ export default function SavedScheduleView({
           </div>
 
           <div className={styles.detailItem}>
-            <span className={styles.detailLabel}>Thumbnail Reference</span>
+            <span className={styles.detailLabel}>Instagram Account</span>
             <span className={styles.detailValue}>
-              {schedule.thumbnail_storage_key ? 'Stored in Cloudflare R2' : 'Clip snapshots'}
+              {targetAccount?.username ? `@${targetAccount.username}` : 'Connected Account'}
+            </span>
+          </div>
+
+          <div className={styles.detailItem}>
+            <span className={styles.detailLabel}>Cover Image</span>
+            <span className={styles.detailValue}>
+              {schedule.thumbnail_storage_key ? 'Saved to Media Storage' : 'Clip snapshots'}
             </span>
           </div>
         </div>

@@ -120,21 +120,22 @@
   }
 }
 
-.incomingWrap {
+.receivedWrap {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  max-width: 85%;
+  align-self: flex-start;
+  max-width: 88%;
 }
 
-.outgoingWrap {
+.contactWrap {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
   align-self: flex-end;
-  max-width: 88%;
+  max-width: 85%;
 }
 
 .bubbleLabel {
@@ -145,21 +146,33 @@
   color: $text-light;
 }
 
-.incomingBubble {
+.contactBubble {
   padding: 10px 12px;
-  border-radius: $radius-card;
-  background-color: $surface;
-  border: 1px solid $border;
-  font-size: $text-xs;
-  color: $foreground;
-  line-height: 1.45;
-  word-break: break-word;
-}
-
-.outgoingCard {
   border-radius: $radius-card;
   background-color: $primary;
   color: $surface;
+  font-size: $text-xs;
+  line-height: 1.45;
+  word-break: break-word;
+  box-shadow: $shadow-sm;
+}
+
+.contactActionBubble {
+  padding: 6px 12px;
+  border-radius: $radius-full;
+  background-color: rgba($primary, 0.12);
+  border: 1px solid rgba($primary, 0.25);
+  color: $primary;
+  font-size: $text-xs;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.receivedCard {
+  border-radius: $radius-card;
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $foreground;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -169,8 +182,9 @@
 
 .followRequestCard {
   border-radius: $radius-card;
-  background-color: $primary-navy;
-  color: $surface;
+  background-color: $surface;
+  border: 1px solid rgba($primary-navy, 0.2);
+  color: $foreground;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -178,9 +192,10 @@
   box-shadow: $shadow-sm;
 }
 
-.outgoingText {
+.receivedText {
   font-size: $text-xs;
   line-height: 1.5;
+  color: $foreground;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -190,7 +205,9 @@
   line-height: 1.45;
   padding: 6px 8px;
   border-radius: $radius-md;
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  color: $text-secondary;
   word-break: break-word;
 }
 
@@ -201,9 +218,9 @@
   gap: 6px;
   padding: 8px 12px;
   border-radius: $radius-lg;
-  background-color: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: $surface;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  color: $primary-navy;
   font-size: $text-xs;
   font-weight: 600;
 
@@ -211,6 +228,7 @@
     width: 13px;
     height: 13px;
     flex-shrink: 0;
+    color: $primary;
   }
 }
 

@@ -1,17 +1,18 @@
 @use '@/styles/scss/variables' as *;
-@use '@/styles/scss/media_queries' as *;
 
 .clipCard {
   background-color: $surface;
   border: 1px solid $border;
-  border-radius: $radius-md;
+  border-radius: $radius-card;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: $shadow-sm;
   transition: border-color $transition-fast, box-shadow $transition-fast;
 
   &:hover {
     border-color: $border-strong;
+    box-shadow: $shadow-md;
   }
 }
 
@@ -19,33 +20,11 @@
   border-color: $primary;
 }
 
-.clipCardScheduled {
-  border-color: rgba(37, 99, 235, 0.4);
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-}
-
-.inlineVideoBox {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #000000;
-  border-bottom: 1px solid $border;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.inlineVideo {
-  width: 100%;
-  height: 100%;
-  display: block;
-  background-color: #000000;
-}
-
 .thumbButton {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: $navy-base;
+  height: 152px;
+  background-color: $primary-navy;
   border: none;
   border-bottom: 1px solid $border;
   padding: 0;
@@ -53,20 +32,26 @@
   overflow: hidden;
   display: block;
 
-  &:hover .playOverlay {
-    opacity: 1;
+  &:hover .playCircle {
+    transform: translate(-50%, -50%) scale(1.06);
+    background-color: $primary;
   }
 
   &:disabled {
     cursor: not-allowed;
     opacity: 0.75;
   }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+  }
 }
 
 .thumbImg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -81,268 +66,139 @@
   svg {
     width: 28px;
     height: 28px;
+    opacity: 0.7;
   }
 }
 
-.sequenceBadge {
+.playCircle {
   position: absolute;
-  top: $space-xs;
-  left: $space-xs;
-  background: linear-gradient(135deg, $primary 0%, #1d4ed8 100%);
-  color: #ffffff;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  background-color: rgba(13, 27, 62, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: $surface;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    margin-left: 2px;
+  }
+}
+
+.statusBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
   font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: $radius-xs;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: $radius-full;
   z-index: 2;
-  letter-spacing: 0.02em;
+  box-shadow: $shadow-sm;
+}
+
+.tone_blue,
+.tone_processing {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.tone_error {
+  background-color: $status-error-bg;
+  color: $status-error;
+  border: 1px solid $status-error-border;
+}
+
+.tone_neutral {
+  background-color: $surface-hover;
+  color: $text-secondary;
+  border: 1px solid $border;
 }
 
 .durationOverlay {
   position: absolute;
-  bottom: $space-xs;
-  right: $space-xs;
-  background-color: rgba(15, 23, 42, 0.88);
-  color: #ffffff;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(13, 27, 62, 0.85);
+  color: $surface;
   font-size: 11px;
   font-weight: 600;
-  padding: 2px 6px;
-  border-radius: $radius-xs;
-}
-
-.playOverlay {
-  position: absolute;
-  bottom: $space-xs;
-  left: $space-xs;
-  background-color: $primary;
-  color: #ffffff;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: $radius-xs;
-  opacity: 0.85;
-  transition: opacity $transition-fast;
+  padding: 2px 7px;
+  border-radius: $radius-md;
 }
 
 .cardBody {
-  padding: $space-md;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: $space-sm;
-  flex: 1;
-}
-
-.titleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-xs;
-}
-
-.titleMain {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
+  gap: 8px;
   flex: 1;
 }
 
 .clipName {
   font-size: $text-sm;
   font-weight: 700;
-  color: $navy-base;
+  color: $primary-navy;
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.sizeTag {
-  font-size: 11px;
-  color: $text-muted;
-  background-color: $surface-hover;
-  border: 1px solid $border;
-  padding: 1px 6px;
-  border-radius: $radius-xs;
-  flex-shrink: 0;
-}
-
-.metaList {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: $space-xs $space-sm;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-  border-radius: $radius-sm;
-}
-
-.metaRow {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-}
-
-.metaKey {
-  color: $text-muted;
-}
-
-.metaVal {
-  color: $navy-base;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.uploadStatusBox {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: $space-xs $space-sm;
-  border-radius: $radius-sm;
-  border: 1px solid $border;
-  background-color: $surface-muted;
-  font-size: 11px;
-
-  &.uploading {
-    background-color: $status-processing-bg;
-    border-color: $status-processing-border;
-  }
-
-  &.uploaded {
-    background-color: $status-success-bg;
-    border-color: $status-success-border;
-  }
-
-  &.failed {
-    background-color: $status-error-bg;
-    border-color: $status-error-border;
-  }
-}
-
-.uploadStatusHeader {
+.metaLine {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
-
-.uploadStatusLabel {
-  font-weight: 600;
-  color: $navy-base;
-}
-
-.uploadBytesText {
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: $text-xs;
   color: $text-muted;
   font-variant-numeric: tabular-nums;
-}
-
-.uploadProgressTrack {
-  width: 100%;
-  height: 4px;
-  background-color: $border;
-  border-radius: $radius-full;
-  overflow: hidden;
-}
-
-.uploadProgressFill {
-  height: 100%;
-  background-color: $primary;
-  border-radius: $radius-full;
-  transition: width $transition-fast;
-}
-
-.uploadErrorText {
-  color: $status-error;
-  font-size: 10px;
-}
-
-.scheduleBox {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px;
-  background-color: #f0f7ff;
-  border: 1px solid #bfdbfe;
-  border-radius: $radius-sm;
-}
-
-.scheduleTimeRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #1e40af;
-}
-
-.scheduleIcon {
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.scheduleMetaRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 11px;
-}
-
-.intervalText {
-  color: #3b82f6;
-  font-weight: 500;
-}
-
-.statusPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  padding: 2px 6px;
-  border-radius: $radius-xs;
-  background-color: #dbeafe;
-  color: #1d4ed8;
-}
-
-.captionPreview {
-  font-size: 11px;
-  color: $text-secondary;
-  font-style: italic;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  background-color: rgba(255, 255, 255, 0.7);
-  padding: 2px 6px;
-  border-radius: $radius-xs;
 }
 
 .cardActions {
   display: flex;
+  align-items: center;
   gap: 6px;
   margin-top: auto;
+  padding-top: 4px;
 }
 
-.playActionBtn {
-  flex: 1;
-  height: 30px;
+.playActionBtn,
+.deleteBtn {
+  height: 32px;
+  border-radius: $radius-lg;
   font-size: $text-xs;
   font-weight: 600;
-  color: $primary;
-  background-color: $primary-light;
-  border: 1px solid $primary-border;
-  border-radius: $radius-sm;
-  cursor: pointer;
-  transition: all $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
 
-  &:hover:not(:disabled) {
-    background-color: $primary;
-    color: #ffffff;
-    border-color: $primary;
+  svg {
+    width: 13px;
+    height: 13px;
   }
 
   &:disabled {
@@ -351,137 +207,45 @@
   }
 }
 
+.playActionBtn {
+  flex: 1;
+  color: $primary;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+
+  &:hover:not(:disabled) {
+    background-color: $primary;
+    color: $surface;
+    border-color: $primary;
+  }
+}
+
 .playActionBtnActive {
   background-color: $primary;
-  color: #ffffff;
+  color: $surface;
   border-color: $primary;
 }
 
 .deleteBtn {
-  height: 30px;
-  padding: 0 $space-sm;
-  font-size: $text-xs;
-  font-weight: 500;
+  padding: 0 10px;
   color: $text-muted;
   background-color: $surface;
   border: 1px solid $border;
-  border-radius: $radius-sm;
-  cursor: pointer;
 
   &:hover:not(:disabled) {
     color: $status-error;
     border-color: $status-error-border;
     background-color: $status-error-bg;
   }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
 }
 
 .deleteConfirmBtn {
-  background-color: $status-error !important;
-  color: #ffffff !important;
-  border-color: $status-error !important;
-}
+  background-color: $status-error;
+  color: $surface;
+  border-color: $status-error;
 
-.statusPublished {
-  color: $status-success !important;
-}
-
-.statusFailed {
-  color: $status-error !important;
-}
-
-.statusProcessing {
-  color: #d97706 !important;
-}
-
-.statusCancelled {
-  color: $text-muted !important;
-}
-
-.statusBlocked {
-  color: #b45309 !important;
-}
-
-.publishedMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 10px;
-  color: $status-success;
-}
-
-.permalinkLink {
-  color: $primary;
-  font-weight: 600;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
+  &:hover:not(:disabled) {
+    background-color: $status-error;
+    color: $surface;
   }
-}
-
-.publishErrorText {
-  font-size: 10px;
-  color: $status-error;
-  line-height: 1.3;
-  word-break: break-word;
-}
-
-.publishActionsRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-}
-
-.confirmPublishRow {
-  display: flex;
-  gap: 6px;
-  width: 100%;
-}
-
-.publishNowBtn,
-.publishConfirmBtn,
-.publishCancelBtn,
-.retryEntryBtn,
-.cancelEntryBtn {
-  height: 24px;
-  padding: 0 8px;
-  font-size: 10px;
-  font-weight: 600;
-  border-radius: $radius-xs;
-  cursor: pointer;
-  border: 1px solid transparent;
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.publishNowBtn {
-  background-color: $primary;
-  color: #ffffff;
-}
-
-.publishConfirmBtn {
-  background-color: $status-success;
-  color: #ffffff;
-}
-
-.publishCancelBtn,
-.cancelEntryBtn {
-  background-color: $surface;
-  color: $text-secondary;
-  border-color: $border;
-}
-
-.retryEntryBtn {
-  background-color: $surface;
-  color: $primary;
-  border-color: $primary-border;
 }

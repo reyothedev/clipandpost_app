@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import styles from './ConversationsScreen.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
+import InstagramAccountSelector from '@/components/common/InstagramAccountSelector/InstagramAccountSelector';
 import ConversationThreadList from './components/ConversationThreadList/ConversationThreadList';
 import ConversationThreadView from './components/ConversationThreadView/ConversationThreadView';
 import {
@@ -12,6 +13,8 @@ import {
 } from '@/services/engagement/engagementService';
 
 export default function ConversationsScreen({ initialContactId = '' }) {
+  const [accounts, setAccounts] = useState([]);
+  const [selectedAccountId, setSelectedAccountId] = useState('');
   const [threads, setThreads] = useState([]);
   const [selectedThread, setSelectedThread] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -24,13 +27,18 @@ export default function ConversationsScreen({ initialContactId = '' }) {
   const [error, setError] = useState(null);
   const [metaWarning, setMetaWarning] = useState(null);
 
-  const openThread = useCallback(async (thread) => {
+  const openThread = useCallback(async (thread, accountId = selectedAccountId) => {
     setSelectedThread(thread);
-    if (!thread) return;
+    if (!thread) {
+      setMessages([]);
+      setAutomationEvents([]);
+      setContactDetail(null);
+      return;
+    }
     setLoadingMessages(true);
     setError(null);
     try {
-      const res = await getConversationMessages(thread.conversationId, thread.igScopedUserId);
+      const res = await getConversationMessages(thread.conversationId, thread.igScopedUserId, accountId);
       setMessages(res.messages);
       setAutomationEvents(res.automationEvents);
       setContactDetail(res.contact);
@@ -40,53 +48,43 @@ export default function ConversationsScreen({ initialContactId = '' }) {
     } finally {
       setLoadingMessages(false);
     }
-  }, []);
+  }, [selectedAccountId]);
 
-  const refreshAll = useCallback(async () => {
+  const loadAccountInbox = useCallback(async (targetAccountId = selectedAccountId) => {
     setLoadingThreads(true);
     setError(null);
     try {
-      const res = await listConversations();
+      const res = await listConversations(targetAccountId);
+      if (res.accounts?.length) setAccounts(res.accounts);
+      const activeAccId = targetAccountId || res.account?.instagramUserId || res.accounts?.[0]?.instagram_user_id || '';
+      if (activeAccId && !targetAccountId) setSelectedAccountId(activeAccId);
       setThreads(res.threads);
       setMetaWarning(res.metaWarning);
-      if (selectedThread) {
-        const refreshed =
-          res.threads.find((t) => t.conversationId === selectedThread.conversationId) ||
-          res.threads[0] ||
-          null;
-        if (refreshed) await openThread(refreshed);
-      } else if (res.threads[0]) {
-        await openThread(res.threads[0]);
-      }
+      const nextThread = res.threads.find((t) => t.conversationId === selectedThread?.conversationId) || res.threads[0] || null;
+      await openThread(nextThread, activeAccId);
     } catch (err) {
       setError(err.message || 'Unable to load conversations.');
     } finally {
       setLoadingThreads(false);
     }
-  }, [openThread, selectedThread]);
+  }, [openThread, selectedAccountId, selectedThread]);
 
   useEffect(() => {
     let active = true;
     async function init() {
       try {
-        const res = await listConversations();
+        const res = await listConversations('');
         if (!active) return;
+        const activeAccId = res.account?.instagramUserId || res.accounts?.[0]?.instagram_user_id || '';
+        setAccounts(res.accounts || []);
+        setSelectedAccountId(activeAccId);
         setThreads(res.threads);
         setMetaWarning(res.metaWarning);
-
-        const initial =
-          (initialContactId &&
-            res.threads.find((t) => t.igScopedUserId === String(initialContactId))) ||
-          res.threads[0] ||
-          null;
-
+        const initial = (initialContactId && res.threads.find((t) => t.igScopedUserId === String(initialContactId))) || res.threads[0] || null;
         if (initial) {
           setSelectedThread(initial);
           setLoadingMessages(true);
-          const msgRes = await getConversationMessages(
-            initial.conversationId,
-            initial.igScopedUserId
-          );
+          const msgRes = await getConversationMessages(initial.conversationId, initial.igScopedUserId, activeAccId);
           if (!active) return;
           setMessages(msgRes.messages);
           setAutomationEvents(msgRes.automationEvents);
@@ -96,17 +94,18 @@ export default function ConversationsScreen({ initialContactId = '' }) {
         if (!active) return;
         setError(err.message || 'Unable to load Instagram conversations.');
       } finally {
-        if (active) {
-          setLoadingThreads(false);
-          setLoadingMessages(false);
-        }
+        if (active) { setLoadingThreads(false); setLoadingMessages(false); }
       }
     }
     init();
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, [initialContactId]);
+
+  const handleAccountChange = async (nextAccountId) => {
+    setSelectedAccountId(nextAccountId);
+    setSelectedThread(null);
+    await loadAccountInbox(nextAccountId);
+  };
 
   const handleSendReply = async (messageText) => {
     if (!selectedThread) return false;
@@ -114,11 +113,12 @@ export default function ConversationsScreen({ initialContactId = '' }) {
     setError(null);
     try {
       await sendConversationReply({
+        instagramAccountId: selectedAccountId,
         igScopedUserId: selectedThread.igScopedUserId,
         igUsername: selectedThread.igUsername,
         messageText,
       });
-      await openThread(selectedThread);
+      await openThread(selectedThread, selectedAccountId);
       return true;
     } catch (err) {
       setError(err.message || 'Failed to send reply.');
@@ -138,15 +138,27 @@ export default function ConversationsScreen({ initialContactId = '' }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          className={styles.refreshBtn}
-          onClick={refreshAll}
-          disabled={loadingThreads}
-        >
-          <AppIcon name="refreshCw" spin={loadingThreads} />
-          <span>Refresh Inbox</span>
-        </button>
+        <div className={styles.headerControls}>
+          {accounts.length > 0 && (
+            <InstagramAccountSelector
+              id="conversations-account-select"
+              label=""
+              accounts={accounts}
+              value={selectedAccountId}
+              onChange={handleAccountChange}
+              compact
+            />
+          )}
+          <button
+            type="button"
+            className={styles.refreshBtn}
+            onClick={() => loadAccountInbox(selectedAccountId)}
+            disabled={loadingThreads}
+          >
+            <AppIcon name="refreshCw" spin={loadingThreads} />
+            <span>Refresh Inbox</span>
+          </button>
+        </div>
       </div>
 
       {error && (
