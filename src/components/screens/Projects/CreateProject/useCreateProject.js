@@ -14,7 +14,7 @@ import {
   checkStorageAvailability
 } from '@/services/storage';
 
-export function useCreateProject({ router }) {
+export function useCreateProject({ router, initialAccountId = '' }) {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
 
@@ -41,12 +41,16 @@ export function useCreateProject({ router }) {
       if (!active) return;
       const list = res?.accounts || [];
       setAccounts(list);
-      if (list[0]) setSelectedAccountId(list[0].id || list[0].instagram_user_id || '');
+      const match = initialAccountId
+        ? list.find((a) => a.instagram_user_id === initialAccountId || a.id === initialAccountId)
+        : null;
+      const chosen = match || list[0];
+      if (chosen) setSelectedAccountId(chosen.id || chosen.instagram_user_id || '');
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialAccountId]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('');

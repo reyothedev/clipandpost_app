@@ -190,4 +190,18 @@ export const LUCIDE_ICON_MAP = {
     { tag: 'circle', props: { cx: 9, cy: 7, r: 4 } },
     { tag: 'polyline', props: { points: '16 11 18 13 22 9' } },
   ],
+  arrowRight: [
+    { tag: 'path', props: { d: 'M5 12h14' } },
+    { tag: 'path', props: { d: 'm12 5 7 7-7 7' } },
+  ],
+  chevronUp: [
+    { tag: 'path', props: { d: 'm18 15-6-6-6 6' } },
+  ],
+  chevronDown: [
+    { tag: 'path', props: { d: 'm6 9 6 6 6-6' } },
+  ],
+  copy: [
+    { tag: 'rect', props: { width: 14, height: 14, x: 8, y: 8, rx: 2, ry: 2 } },
+    { tag: 'path', props: { d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' } },
+  ],
 };

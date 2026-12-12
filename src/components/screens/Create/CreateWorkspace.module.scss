@@ -1,0 +1,115 @@
+.pageContainer {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-lg;
+  }
+}
+
+.heroHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heading {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+
+  @include respond-below(sm) {
+    font-size: $text-xl;
+  }
+}
+
+.description {
+  font-size: $text-sm;
+  color: $text-muted;
+  line-height: 1.55;
+  max-width: 560px;
+}
+
+.accountBox {
+  flex-shrink: 0;
+}
+
+.singleAccountChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  background-color: $surface;
+  border: 1px solid $border;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    color: $primary;
+  }
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-lg;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quickFooter {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+  padding-top: $space-sm;
+  border-top: 1px solid $border;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: $radius-control;
+  background-color: $surface;
+  border: 1px solid $border;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    color: $primary;
+  }
+
+  &:hover {
+    border-color: $border-strong;
+    background-color: $surface-hover;
+  }
+}

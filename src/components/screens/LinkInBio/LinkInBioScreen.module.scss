@@ -1,0 +1,255 @@
+.pageContainer {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text-secondary;
+  transition: color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    color: $primary-navy;
+  }
+}
+
+.accountBox {
+  flex-shrink: 0;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: $space-lg;
+  align-items: start;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editorCol {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  min-width: 0;
+}
+
+.previewCol {
+  min-width: 0;
+}
+
+.card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.cardSub {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: $text-sm;
+  color: $primary-navy;
+  font-family: inherit;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 78px;
+}
+
+.themeRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-sm;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.themeBtn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $background;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+  transition: border-color $transition-fast, background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+    color: $primary-navy;
+  }
+}
+
+.themeBtnActive {
+  border-color: $primary;
+  background-color: $primary-light;
+  color: $primary;
+}
+
+.addBtn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  border: 1px solid $primary-border;
+  background-color: $primary-light;
+  color: $primary;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.errorBanner {
+  padding: 10px 14px;
+  border-radius: $radius-control;
+  border: 1px solid $status-error;
+  background-color: $status-error-bg;
+  color: $status-error;
+  font-size: $text-sm;
+  font-weight: 500;
+}
+
+.successBanner {
+  padding: 10px 14px;
+  border-radius: $radius-control;
+  border: 1px solid $status-success-border;
+  background-color: $status-success-bg;
+  color: $status-success;
+  font-size: $text-sm;
+  font-weight: 500;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.secondaryBtn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $primary-navy;
+  font-size: $text-sm;
+  font-weight: 600;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.primaryBtn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-sm;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}

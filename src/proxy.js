@@ -3,6 +3,9 @@ import { createClient } from '@supabase/supabase-js';
 import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from '@/lib/serverAuth';
 
 const PROTECTED_PREFIXES = [
+  '/dashboard',
+  '/app/create',
+  '/create',
   '/projects',
   '/schedule',
   '/published',
@@ -10,6 +13,7 @@ const PROTECTED_PREFIXES = [
   '/conversations',
   '/contacts',
   '/settings',
+  '/link-in-bio',
 ];
 
 function getSupabaseForProxy() {
@@ -43,11 +47,7 @@ function isProtectedWorkspacePath(pathname) {
 }
 
 export async function proxy(request) {
-  const { pathname, search } = request.nextUrl;
-
-  if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
-    return NextResponse.redirect(new URL(`/${search}`, request.url));
-  }
+  const { pathname } = request.nextUrl;
 
   if (isProtectedWorkspacePath(pathname)) {
     const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value || '';
@@ -119,6 +119,10 @@ export async function proxy(request) {
 export const config = {
   matcher: [
     '/',
+    '/app/create',
+    '/app/create/:path*',
+    '/create',
+    '/create/:path*',
     '/dashboard',
     '/dashboard/:path*',
     '/projects',
@@ -135,5 +139,7 @@ export const config = {
     '/contacts/:path*',
     '/settings',
     '/settings/:path*',
+    '/link-in-bio',
+    '/link-in-bio/:path*',
   ],
 };

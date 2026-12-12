@@ -1,0 +1,207 @@
+.card {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  transition: border-color $transition-fast, box-shadow $transition-fast, transform $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.iconWell {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-control;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+.tagBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+}
+
+.tone_blue {
+  .iconWell {
+    background-color: $primary-light;
+    border: 1px solid $primary-border;
+    color: $primary;
+  }
+
+  .tagBadge {
+    background-color: $primary-light;
+    border: 1px solid $primary-border;
+    color: $primary;
+  }
+}
+
+.tone_navy {
+  .iconWell {
+    background-color: $surface-hover;
+    border: 1px solid $border;
+    color: $primary-navy;
+  }
+
+  .tagBadge {
+    background-color: $surface-hover;
+    border: 1px solid $border;
+    color: $primary-navy;
+  }
+}
+
+.tone_green {
+  .iconWell {
+    background-color: $status-success-bg;
+    border: 1px solid $status-success-border;
+    color: $status-success;
+  }
+
+  .tagBadge {
+    background-color: $status-success-bg;
+    border: 1px solid $status-success-border;
+    color: $status-success;
+  }
+}
+
+.copyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.description {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: $space-xs;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: $text-xs;
+    color: $text-secondary;
+    line-height: 1.45;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      color: $primary;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quickChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: $radius-full;
+  border: 1px solid $border;
+  background-color: $background;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    color: $text-muted;
+  }
+
+  &:hover {
+    border-color: $primary-border;
+    background-color: $primary-light;
+    color: $primary;
+  }
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: $space-sm;
+  border-top: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primaryAction {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-sm;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+}
+
+.secondaryAction {
+  text-align: center;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+  padding: 4px 0;
+
+  &:hover {
+    color: $primary-navy;
+    text-decoration: underline;
+  }
+}

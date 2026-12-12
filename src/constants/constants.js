@@ -1,10 +1,11 @@
 export const DASHBOARD_NAV_ITEMS = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
+    id: 'create',
+    label: 'Create',
     href: '/',
     implemented: true,
-    iconName: 'layoutGrid',
+    isPrimary: true,
+    iconName: 'plus',
   },
   {
     id: 'projects',
@@ -26,6 +27,16 @@ export const DASHBOARD_NAV_ITEMS = [
     href: '/published',
     implemented: true,
     iconName: 'checkCircle',
+  },
+];
+
+export const DASHBOARD_BOTTOM_NAV_ITEMS = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    href: '/dashboard',
+    implemented: true,
+    iconName: 'layoutGrid',
   },
 ];
 
@@ -115,6 +126,24 @@ export const AUTOMATION_TRIGGERS = [
 ];
 
 export function getDashboardHeaderMeta(pathname) {
+  if (pathname === '/' || pathname?.startsWith('/app/create') || pathname?.startsWith('/create')) {
+    return {
+      title: 'Create',
+      subtitle: 'Create content, plan your publishing, and automate audience engagement from one place.',
+    };
+  }
+  if (pathname?.startsWith('/dashboard')) {
+    return {
+      title: 'Welcome back!',
+      subtitle: "Here's what's happening with your content.",
+    };
+  }
+  if (pathname?.startsWith('/link-in-bio')) {
+    return {
+      title: 'Link in Bio',
+      subtitle: 'Customize your creator links page, preview mobile layout, and publish.',
+    };
+  }
   if (pathname === '/automations/new') {
     return {
       title: 'Create Automation',

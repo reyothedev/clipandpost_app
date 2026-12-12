@@ -1,17 +1,17 @@
 import { redirect } from 'next/navigation';
 import DashboardLayout from '@/components/layout/DashboardLayout/DashboardLayout';
-import Dashboard from '@/components/screens/Dashboard/Dashboard';
+import CreateWorkspace from '@/components/screens/Create/CreateWorkspace';
 import InstagramGate from '@/components/screens/Dashboard/components/InstagramGate/InstagramGate';
 import { getServerAuthContext, getServerInstagramStatus } from '@/lib/serverAuth';
 
 export const metadata = {
-  title: 'Dashboard — ClipAndPost',
-  description: 'Manage your videos and publishing workflow.',
+  title: 'Create — ClipAndPost',
+  description: 'Create content, plan your publishing, and automate audience engagement from one place.',
 };
 
 export const dynamic = 'force-dynamic';
 
-export default async function DashboardPage({ searchParams }) {
+export default async function HomeCreatePage({ searchParams }) {
   const { user, accessToken } = await getServerAuthContext();
   if (!user) {
     redirect('/login?next=/');
@@ -23,10 +23,6 @@ export default async function DashboardPage({ searchParams }) {
   const initialError = rawError
     ? decodeURIComponent(String(rawError))
     : instagramStatus.error || null;
-  const initialConnectedNotice =
-    resolvedSearchParams?.instagram_connected === 'true'
-      ? 'Instagram account successfully connected.'
-      : null;
 
   if (!instagramStatus.connected) {
     return (
@@ -41,11 +37,7 @@ export default async function DashboardPage({ searchParams }) {
 
   return (
     <DashboardLayout userEmail={user.email || ''}>
-      <Dashboard
-        initialInstagramStatus={instagramStatus}
-        initialConnectedNotice={initialConnectedNotice}
-        initialInstagramError={initialError}
-      />
+      <CreateWorkspace />
     </DashboardLayout>
   );
 }

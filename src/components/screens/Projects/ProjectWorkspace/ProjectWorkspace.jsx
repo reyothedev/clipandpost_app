@@ -94,7 +94,7 @@ export default function ProjectWorkspace({ projectId, initialStage = 'clips' }) 
     <div className={styles.workspaceWrapper}>
       <div className={styles.container}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-          <Link href="/" className={styles.crumbLink}>Dashboard</Link>
+          <Link href="/dashboard" className={styles.crumbLink}>Dashboard</Link>
           <span className={styles.crumbSeparator}>/</span>
           <Link href="/projects" className={styles.crumbLink}>Projects</Link>
           <span className={styles.crumbSeparator}>/</span>

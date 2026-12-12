@@ -37,8 +37,7 @@
     .brandName,
     .navSectionLabel,
     .navLabel,
-    .soonBadge,
-    .profileInfo {
+    .soonBadge {
       display: none;
     }
 
@@ -47,8 +46,7 @@
     }
 
     .navItem,
-    .navItemDisabled,
-    .profileTrigger {
+    .navItemDisabled {
       justify-content: center;
       padding: 8px;
     }
@@ -177,6 +175,14 @@
   gap: $space-lg;
 }
 
+.bottomNavSection {
+  margin-top: auto;
+  padding-top: $space-md;
+  border-top: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+}
+
 .navSection {
   display: flex;
   flex-direction: column;
@@ -238,6 +244,27 @@
   }
 }
 
+.navItemPrimary {
+  background-color: $primary;
+  border-color: $primary;
+  color: $surface;
+  font-weight: 600;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    background-color: $primary-hover;
+    border-color: $primary-hover;
+    color: $surface;
+  }
+
+  &.navItemActive {
+    background-color: $primary-hover;
+    border-color: $primary-hover;
+    color: $surface;
+    box-shadow: 0 0 0 2px $primary-light, $shadow-sm;
+  }
+}
+
 .navItemDisabled {
   color: $text-light;
   cursor: not-allowed;
@@ -283,145 +310,4 @@
 .sidebarFooter {
   padding: $space-md $space-sm;
   border-top: 1px solid $border;
-}
-
-.profileMenuWrap {
-  position: relative;
-}
-
-.profileTrigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border-radius: $radius-control;
-  border: 1px solid transparent;
-  background-color: transparent;
-  text-align: left;
-  transition: background-color $transition-fast, border-color $transition-fast;
-
-  &:hover {
-    background-color: $surface-hover;
-    border-color: $border;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
-  }
-}
-
-.avatarBadge {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: $radius-control;
-  background-color: $primary-navy;
-  color: $surface;
-  font-size: $text-xs;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-}
-
-.profileInfo {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.profileTitle {
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $primary-navy;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.profileHint {
-  font-size: 11px;
-  color: $text-muted;
-  line-height: 1.2;
-}
-
-.profileMenu {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
-  min-width: 210px;
-  background-color: $surface;
-  border: 1px solid $border;
-  border-radius: $radius-control;
-  box-shadow: $shadow-lg;
-  padding: 6px;
-  z-index: $z-sidebar;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.profileEmail {
-  font-size: $text-xs;
-  color: $text-muted;
-  padding: 6px 10px;
-  border-bottom: 1px solid $border;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.settingsMenuItem {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $primary-navy;
-  border-radius: $radius-lg;
-  transition: background-color $transition-fast;
-
-  svg {
-    width: 14px;
-    height: 14px;
-    color: $text-secondary;
-    flex-shrink: 0;
-  }
-
-  &:hover {
-    background-color: $surface-hover;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
-  }
-}
-
-.signOutMenuItem {
-  width: 100%;
-  text-align: left;
-  padding: 8px 10px;
-  font-size: $text-xs;
-  font-weight: 600;
-  color: $status-error;
-  border-radius: $radius-lg;
-  transition: background-color $transition-fast;
-
-  &:hover:not(:disabled) {
-    background-color: $status-error-bg;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
-  }
 }

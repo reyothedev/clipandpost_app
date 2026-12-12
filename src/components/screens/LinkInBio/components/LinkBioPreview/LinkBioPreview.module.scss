@@ -1,0 +1,211 @@
+.previewPanel {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  position: sticky;
+  top: $space-xl;
+
+  @include respond-below(lg) {
+    position: static;
+  }
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.previewTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.statusPill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+}
+
+.statusPublished {
+  background-color: $status-success-bg;
+  color: $status-success;
+}
+
+.statusDraft {
+  background-color: $surface-muted;
+  color: $text-secondary;
+  border: 1px solid $border;
+}
+
+.phoneFrame {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  border-radius: 28px;
+  padding: 10px;
+  background-color: $primary-navy;
+  box-shadow: $shadow-md;
+}
+
+.phoneNotch {
+  width: 72px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.24);
+  margin: 2px auto 10px;
+}
+
+.phoneScreen {
+  min-height: 440px;
+  border-radius: 20px;
+  padding: $space-lg $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.themeClassic {
+  background-color: $surface;
+  color: $primary-navy;
+}
+
+.themeSoftBlue {
+  background-color: $primary-light;
+  color: $primary-navy;
+}
+
+.themeNavy {
+  background-color: $primary-navy;
+  color: $surface;
+
+  .handle,
+  .bio,
+  .brandFoot,
+  .emptyLinks {
+    color: rgba($surface, 0.78);
+  }
+
+  .linkButton {
+    background-color: rgba($surface, 0.12);
+    border-color: rgba($surface, 0.2);
+    color: $surface;
+
+    &:hover {
+      background-color: rgba($surface, 0.2);
+    }
+  }
+}
+
+.profileBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.avatarImage {
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  border: 2px solid $border;
+}
+
+.avatarFallback {
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-full;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-lg;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  font-size: $text-base;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.handle {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.bio {
+  font-size: $text-xs;
+  line-height: 1.5;
+  color: $text-secondary;
+  max-width: 240px;
+}
+
+.linksStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emptyLinks {
+  padding: $space-lg $space-md;
+  border-radius: $radius-control;
+  border: 1px dashed $border;
+  text-align: center;
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.5;
+}
+
+.linkButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding: 12px 14px;
+  border-radius: $radius-control;
+  background-color: $background;
+  border: 1px solid $border;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  transition: background-color $transition-fast, transform $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.linkButtonText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brandFoot {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-muted;
+  padding-top: $space-xs;
+}

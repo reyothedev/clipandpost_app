@@ -41,7 +41,7 @@ export default function SchedulePlaceholder({ projectId }) {
     <div className={styles.container}>
       {/* Breadcrumb Navigation */}
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link href="/" className={styles.crumbLink}>
+        <Link href="/dashboard" className={styles.crumbLink}>
           Dashboard
         </Link>
         <span className={styles.crumbSeparator}>/</span>

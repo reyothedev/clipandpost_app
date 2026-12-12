@@ -5,6 +5,8 @@ export const metadata = {
   description: 'Create a project, choose a local video, and generate clips.',
 };
 
-export default function NewProjectPage() {
-  return <CreateProject />;
+export default async function NewProjectPage({ searchParams }) {
+  const resolved = searchParams ? await searchParams : {};
+  const initialAccountId = typeof resolved?.account === 'string' ? resolved.account : '';
+  return <CreateProject initialAccountId={initialAccountId} />;
 }

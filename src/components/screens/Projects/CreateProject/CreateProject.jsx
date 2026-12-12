@@ -12,10 +12,10 @@ import SelectedVideoCard from './components/SelectedVideoCard/SelectedVideoCard'
 import ClipDurationPicker from './components/ClipDurationPicker/ClipDurationPicker';
 import { useCreateProject } from './useCreateProject';
 
-export default function CreateProject() {
+export default function CreateProject({ initialAccountId = '' }) {
   const router = useRouter();
   const fileInputRef = useRef(null);
-  const p = useCreateProject({ router });
+  const p = useCreateProject({ router, initialAccountId });
 
   const handlePickClick = () => {
     fileInputRef.current?.click();
@@ -25,7 +25,7 @@ export default function CreateProject() {
     <div className={styles.pageWrapper}>
       <div className={styles.container}>
         <nav className={styles.breadcrumb}>
-          <Link href="/" className={styles.crumbLink}>Dashboard</Link>
+          <Link href="/dashboard" className={styles.crumbLink}>Dashboard</Link>
           <span className={styles.crumbSep}>/</span>
           <Link href="/projects" className={styles.crumbLink}>Projects</Link>
           <span className={styles.crumbSep}>/</span>
