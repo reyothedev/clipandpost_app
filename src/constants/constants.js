@@ -75,20 +75,20 @@ export const DASHBOARD_NAV_SECTIONS = [
 
 export const AUTOMATION_TEMPLATES = [
   {
-    id: 'keyword_dm',
-    name: 'Keyword Reply',
-    triggerLabel: 'Keyword in DM',
-    description: 'Trigger when a user sends a message containing a configured keyword.',
-    defaultName: 'Keyword DM Reply',
-    iconName: 'hash',
-  },
-  {
     id: 'comment_post',
     name: 'Comment to DM',
     triggerLabel: 'Comment on a Post',
     description: 'Trigger when someone comments on an Instagram post.',
     defaultName: 'Post Comment to DM',
     iconName: 'messageSquare',
+  },
+  {
+    id: 'keyword_dm',
+    name: 'Keyword Reply',
+    triggerLabel: 'Keyword in DM',
+    description: 'Trigger when a user sends a message containing a configured keyword.',
+    defaultName: 'Keyword DM Reply',
+    iconName: 'hash',
   },
   {
     id: 'story_reply',
@@ -102,16 +102,16 @@ export const AUTOMATION_TEMPLATES = [
 
 export const AUTOMATION_TRIGGERS = [
   {
-    id: 'keyword_dm',
-    title: 'Keyword in DM',
-    description: 'Trigger when a user sends a message containing a configured keyword.',
-    iconName: 'hash',
-  },
-  {
     id: 'comment_post',
     title: 'Comment on a Post',
     description: 'Trigger when someone comments on an Instagram post.',
     iconName: 'messageSquare',
+  },
+  {
+    id: 'keyword_dm',
+    title: 'Keyword in DM',
+    description: 'Trigger when a user sends a message containing a configured keyword.',
+    iconName: 'hash',
   },
   {
     id: 'story_reply',

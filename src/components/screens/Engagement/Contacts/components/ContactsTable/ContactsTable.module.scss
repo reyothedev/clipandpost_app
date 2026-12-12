@@ -1,0 +1,266 @@
+.tableCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $text-muted;
+    background-color: $surface-muted;
+    padding: 12px 14px;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid $border;
+    vertical-align: top;
+    font-size: $text-xs;
+    color: $foreground;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.username {
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.subInfo {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+  border: 1px solid $status-success-border;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+  border: 1px solid $status-warning-border;
+}
+
+.tone_blue {
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.tone_muted {
+  background-color: $surface-muted;
+  color: $text-secondary;
+  border: 1px solid $border;
+}
+
+.monoCell {
+  color: $text-secondary;
+  word-break: break-word;
+}
+
+.codePill {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: $radius-md;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary-navy;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mutedDash {
+  color: $text-light;
+}
+
+.tagsCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.tagsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: $radius-full;
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  font-size: 11px;
+  color: $primary-navy;
+
+  button {
+    display: inline-flex;
+    color: $text-muted;
+
+    svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    &:hover {
+      color: $status-error;
+    }
+  }
+}
+
+.addTagRow {
+  display: flex;
+  gap: 4px;
+}
+
+.tagInput {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  font-size: 11px;
+  width: 110px;
+  background-color: $surface;
+  color: $foreground;
+}
+
+.addTagBtn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: $radius-md;
+  background-color: $surface-muted;
+  border: 1px solid $border-strong;
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary-navy;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.timeCell {
+  white-space: nowrap;
+  color: $text-muted;
+}
+
+.chatLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: 11px;
+  font-weight: 600;
+  color: $primary-navy;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    color: $primary;
+  }
+
+  &:hover {
+    background-color: $primary-light;
+    border-color: $primary-border;
+  }
+}
+
+.loadingCard,
+.emptyCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-xxl $space-lg;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: $text-muted;
+  font-size: $text-sm;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    color: $primary;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.emptyDesc {
+  max-width: 460px;
+  font-size: $text-xs;
+  line-height: 1.5;
+}

@@ -1,0 +1,107 @@
+.pageContainer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.introCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pageTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+}
+
+.pageDescription {
+  font-size: $text-sm;
+  color: $text-muted;
+}
+
+.refreshBtn {
+  height: 38px;
+  padding: 0 $space-md;
+  border-radius: $radius-control;
+  background-color: $surface;
+  border: 1px solid $border-strong;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.errorBanner,
+.warningBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px $space-md;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.errorBanner {
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+}
+
+.warningBanner {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+}
+
+.inboxGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: $space-md;
+  align-items: stretch;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+  }
+}

@@ -40,6 +40,7 @@ export default function DashboardLayout({ children, userEmail = '' }) {
         pathname={pathname}
         collapsed={sidebarCollapsed}
         mobileMenuOpen={mobileMenuOpen}
+        userEmail={userEmail}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -48,7 +49,6 @@ export default function DashboardLayout({ children, userEmail = '' }) {
         <DashboardHeader
           title={headerMeta.title}
           subtitle={headerMeta.subtitle}
-          userEmail={userEmail}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 

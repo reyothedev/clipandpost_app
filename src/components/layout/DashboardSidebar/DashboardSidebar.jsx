@@ -1,19 +1,58 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import styles from './DashboardSidebar.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
 import { DASHBOARD_NAV_SECTIONS } from '@/constants/constants';
+import { getSupabaseBrowserClient, clearAuthCookies } from '@/lib/supabaseClient';
 
 export default function DashboardSidebar({
   pathname,
   collapsed,
   mobileMenuOpen,
+  userEmail = '',
   onToggleCollapse,
   onCloseMobile,
 }) {
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [menuOpen]);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    const supabase = getSupabaseBrowserClient();
+    if (supabase) {
+      await supabase.auth.signOut().catch(() => {});
+    }
+    await clearAuthCookies();
+    setMenuOpen(false);
+    router.replace('/login');
+    router.refresh();
+  };
+
+  const initials = userEmail ? userEmail.slice(0, 2).toUpperCase() : 'CP';
   const isRouteActive = (item) => {
     if (!item.implemented || !item.href) return false;
     if (item.href === '/app/dashboard') return pathname === '/app/dashboard';
@@ -115,17 +154,42 @@ export default function DashboardSidebar({
       </nav>
 
       <div className={styles.sidebarFooter}>
-        <Link
-          href="/"
-          className={styles.sandboxLink}
-          onClick={onCloseMobile}
-          title={collapsed ? 'Instagram Sandbox' : undefined}
-        >
-          <span className={styles.navIcon}>
-            <AppIcon name="externalLink" />
-          </span>
-          <span className={styles.sandboxLabel}>Instagram Sandbox</span>
-        </Link>
+        <div className={styles.profileMenuWrap} ref={menuRef}>
+          {menuOpen && (
+            <div className={styles.profileMenu} role="menu">
+              {userEmail && (
+                <div className={styles.profileEmail} title={userEmail}>
+                  {userEmail}
+                </div>
+              )}
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.signOutMenuItem}
+                onClick={handleSignOut}
+                disabled={signingOut}
+              >
+                {signingOut ? 'Signing out...' : 'Sign out'}
+              </button>
+            </div>
+          )}
+
+          <button
+            type="button"
+            className={styles.profileTrigger}
+            title={userEmail || 'Workspace Profile'}
+            aria-label="User profile menu"
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className={styles.avatarBadge}>{initials}</span>
+            <span className={styles.profileInfo}>
+              <span className={styles.profileTitle}>{userEmail || 'Workspace Profile'}</span>
+              <span className={styles.profileHint}>Account</span>
+            </span>
+          </button>
+        </div>
       </div>
     </aside>
   );

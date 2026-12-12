@@ -4,22 +4,6 @@
   gap: $space-md;
 }
 
-.stepBox {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-  padding: $space-md;
-  border-radius: $radius-control;
-  background-color: $surface-muted;
-  border: 1px solid $border;
-}
-
-.stepTitle {
-  font-size: $text-xs;
-  font-weight: 700;
-  color: $primary-navy;
-}
-
 .twoCol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -68,12 +52,60 @@
 
 .textarea {
   resize: vertical;
-  min-height: 72px;
-  line-height: 1.5;
+  min-height: 68px;
+  line-height: 1.45;
 }
 
 .helperText {
   font-size: 11px;
   color: $text-muted;
   line-height: 1.45;
+}
+
+.extrasCard {
+  padding: 12px $space-md;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  input {
+    width: 15px;
+    height: 15px;
+    accent-color: $primary;
+    flex-shrink: 0;
+  }
+}
+
+.checkLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.poolBadge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  color: $primary;
+  border: 1px solid $primary-border;
+}
+
+.nestedField {
+  padding-left: 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }

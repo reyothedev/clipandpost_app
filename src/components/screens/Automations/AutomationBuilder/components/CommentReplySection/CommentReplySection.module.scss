@@ -1,0 +1,189 @@
+.sectionCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  box-shadow: $shadow-sm;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iconBox {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-lg;
+  background-color: $primary-light;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.sectionTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.countBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  background-color: $surface-hover;
+  color: $primary-navy;
+  border: 1px solid $border;
+}
+
+.sectionSubtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}
+
+.replyList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.replyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indexTag {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-md;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  color: $text-secondary;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $surface;
+  color: $foreground;
+  font-size: $text-sm;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px $primary-light;
+  }
+}
+
+.removeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color $transition-fast, border-color $transition-fast, background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    color: $status-error;
+    border-color: $status-error-border;
+    background-color: $status-error-bg;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.addBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $primary-border;
+  background-color: $primary-light;
+  color: $primary;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: $border;
+    background-color: $surface-muted;
+    color: $text-muted;
+  }
+}
+
+.ruleHint {
+  font-size: 11px;
+  color: $text-muted;
+}

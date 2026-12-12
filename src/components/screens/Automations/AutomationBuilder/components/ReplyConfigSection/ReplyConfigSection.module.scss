@@ -70,14 +70,14 @@
   }
 }
 
-.buttonSection {
-  display: flex;
-  flex-direction: column;
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $space-md;
-  padding: $space-md;
-  border-radius: $radius-control;
-  background-color: $surface-muted;
-  border: 1px solid $border;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .checkboxRow {

@@ -1,11 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import styles from './Automations.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
-import AutomationStats from './components/AutomationStats/AutomationStats';
-import AutomationTemplates from './components/AutomationTemplates/AutomationTemplates';
 import AutomationList from './components/AutomationList/AutomationList';
 import {
   listAutomations,
@@ -14,6 +12,7 @@ import {
 } from '@/services/automations/automationsService';
 
 export default function Automations({ initialSuccess = null }) {
+  const router = useRouter();
   const [automations, setAutomations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
@@ -21,16 +20,22 @@ export default function Automations({ initialSuccess = null }) {
   const [successMessage, setSuccessMessage] = useState(initialSuccess);
 
   const loadAutomations = useCallback(async () => {
+    let redirecting = false;
     try {
       const items = await listAutomations();
+      if (items.length === 0) {
+        redirecting = true;
+        router.replace('/app/automations/new');
+        return;
+      }
       setAutomations(items);
       setError(null);
     } catch (err) {
       setError(err.message || 'Unable to load DM automations.');
     } finally {
-      setLoading(false);
+      if (!redirecting) setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -41,24 +46,30 @@ export default function Automations({ initialSuccess = null }) {
     }
 
     let active = true;
+    let redirecting = false;
     async function init() {
       try {
         const items = await listAutomations();
         if (!active) return;
+        if (items.length === 0) {
+          redirecting = true;
+          router.replace('/app/automations/new');
+          return;
+        }
         setAutomations(items);
         setError(null);
       } catch (err) {
         if (!active) return;
         setError(err.message || 'Unable to load DM automations.');
       } finally {
-        if (active) setLoading(false);
+        if (active && !redirecting) setLoading(false);
       }
     }
     init();
     return () => {
       active = false;
     };
-  }, []);
+  }, [router]);
 
   const handleToggleStatus = async (item) => {
     const nextStatus = item.status === 'active' ? 'paused' : 'active';
@@ -84,7 +95,12 @@ export default function Automations({ initialSuccess = null }) {
     setError(null);
     try {
       await deleteAutomation(item.id);
-      setAutomations((prev) => prev.filter((a) => a.id !== item.id));
+      const nextItems = automations.filter((a) => a.id !== item.id);
+      if (nextItems.length === 0) {
+        router.replace('/app/automations/new');
+        return;
+      }
+      setAutomations(nextItems);
       setSuccessMessage(`Deleted "${item.name}".`);
     } catch (err) {
       setError(err.message || 'Failed to delete automation.');
@@ -93,27 +109,8 @@ export default function Automations({ initialSuccess = null }) {
     }
   };
 
-  const totalAutomations = automations.length;
-  const activeAutomations = automations.filter((a) => a.status === 'active').length;
-  const conversations = automations.reduce((sum, a) => sum + (a.conversationsCount || 0), 0);
-  const automatedReplies = automations.reduce((sum, a) => sum + (a.repliesCount || 0), 0);
-
   return (
     <div className={styles.pageContainer}>
-      <div className={styles.pageIntro}>
-        <div className={styles.introCopy}>
-          <h2 className={styles.pageTitle}>DM Automations</h2>
-          <p className={styles.pageDescription}>
-            Automate Instagram DM replies using keyword triggers, post comments, and Story replies.
-          </p>
-        </div>
-
-        <Link href="/app/automations/new" className={styles.createBtn}>
-          <AppIcon name="plus" strokeWidth={2.25} />
-          <span>Create Automation</span>
-        </Link>
-      </div>
-
       {error && (
         <div className={`${styles.alertBox} ${styles.alertError}`} role="alert">
           <div className={styles.alertContent}>
@@ -159,15 +156,6 @@ export default function Automations({ initialSuccess = null }) {
           </button>
         </div>
       )}
-
-      <AutomationStats
-        totalAutomations={totalAutomations}
-        activeAutomations={activeAutomations}
-        conversations={conversations}
-        automatedReplies={automatedReplies}
-      />
-
-      <AutomationTemplates />
 
       <AutomationList
         automations={automations}

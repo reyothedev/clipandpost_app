@@ -1,0 +1,154 @@
+.sidebarCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 520px;
+  max-height: calc(100vh - 200px);
+}
+
+.searchWrap {
+  padding: $space-md;
+  border-bottom: 1px solid $border;
+}
+
+.searchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  font-size: $text-xs;
+  color: $foreground;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    background-color: $surface;
+  }
+}
+
+.listScroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.stateMsg {
+  padding: $space-lg;
+  text-align: center;
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.threadItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px $space-md;
+  text-align: left;
+  border-bottom: 1px solid $border;
+  background-color: $surface;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.threadSelected {
+  background-color: $primary-light;
+
+  &:hover {
+    background-color: $primary-light;
+  }
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-full;
+  background-color: $primary-navy;
+  color: $surface;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.threadBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.handle {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $primary-navy;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dateText {
+  font-size: 11px;
+  color: $text-muted;
+  flex-shrink: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: $radius-full;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+}
+
+.tone_blue {
+  background-color: $primary-light;
+  color: $primary;
+}
+
+.tone_muted {
+  background-color: $surface-hover;
+  color: $text-secondary;
+}
+
+.emailFlag {
+  font-size: 10px;
+  font-weight: 600;
+  color: $primary;
+}

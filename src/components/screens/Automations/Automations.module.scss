@@ -13,64 +13,6 @@
   }
 }
 
-.pageIntro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $space-md;
-  flex-wrap: wrap;
-}
-
-.introCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.pageTitle {
-  font-size: $text-xl;
-  font-weight: 700;
-  color: $primary-navy;
-  letter-spacing: -0.02em;
-}
-
-.pageDescription {
-  font-size: $text-sm;
-  color: $text-muted;
-}
-
-.createBtn {
-  height: 40px;
-  padding: 0 $space-md;
-  border-radius: $radius-control;
-  background-color: $primary;
-  border: 1px solid $primary;
-  color: $surface;
-  font-size: $text-xs;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: $shadow-sm;
-  white-space: nowrap;
-  transition: background-color $transition-fast;
-
-  svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  &:hover {
-    background-color: $primary-hover;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary;
-    outline-offset: 2px;
-  }
-}
-
 .alertBox {
   display: flex;
   align-items: center;

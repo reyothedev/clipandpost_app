@@ -1,0 +1,84 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: $shadow-sm;
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.statLabel {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.statIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-lg;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.tone_blue {
+  background-color: $primary-light;
+  color: $primary;
+}
+
+.tone_success {
+  background-color: $status-success-bg;
+  color: $status-success;
+}
+
+.tone_warning {
+  background-color: $status-warning-bg;
+  color: $status-warning;
+}
+
+.tone_navy {
+  background-color: $surface-hover;
+  color: $primary-navy;
+}
+
+.statValue {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+}
+
+.statSubtext {
+  font-size: 11px;
+  color: $text-muted;
+}

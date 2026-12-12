@@ -29,18 +29,23 @@ export default function MessagePreview({
   triggerConfig = {},
   followGate = {},
   replyMessage = '',
-  hasButton = false,
   buttonLabel = '',
   buttonUrl = '',
 }) {
+  const isCommentTrigger = triggerType === 'comment_post';
+  const firstCommentReply = Array.isArray(triggerConfig?.commentReplies)
+    ? triggerConfig.commentReplies.map((r) => String(r || '').trim()).find(Boolean)
+    : '';
   const handle = accountUsername ? `@${accountUsername}` : '@instagram_account';
   const incomingText = getIncomingPreviewText(triggerType, triggerConfig);
   const gateEnabled = Boolean(followGate?.enabled);
 
   const initialIntro =
-    String(followGate?.initialMessage || '').trim() || "Here's the link you requested!";
+    replyMessage.trim() ||
+    String(followGate?.initialMessage || '').trim() ||
+    'Thanks for showing interest! Your link is just one tap away. 👇';
   const initialBtnLabel =
-    String(followGate?.initialButtonLabel || '').trim() || 'Unlock Link';
+    buttonLabel.trim() || String(followGate?.initialButtonLabel || '').trim() || 'Get Link';
   const visitProfileLabel =
     String(followGate?.visitProfileLabel || '').trim() || 'Visit Profile';
   const imFollowingLabel =
@@ -55,13 +60,21 @@ export default function MessagePreview({
     'Thanks for following! Here is your gated content:';
 
   const gatedContent = String(followGate?.gatedContent || '').trim();
-  const gatedBtnLabel = String(followGate?.gatedButtonLabel || '').trim();
-  const gatedBtnUrl = String(followGate?.gatedButtonUrl || '').trim();
-  const showGatedBtn = Boolean(gatedBtnLabel || gatedBtnUrl);
+  const gatedBtnLabel = buttonLabel.trim() || String(followGate?.gatedButtonLabel || '').trim() || 'Get Link';
+  const gatedBtnUrl = buttonUrl.trim() || String(followGate?.gatedButtonUrl || '').trim();
+  const showGatedBtn = Boolean(gatedBtnUrl);
+  const captureEmail = Boolean(followGate?.captureEmail);
+  const emailPrompt =
+    String(followGate?.emailPromptMessage || '').trim() ||
+    'Almost there! Reply with your best email address so I can send your exclusive access & link.';
+  const sampleCoupon = String(followGate?.couponCodesText || '')
+    .split(/[\n,]+/)
+    .map((s) => s.trim())
+    .find(Boolean);
 
   const normalReply =
-    replyMessage.trim() || 'Your automated DM message preview will appear here...';
-  const showNormalCta = hasButton && (buttonLabel.trim() || buttonUrl.trim());
+    replyMessage.trim() || 'Thanks for showing interest! Your link is just one tap away. 👇';
+  const showNormalCta = Boolean(buttonUrl.trim());
 
   return (
     <aside className={styles.previewCard} aria-label="Live Message Preview">
@@ -89,6 +102,13 @@ export default function MessagePreview({
             <span className={styles.bubbleLabel}>Follower trigger</span>
             <div className={styles.incomingBubble}>{incomingText}</div>
           </div>
+
+          {isCommentTrigger && firstCommentReply && (
+            <div className={styles.outgoingWrap}>
+              <span className={styles.bubbleLabel}>Public comment reply (rotated)</span>
+              <div className={styles.incomingBubble}>{firstCommentReply}</div>
+            </div>
+          )}
 
           {gateEnabled ? (
             <>
@@ -120,15 +140,29 @@ export default function MessagePreview({
                 </div>
               </div>
 
+              {captureEmail && (
+                <div className={styles.outgoingWrap}>
+                  <span className={styles.bubbleLabel}>After follow verified · Email capture</span>
+                  <div className={styles.outgoingCard}>
+                    <p className={styles.outgoingText}>{emailPrompt}</p>
+                  </div>
+                </div>
+              )}
+
               <div className={styles.outgoingWrap}>
-                <span className={styles.bubbleLabel}>After following verified · Success</span>
+                <span className={styles.bubbleLabel}>
+                  {captureEmail ? 'After email reply · Delivery' : 'After following verified · Success'}
+                </span>
                 <div className={styles.outgoingCard}>
                   <p className={styles.outgoingText}>{postFollowReply}</p>
                   {gatedContent && <p className={styles.gatedNote}>{gatedContent}</p>}
+                  {sampleCoupon && (
+                    <p className={styles.gatedNote}>Your personal code: {sampleCoupon}</p>
+                  )}
                   {showGatedBtn && (
                     <div className={styles.ctaPreviewBtn}>
                       <AppIcon name="link" />
-                      <span>{gatedBtnLabel || 'Open Link'}</span>
+                      <span>{gatedBtnLabel}</span>
                     </div>
                   )}
                 </div>
@@ -142,7 +176,7 @@ export default function MessagePreview({
                 {showNormalCta && (
                   <div className={styles.ctaPreviewBtn}>
                     <AppIcon name="link" />
-                    <span>{buttonLabel.trim() || 'Open Link'}</span>
+                    <span>{buttonLabel.trim() || 'Get Link'}</span>
                   </div>
                 )}
               </div>

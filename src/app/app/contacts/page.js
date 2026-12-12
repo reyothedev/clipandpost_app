@@ -1,10 +1,10 @@
-import EngagementPlaceholder from '@/components/screens/Engagement/EngagementPlaceholder';
+import ContactsScreen from '@/components/screens/Engagement/Contacts/ContactsScreen';
 
 export const metadata = {
   title: 'Contacts — ClipAndPost',
-  description: 'Engaged Instagram audience contacts.',
+  description: 'Creator Mini-CRM for engaged Instagram followers, leads, and tags.',
 };
 
 export default function AppContactsPage() {
-  return <EngagementPlaceholder mode="contacts" />;
+  return <ContactsScreen />;
 }

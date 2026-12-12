@@ -3,14 +3,17 @@
 import React from 'react';
 import styles from './FollowGateSection.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
-import FollowGateIntroPanel from './components/FollowGateIntroPanel/FollowGateIntroPanel';
-import FollowGateDeliveryPanel from './components/FollowGateDeliveryPanel/FollowGateDeliveryPanel';
+import FollowGateEssentials from './components/FollowGateEssentials/FollowGateEssentials';
+import FollowGateLeadOptions from './components/FollowGateLeadOptions/FollowGateLeadOptions';
+import FollowGateAdvanced from './components/FollowGateAdvanced/FollowGateAdvanced';
 
 export default function FollowGateSection({
   accountUsername = '',
   followGate,
   onChange,
   capability = null,
+  couponSummary = null,
+  stepNumber = 3,
 }) {
   const isEnabled = Boolean(followGate?.enabled);
   const isUnsupported = Boolean(capability && !capability.supported);
@@ -29,7 +32,7 @@ export default function FollowGateSection({
             <span className={styles.iconBox}>
               <AppIcon name="userCheck" />
             </span>
-            <h2 className={styles.sectionTitle}>3. Follow to Continue</h2>
+            <h2 className={styles.sectionTitle}>{stepNumber}. Follow to Continue</h2>
             {isUnsupported && (
               <span className={styles.unavailableBadge}>Unavailable</span>
             )}
@@ -65,12 +68,17 @@ export default function FollowGateSection({
 
       {isEnabled && (
         <div className={styles.fieldsWrap}>
-          <FollowGateIntroPanel
+          <FollowGateEssentials
             followGate={followGate}
             handleDisplay={handleDisplay}
             onUpdateField={updateField}
           />
-          <FollowGateDeliveryPanel
+          <FollowGateLeadOptions
+            followGate={followGate}
+            couponSummary={couponSummary}
+            onUpdateField={updateField}
+          />
+          <FollowGateAdvanced
             followGate={followGate}
             onUpdateField={updateField}
           />

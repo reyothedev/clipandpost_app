@@ -6,13 +6,15 @@ import styles from './AutomationBuilder.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
 import TriggerSelector from './components/TriggerSelector/TriggerSelector';
 import AutomationConfigSection from './components/AutomationConfigSection/AutomationConfigSection';
+import CommentReplySection from './components/CommentReplySection/CommentReplySection';
 import FollowGateSection from './components/FollowGateSection/FollowGateSection';
 import ReplyConfigSection from './components/ReplyConfigSection/ReplyConfigSection';
 import MessagePreview from './components/MessagePreview/MessagePreview';
 import { useAutomationBuilder } from './useAutomationBuilder';
 
-export default function AutomationBuilder({ editId = null, initialTrigger = 'keyword_dm' }) {
+export default function AutomationBuilder({ editId = null, initialTrigger = 'comment_post' }) {
   const b = useAutomationBuilder({ editId, initialTrigger });
+  const isCommentTrigger = b.triggerType === 'comment_post';
   const followGateBlocked =
     Boolean(b.followGate?.enabled) &&
     Boolean(b.followGateCapability && !b.followGateCapability.supported);
@@ -28,17 +30,6 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'key
           <h1 className={styles.pageTitle}>
             {b.isEditing ? 'Edit Automation' : 'Create Automation'}
           </h1>
-        </div>
-
-        <div className={styles.topActions}>
-          <button
-            type="button"
-            className={styles.draftBtn}
-            onClick={() => b.handleSave('draft')}
-            disabled={b.loading || Boolean(b.savingMode)}
-          >
-            {b.savingMode === 'draft' ? 'Saving...' : 'Save as Draft'}
-          </button>
         </div>
       </div>
 
@@ -69,39 +60,42 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'key
               onTriggerConfigChange={b.setTriggerConfig}
               mediaList={b.mediaList}
             />
+            {isCommentTrigger && (
+              <CommentReplySection
+                replies={b.triggerConfig.commentReplies}
+                onChange={(nextReplies) =>
+                  b.setTriggerConfig((prev) => ({ ...prev, commentReplies: nextReplies }))
+                }
+                stepNumber={3}
+              />
+            )}
+            <ReplyConfigSection
+              replyMessage={b.replyMessage}
+              onReplyMessageChange={b.setReplyMessage}
+              buttonLabel={b.buttonLabel}
+              onButtonLabelChange={b.setButtonLabel}
+              buttonUrl={b.buttonUrl}
+              onButtonUrlChange={b.setButtonUrl}
+              followGateEnabled={b.followGate?.enabled}
+              stepNumber={isCommentTrigger ? 4 : 3}
+            />
             <FollowGateSection
               accountUsername={b.selectedAccount?.username || ''}
               followGate={b.followGate}
               onChange={b.setFollowGate}
               capability={b.followGateCapability}
+              couponSummary={b.couponSummary}
+              stepNumber={isCommentTrigger ? 5 : 4}
             />
-            {!b.followGate?.enabled && (
-              <ReplyConfigSection
-                replyMessage={b.replyMessage}
-                onReplyMessageChange={b.setReplyMessage}
-                hasButton={b.hasButton}
-                onToggleButton={b.setHasButton}
-                buttonLabel={b.buttonLabel}
-                onButtonLabelChange={b.setButtonLabel}
-                buttonUrl={b.buttonUrl}
-                onButtonUrlChange={b.setButtonUrl}
-                followGateEnabled={b.followGate?.enabled}
-              />
-            )}
-          </div>
-
-          <div className={styles.previewColumn}>
-            <MessagePreview
-              accountUsername={b.selectedAccount?.username || ''}
-              triggerType={b.triggerType}
-              triggerConfig={b.triggerConfig}
-              followGate={b.followGate}
-              replyMessage={b.replyMessage}
-              hasButton={b.hasButton}
-              buttonLabel={b.buttonLabel}
-              buttonUrl={b.buttonUrl}
-            />
-            <div className={styles.previewFooterActions}>
+            <div className={styles.configActions}>
+              <button
+                type="button"
+                className={styles.draftBtn}
+                onClick={() => b.handleSave('draft')}
+                disabled={b.loading || Boolean(b.savingMode)}
+              >
+                {b.savingMode === 'draft' ? 'Saving...' : 'Save as Draft'}
+              </button>
               <button
                 type="button"
                 className={styles.activateBtn}
@@ -117,6 +111,18 @@ export default function AutomationBuilder({ editId = null, initialTrigger = 'key
                 <span>{b.savingMode === 'active' ? 'Activating...' : 'Activate Automation'}</span>
               </button>
             </div>
+          </div>
+
+          <div className={styles.previewColumn}>
+            <MessagePreview
+              accountUsername={b.selectedAccount?.username || ''}
+              triggerType={b.triggerType}
+              triggerConfig={b.triggerConfig}
+              followGate={b.followGate}
+              replyMessage={b.replyMessage}
+              buttonLabel={b.buttonLabel}
+              buttonUrl={b.buttonUrl}
+            />
           </div>
         </div>
       )}

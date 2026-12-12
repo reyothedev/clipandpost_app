@@ -14,6 +14,7 @@ import {
   DEFAULT_TRIGGER_CONFIG,
   DEFAULT_FOLLOW_GATE,
   DEFAULT_REPLY_MESSAGE,
+  DEFAULT_BUTTON_LABEL,
   buildDefaultFollowGate,
   buildTriggerConfigPayload,
   hydrateTriggerConfigState,
@@ -21,7 +22,7 @@ import {
   validateAutomationForm,
 } from './automationBuilderUtils';
 
-export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_dm' }) {
+export function useAutomationBuilder({ editId = null, initialTrigger = 'comment_post' }) {
   const router = useRouter();
   const isEditing = Boolean(editId);
 
@@ -31,6 +32,7 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
   const [accounts, setAccounts] = useState([]);
   const [mediaList, setMediaList] = useState([]);
   const [followGateCapability, setFollowGateCapability] = useState(null);
+  const [couponSummary, setCouponSummary] = useState(null);
 
   const [name, setName] = useState('');
   const [selectedAccountId, setSelectedAccountId] = useState('');
@@ -38,8 +40,7 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
   const [triggerConfig, setTriggerConfig] = useState(DEFAULT_TRIGGER_CONFIG);
   const [followGate, setFollowGate] = useState(DEFAULT_FOLLOW_GATE);
   const [replyMessage, setReplyMessage] = useState(DEFAULT_REPLY_MESSAGE);
-  const [hasButton, setHasButton] = useState(false);
-  const [buttonLabel, setButtonLabel] = useState('');
+  const [buttonLabel, setButtonLabel] = useState(DEFAULT_BUTTON_LABEL);
   const [buttonUrl, setButtonUrl] = useState('');
 
   useEffect(() => {
@@ -69,9 +70,9 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
           setTriggerType(existing.triggerType || 'keyword_dm');
           setTriggerConfig(hydrateTriggerConfigState(existing.triggerConfig));
           setFollowGate(hydrateFollowGateState(existing, accountHandle));
+          setCouponSummary(existing.couponSummary || null);
           setReplyMessage(existing.replyMessage || DEFAULT_REPLY_MESSAGE);
-          setHasButton(Boolean(existing.buttonLabel || existing.buttonUrl));
-          setButtonLabel(existing.buttonLabel || '');
+          setButtonLabel(existing.buttonLabel || DEFAULT_BUTTON_LABEL);
           setButtonUrl(existing.buttonUrl || '');
           setSelectedAccountId(
             existing.instagramAccountId ||
@@ -108,7 +109,6 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
       triggerConfig,
       followGate,
       replyMessage,
-      hasButton,
       buttonLabel,
       buttonUrl,
       targetStatus,
@@ -131,8 +131,8 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
         triggerConfig: mergedConfig,
         followGate: mergedConfig.followGate,
         replyMessage: replyMessage.trim(),
-        buttonLabel: hasButton ? buttonLabel.trim() : '',
-        buttonUrl: hasButton ? buttonUrl.trim() : '',
+        buttonLabel: buttonLabel.trim(),
+        buttonUrl: buttonUrl.trim(),
         status: targetStatus,
       };
 
@@ -158,6 +158,7 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
     accounts,
     mediaList,
     followGateCapability,
+    couponSummary,
     selectedAccount,
     name,
     setName,
@@ -171,8 +172,6 @@ export function useAutomationBuilder({ editId = null, initialTrigger = 'keyword_
     setFollowGate,
     replyMessage,
     setReplyMessage,
-    hasButton,
-    setHasButton,
     buttonLabel,
     setButtonLabel,
     buttonUrl,
