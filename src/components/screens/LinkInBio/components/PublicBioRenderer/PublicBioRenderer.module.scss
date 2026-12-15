@@ -1,0 +1,272 @@
+.bioPage {
+  min-height: 100%;
+  width: 100%;
+  padding: $space-2xl $space-md $space-xl;
+  display: flex;
+  justify-content: center;
+  --bio-text: #{$primary-navy};
+  --bio-muted: #{$text-secondary};
+  --bio-btn-bg: #{$primary};
+  --bio-btn-fg: #{$surface};
+  --bio-btn-border: #{$primary};
+  --bio-radius: #{$radius-control};
+}
+
+.previewCompact {
+  padding: $space-lg $space-md;
+}
+
+.innerColumn {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+/* Backgrounds */
+.bg_white { background-color: $surface; }
+.bg_slate { background-color: $background; }
+.bg_soft-blue { background-color: $primary-light; }
+.bg_cool-gray { background-color: $surface-hover; }
+.bg_navy { background-color: $primary-navy; }
+.bg_charcoal { background-color: $navy-base; }
+
+/* Text colors */
+.text_navy { --bio-text: #{$primary-navy}; --bio-muted: #{$text-secondary}; }
+.text_charcoal { --bio-text: #{$navy-base}; --bio-muted: #{$text-secondary}; }
+.text_muted { --bio-text: #{$text-secondary}; --bio-muted: #{$text-muted}; }
+.text_white { --bio-text: #{$surface}; --bio-muted: rgba(255, 255, 255, 0.78); }
+
+/* Button colors */
+.btnColor_blue { --bio-btn-bg: #{$primary}; --bio-btn-fg: #{$surface}; --bio-btn-border: #{$primary}; }
+.btnColor_navy { --bio-btn-bg: #{$primary-navy}; --bio-btn-fg: #{$surface}; --bio-btn-border: #{$primary-navy}; }
+.btnColor_charcoal { --bio-btn-bg: #{$navy-base}; --bio-btn-fg: #{$surface}; --bio-btn-border: #{$navy-base}; }
+.btnColor_green { --bio-btn-bg: #{$status-success}; --bio-btn-fg: #{$surface}; --bio-btn-border: #{$status-success}; }
+.btnColor_white { --bio-btn-bg: #{$surface}; --bio-btn-fg: #{$primary-navy}; --bio-btn-border: #{$surface}; }
+
+/* Button shapes */
+.shape_square { --bio-radius: #{$radius-sm}; }
+.shape_rounded { --bio-radius: #{$radius-control}; }
+.shape_pill { --bio-radius: #{$radius-full}; }
+
+/* Font options */
+.font_inter { font-family: var(--font-inter), 'Inter', sans-serif; }
+.font_poppins { font-family: inherit; }
+.font_serif { font-family: Georgia, 'Times New Roman', serif; }
+.font_mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
+
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.avatarImg {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border: 2px solid $border;
+}
+
+.avatarFallback {
+  width: 88px;
+  height: 88px;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-2xl;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar_circle { border-radius: $radius-full; }
+.avatar_rounded { border-radius: $radius-card; }
+.avatar_square { border-radius: $radius-sm; }
+
+.nameRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.displayName {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: var(--bio-text);
+  line-height: 1.25;
+}
+
+.verifiedBadge {
+  width: 18px;
+  height: 18px;
+  border-radius: $radius-full;
+  background-color: $primary;
+  color: $surface;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.username {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: var(--bio-muted);
+}
+
+.bioText {
+  font-size: $text-sm;
+  color: var(--bio-muted);
+  line-height: 1.55;
+  max-width: 420px;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.socialChip {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--bio-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform $transition-fast, opacity $transition-fast;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    opacity: 0.85;
+  }
+}
+
+.linksStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emptyNotice {
+  padding: $space-lg;
+  border-radius: $radius-control;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  text-align: center;
+  font-size: $text-xs;
+  color: var(--bio-muted);
+}
+
+.linkCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: var(--bio-radius);
+  font-size: $text-sm;
+  font-weight: 600;
+  transition: transform $transition-fast, opacity $transition-fast;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    transform: translateY(-1px);
+    opacity: 0.94;
+  }
+}
+
+.btnStyle_filled .linkCard {
+  background-color: var(--bio-btn-bg);
+  color: var(--bio-btn-fg);
+  border: 1px solid var(--bio-btn-border);
+}
+
+.btnStyle_outline .linkCard {
+  background-color: transparent;
+  color: var(--bio-text);
+  border: 1.5px solid var(--bio-btn-border);
+  box-shadow: none;
+}
+
+.btnStyle_soft .linkCard {
+  background-color: $surface;
+  color: $primary-navy;
+  border: 1px solid $border;
+}
+
+.linkThumb {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.linkIconWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.linkTitle {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linkChevron {
+  width: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.75;
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.brandFooter {
+  margin-top: auto;
+  padding-top: $space-lg;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bio-muted);
+}

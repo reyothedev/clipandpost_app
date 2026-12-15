@@ -1,0 +1,142 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.presetsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-sm;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.presetBtn,
+.choiceBtn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $background;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.presetBtn {
+  justify-content: flex-start;
+}
+
+.activeBtn {
+  border-color: $primary;
+  background-color: $primary-light;
+  color: $primary;
+}
+
+.presetDot {
+  width: 14px;
+  height: 14px;
+  border-radius: $radius-full;
+  border: 1px solid $border-strong;
+}
+
+.dot_slate { background-color: $background; }
+.dot_navy { background-color: $primary-navy; }
+.dot_soft-blue { background-color: $primary-light; }
+.dot_white { background-color: $surface; }
+
+.optionRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.swatchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-full;
+  border: 2px solid $border-strong;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.swatchActive {
+  border-color: $primary;
+  box-shadow: 0 0 0 2px $surface, 0 0 0 4px $primary;
+}
+
+.swBg_white,
+.swTxt_white,
+.swBtn_white { background-color: $surface; }
+.swBg_slate { background-color: $background; }
+.swBg_soft-blue { background-color: $primary-light; }
+.swBg_cool-gray { background-color: $surface-hover; }
+.swBg_navy,
+.swTxt_navy,
+.swBtn_navy { background-color: $primary-navy; }
+.swBg_charcoal,
+.swTxt_charcoal,
+.swBtn_charcoal { background-color: $navy-base; }
+.swTxt_muted { background-color: $text-secondary; }
+.swBtn_blue { background-color: $primary; }
+.swBtn_green { background-color: $status-success; }
+
+.select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: $text-xs;
+  color: $primary-navy;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+}

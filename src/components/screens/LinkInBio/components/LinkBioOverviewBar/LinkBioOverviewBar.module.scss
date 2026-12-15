@@ -1,0 +1,213 @@
+.overviewCard {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-md $space-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: $radius-full;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background-color: currentColor;
+}
+
+.statusPublished {
+  background-color: $status-success-bg;
+  border: 1px solid $status-success-border;
+  color: $status-success;
+}
+
+.statusDraft {
+  background-color: $surface-hover;
+  border: 1px solid $border;
+  color: $text-secondary;
+}
+
+.statusUnpublished {
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  color: $status-warning;
+}
+
+.unsavedPill {
+  font-size: 11px;
+  font-weight: 600;
+  color: $status-warning;
+  background-color: $status-warning-bg;
+  border: 1px solid $status-warning-border;
+  padding: 2px 8px;
+  border-radius: $radius-full;
+}
+
+.statsText {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $primary;
+  }
+}
+
+.urlRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: $text-xs;
+  color: $text-secondary;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+}
+
+.urlText {
+  font-weight: 600;
+  color: $primary-navy;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.urlBtn,
+.urlBtnMobilePreview {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: $radius-sm;
+  border: 1px solid $border;
+  background-color: $background;
+  color: $primary-navy;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    color: $primary;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+}
+
+.urlBtnMobilePreview {
+  @include respond-above(lg) {
+    display: none;
+  }
+}
+
+.actionsCol {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.secondaryBtn,
+.ghostDangerBtn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  transition: background-color $transition-fast;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.secondaryBtn {
+  color: $primary-navy;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+}
+
+.ghostDangerBtn {
+  color: $status-error;
+
+  &:hover:not(:disabled) {
+    background-color: $status-error-bg;
+    border-color: $status-error-border;
+  }
+}
+
+.primaryBtn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

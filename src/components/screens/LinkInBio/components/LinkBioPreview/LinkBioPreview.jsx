@@ -1,84 +1,37 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import styles from './LinkBioPreview.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
+import PublicBioRenderer from '../PublicBioRenderer/PublicBioRenderer';
 
-export default function LinkBioPreview({
-  username = '',
-  profilePictureUrl = '',
-  displayName = '',
-  bio = '',
-  theme = 'classic',
-  links = [],
-  status = 'draft',
-}) {
-  const visibleLinks = links.filter((item) => item.enabled !== false && item.title?.trim());
-  const avatarText = (username || displayName || 'CP').slice(0, 2).toUpperCase();
-
-  const themeClassMap = {
-    classic: styles.themeClassic,
-    'soft-blue': styles.themeSoftBlue,
-    navy: styles.themeNavy,
-  };
+export default function LinkBioPreview({ draft }) {
+  if (!draft) return null;
 
   return (
-    <aside className={styles.previewPanel} aria-label="Link in Bio live preview">
+    <aside className={styles.previewPanel} aria-label="Live mobile preview">
       <div className={styles.previewHeader}>
-        <h3 className={styles.previewTitle}>Live Preview</h3>
-        <span
-          className={`${styles.statusPill} ${
-            status === 'published' ? styles.statusPublished : styles.statusDraft
-          }`}
-        >
-          {status === 'published' ? 'Published' : 'Draft'}
-        </span>
+        <div className={styles.titleRow}>
+          <AppIcon name="smartphone" />
+          <h3 className={styles.previewTitle}>Live Preview</h3>
+        </div>
+        <span className={styles.slugPreview}>/{draft.slug || 'your-slug'}</span>
       </div>
 
       <div className={styles.phoneFrame}>
         <div className={styles.phoneNotch} aria-hidden="true" />
-        <div className={`${styles.phoneScreen} ${themeClassMap[theme] || styles.themeClassic}`}>
-          <div className={styles.profileBlock}>
-            {profilePictureUrl ? (
-              <Image
-                src={profilePictureUrl}
-                alt={username ? `@${username}` : 'Creator profile'}
-                width={64}
-                height={64}
-                unoptimized
-                className={styles.avatarImage}
-              />
-            ) : (
-              <div className={styles.avatarFallback}>{avatarText}</div>
-            )}
-            <div className={styles.name}>{displayName || 'Creator Page'}</div>
-            {username && <div className={styles.handle}>@{username}</div>}
-            {bio && <p className={styles.bio}>{bio}</p>}
-          </div>
-
-          <div className={styles.linksStack}>
-            {visibleLinks.length === 0 ? (
-              <div className={styles.emptyLinks}>
-                Add and enable links on the left to preview your page.
-              </div>
-            ) : (
-              visibleLinks.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.url || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.linkButton}
-                >
-                  <span className={styles.linkButtonText}>{item.title}</span>
-                  <AppIcon name="chevronRight" />
-                </a>
-              ))
-            )}
-          </div>
-
-          <div className={styles.brandFoot}>ClipAndPost</div>
+        <div className={styles.phoneViewport}>
+          <PublicBioRenderer
+            displayName={draft.displayName}
+            username={draft.username}
+            bio={draft.bio}
+            verifiedBadge={draft.verifiedBadge}
+            profileImageUrl={draft.profileImageUrl}
+            theme={draft.theme}
+            links={draft.links}
+            socialLinks={draft.socialLinks}
+            isPreview
+          />
         </div>
       </div>
     </aside>

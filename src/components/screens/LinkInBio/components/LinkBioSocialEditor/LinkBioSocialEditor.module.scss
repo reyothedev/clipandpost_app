@@ -1,0 +1,113 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.subtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.addBtn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.emptyBox {
+  padding: $space-lg;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-control;
+  background-color: $background;
+  text-align: center;
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 36px;
+  gap: $space-sm;
+  align-items: center;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.select,
+.input {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: $text-xs;
+  color: $primary-navy;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+}
+
+.deleteBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  color: $text-secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background-color: $status-error-bg;
+    border-color: $status-error;
+    color: $status-error;
+  }
+}

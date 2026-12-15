@@ -1,0 +1,228 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.avatarRow {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  flex-wrap: wrap;
+}
+
+.avatarImg {
+  width: 68px;
+  height: 68px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  border: 1px solid $border;
+  flex-shrink: 0;
+}
+
+.avatarFallback {
+  width: 68px;
+  height: 68px;
+  border-radius: $radius-full;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-xl;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarControls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avatarBtns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.uploadBtn,
+.secondaryBtn,
+.removeBtn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: $radius-control;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.uploadBtn {
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+
+  &:hover:not(:disabled) {
+    background-color: $surface-hover;
+  }
+}
+
+.secondaryBtn {
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $primary-navy;
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+}
+
+.removeBtn {
+  background-color: $surface;
+  border: 1px solid $border;
+  color: $status-error;
+
+  &:hover {
+    background-color: $status-error-bg;
+  }
+}
+
+.helperText {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.count {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: $radius-control;
+  border: 1px solid $border;
+  background-color: $surface;
+  font-size: $text-sm;
+  color: $primary-navy;
+  font-family: inherit;
+  transition: border-color $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.slugWrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  overflow: hidden;
+  background-color: $surface;
+
+  &:focus-within {
+    border-color: $primary;
+  }
+}
+
+.slugPrefix {
+  padding: 0 10px 0 12px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  background-color: $background;
+  border-right: 1px solid $border;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+}
+
+.slugInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  font-size: $text-sm;
+  color: $primary-navy;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.slugHint {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.slugOk {
+  color: $status-success;
+}
+
+.slugErr {
+  color: $status-error;
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+  cursor: pointer;
+
+  input {
+    accent-color: $primary;
+  }
+}

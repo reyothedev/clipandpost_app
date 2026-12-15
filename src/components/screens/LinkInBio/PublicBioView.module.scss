@@ -1,0 +1,88 @@
+.publicShell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.statusWrap {
+  min-height: 100vh;
+  background-color: $background;
+  padding: $space-xl $space-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusCard {
+  width: 100%;
+  max-width: 420px;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-xl;
+  box-shadow: $shadow-sm;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.statusIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.statusTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.statusDesc {
+  font-size: $text-sm;
+  color: $text-muted;
+  line-height: 1.5;
+}
+
+.skeletonCard {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+}
+
+.skeletonAvatar {
+  width: 88px;
+  height: 88px;
+  border-radius: $radius-full;
+  background-color: $border;
+}
+
+.skeletonLine {
+  width: 180px;
+  height: 18px;
+  border-radius: $radius-sm;
+  background-color: $border;
+}
+
+.skeletonBtn {
+  width: 100%;
+  height: 52px;
+  border-radius: $radius-control;
+  background-color: $border;
+}
