@@ -5,46 +5,107 @@
 
 import { apiFetch } from '@/lib/apiClient';
 
+const ACCOUNT_CACHE_TTL_MS = 60 * 1000;
+let cachedAccountStatus = null;
+let cachedAccountAt = 0;
+let inFlightAccountPromise = null;
+
+/**
+ * Seeds the client-side connected account cache (e.g. from server-rendered layout props).
+ * @param {Object | null} status
+ */
+export const seedConnectedAccountCache = (status) => {
+  if (!status || typeof status !== 'object' || status.error) return;
+  const accounts = Array.isArray(status.accounts)
+    ? status.accounts
+    : status.account
+    ? [status.account]
+    : [];
+  cachedAccountStatus = {
+    configured: status.configured !== false,
+    connected: Boolean(status.connected && (status.account || accounts[0])),
+    account: status.account || accounts[0] || null,
+    accounts,
+    previousAccounts: Array.isArray(status.previousAccounts) ? status.previousAccounts : [],
+    message: status.message || '',
+  };
+  cachedAccountAt = Date.now();
+};
+
+/**
+ * Clears the cached Instagram account status so the next lookup fetches fresh data.
+ */
+export const invalidateConnectedAccountCache = () => {
+  cachedAccountStatus = null;
+  cachedAccountAt = 0;
+  inFlightAccountPromise = null;
+};
+
 /**
  * Checks the status of the connected Instagram account.
- * @returns {Promise<{ configured: boolean, connected: boolean, account: Object | null, message?: string }>}
+ * Deduplicates concurrent calls and reuses a short-lived in-memory cache unless force=true.
+ * @param {{ force?: boolean }} [options]
+ * @returns {Promise<{ configured: boolean, connected: boolean, account: Object | null, accounts: Array, previousAccounts: Array, message?: string }>}
  */
-export const getConnectedAccount = async () => {
-  try {
-    const res = await apiFetch('/api/instagram/account', {
-      method: 'GET',
-      headers: { 'Cache-Control': 'no-cache' }
-    });
-
-    if (!res.ok) {
-      throw new Error('Unable to check your Instagram connection right now.');
-    }
-
-    const data = await res.json();
-    const accounts = Array.isArray(data.accounts)
-      ? data.accounts
-      : data.account
-      ? [data.account]
-      : [];
-    return {
-      configured: data.configured !== false,
-      connected: Boolean(data.connected && data.account),
-      account: data.account || null,
-      accounts,
-      previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
-      message: data.message || ''
-    };
-  } catch (err) {
-    console.warn('[instagramService] getConnectedAccount notice:', err.message);
-    return {
-      configured: true,
-      connected: false,
-      account: null,
-      accounts: [],
-      previousAccounts: [],
-      error: err.message
-    };
+export const getConnectedAccount = async ({ force = false } = {}) => {
+  const now = Date.now();
+  if (!force && cachedAccountStatus && now - cachedAccountAt < ACCOUNT_CACHE_TTL_MS) {
+    return cachedAccountStatus;
   }
+
+  if (!force && inFlightAccountPromise) {
+    return inFlightAccountPromise;
+  }
+
+  const requestPromise = (async () => {
+    try {
+      const res = await apiFetch('/api/instagram/account', {
+        method: 'GET',
+        headers: { 'Cache-Control': 'no-cache' }
+      });
+
+      if (!res.ok) {
+        throw new Error('Unable to check your Instagram connection right now.');
+      }
+
+      const data = await res.json();
+      const accounts = Array.isArray(data.accounts)
+        ? data.accounts
+        : data.account
+        ? [data.account]
+        : [];
+      const normalized = {
+        configured: data.configured !== false,
+        connected: Boolean(data.connected && data.account),
+        account: data.account || null,
+        accounts,
+        previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
+        message: data.message || ''
+      };
+      cachedAccountStatus = normalized;
+      cachedAccountAt = Date.now();
+      return normalized;
+    } catch (err) {
+      console.warn('[instagramService] getConnectedAccount notice:', err.message);
+      return {
+        configured: true,
+        connected: false,
+        account: null,
+        accounts: [],
+        previousAccounts: [],
+        error: err.message
+      };
+    } finally {
+      if (inFlightAccountPromise === requestPromise) {
+        inFlightAccountPromise = null;
+      }
+    }
+  })();
+
+  if (!force) {
+    inFlightAccountPromise = requestPromise;
+  }
+  return requestPromise;
 };
 
 /**
@@ -99,13 +160,18 @@ export const disconnectAccount = async (instagramUserId = null) => {
       throw new Error(data.error || 'Failed to disconnect Instagram account.');
     }
 
-    return {
+    const updated = {
       success: true,
       connected: Boolean(data.connected),
       account: data.account || null,
       accounts: Array.isArray(data.accounts) ? data.accounts : [],
       previousAccounts: Array.isArray(data.previousAccounts) ? data.previousAccounts : [],
     };
+    invalidateConnectedAccountCache();
+    if (updated.connected) {
+      seedConnectedAccountCache({ configured: true, ...updated });
+    }
+    return updated;
   } catch (err) {
     return {
       success: false,

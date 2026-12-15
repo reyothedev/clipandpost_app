@@ -1,6 +1,10 @@
+import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { createClient } from '@supabase/supabase-js';
+import {
+  getSingletonServerSupabaseClient,
+  verifySupabaseAccessToken,
+} from '@/lib/tokenVerifier';
 
 export const ACCESS_TOKEN_COOKIE = 'cp_access_token';
 export const REFRESH_TOKEN_COOKIE = 'cp_refresh_token';
@@ -12,19 +16,10 @@ const API_BASE_URL = (
 ).replace(/\/+$/, '');
 
 export function createServerSupabaseClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return null;
-
-  return createClient(url, anonKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+  return getSingletonServerSupabaseClient();
 }
 
-export async function getServerAuthContext() {
+export const getServerAuthContext = cache(async function getServerAuthContext() {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value || null;
   const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE)?.value || null;
@@ -38,19 +33,15 @@ export async function getServerAuthContext() {
     return { user: null, accessToken: null, refreshToken };
   }
 
-  try {
-    const { data, error } = await supabase.auth.getUser(accessToken);
-    if (!error && data?.user) {
-      return { user: data.user, accessToken, refreshToken };
-    }
-  } catch {
-    // Token invalid or expired
+  const user = await verifySupabaseAccessToken(supabase, accessToken);
+  if (user) {
+    return { user, accessToken, refreshToken };
   }
 
   return { user: null, accessToken: null, refreshToken };
-}
+});
 
-export async function getServerInstagramStatus(accessToken) {
+export const getServerInstagramStatus = cache(async function getServerInstagramStatus(accessToken) {
   if (!accessToken) {
     return {
       configured: true,
@@ -107,7 +98,7 @@ export async function getServerInstagramStatus(accessToken) {
       error: err.message || 'Failed to check Instagram connection status.',
     };
   }
-}
+});
 
 export function sanitizeRedirectPath(rawPath, fallback = '/') {
   if (!rawPath || typeof rawPath !== 'string') return fallback;

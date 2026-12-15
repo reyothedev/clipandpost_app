@@ -6,6 +6,7 @@ import styles from './InstagramGate.module.scss';
 import FONTS from '@/styles/fonts';
 import { initiateInstagramConnect } from '@/services/instagram/instagramService';
 import { getSupabaseBrowserClient, clearAuthCookies } from '@/lib/supabaseClient';
+import { invalidateConnectedAccountCache } from '@/services/instagram/instagramService';
 import OnboardingIntro from '@/components/screens/Dashboard/components/InstagramGate/components/OnboardingIntro/OnboardingIntro';
 import ConnectionCard from '@/components/screens/Dashboard/components/InstagramGate/components/ConnectionCard/ConnectionCard';
 
@@ -71,8 +72,8 @@ export default function InstagramGate({
       await supabase.auth.signOut().catch(() => {});
     }
     await clearAuthCookies();
+    invalidateConnectedAccountCache();
     router.replace('/login');
-    router.refresh();
   };
 
   return (

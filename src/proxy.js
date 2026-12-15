@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
 import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from '@/lib/serverAuth';
+import {
+  getSingletonServerSupabaseClient,
+  verifySupabaseAccessToken,
+} from '@/lib/tokenVerifier';
 
 const PROTECTED_PREFIXES = [
   '/dashboard',
@@ -17,12 +20,7 @@ const PROTECTED_PREFIXES = [
 ];
 
 function getSupabaseForProxy() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return null;
-  return createClient(url, anonKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  return getSingletonServerSupabaseClient();
 }
 
 function buildLoginRedirect(request, clearCookies = false) {
@@ -63,8 +61,8 @@ export async function proxy(request) {
     }
 
     if (accessToken) {
-      const { data, error } = await supabase.auth.getUser(accessToken);
-      if (!error && data?.user) {
+      const user = await verifySupabaseAccessToken(supabase, accessToken);
+      if (user) {
         return NextResponse.next();
       }
     }

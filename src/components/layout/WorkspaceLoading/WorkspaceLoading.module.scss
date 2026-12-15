@@ -1,0 +1,103 @@
+.pageContainer {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.fullscreenContainer {
+  min-height: 100vh;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $space-lg;
+  background-color: $background;
+
+  @include respond-below(md) {
+    padding: $space-md;
+    gap: $space-md;
+  }
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.titleSkeleton {
+  width: 240px;
+  max-width: 60%;
+  height: 28px;
+  border-radius: $radius-lg;
+  background-color: $surface-hover;
+  animation: workspacePulse 1.4s ease-in-out infinite;
+}
+
+.subtitleSkeleton {
+  width: 380px;
+  max-width: 85%;
+  height: 16px;
+  border-radius: $radius-md;
+  background-color: $surface-hover;
+  animation: workspacePulse 1.4s ease-in-out infinite;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-md;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardSkeleton {
+  height: 128px;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-sm;
+  animation: workspacePulse 1.4s ease-in-out infinite;
+}
+
+.panelSkeleton {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  box-shadow: $shadow-sm;
+}
+
+.rowSkeleton {
+  height: 52px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+  animation: workspacePulse 1.4s ease-in-out infinite;
+}
+
+@keyframes workspacePulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

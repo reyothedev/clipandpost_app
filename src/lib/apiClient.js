@@ -1,4 +1,8 @@
-import { getSupabaseBrowserClient, syncAuthCookies } from '@/lib/supabaseClient';
+import {
+  getSupabaseBrowserClient,
+  isAccessTokenSynced,
+  syncAuthCookies,
+} from '@/lib/supabaseClient';
 
 /**
  * Centralized API client for communicating with the clipandpost_api Express backend.
@@ -26,7 +30,9 @@ export const apiFetch = async (path, options = {}) => {
         const token = data?.session?.access_token;
         if (token) {
           headers.set('Authorization', `Bearer ${token}`);
-          syncAuthCookies(data.session);
+          if (!isAccessTokenSynced(token)) {
+            syncAuthCookies(data.session);
+          }
         }
       } catch {
         // Proceed without Bearer header if session lookup fails

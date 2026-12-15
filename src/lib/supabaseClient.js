@@ -1,6 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 
 let browserClient = null;
+let authListenerBound = false;
+let lastSyncedAccessToken = null;
+let inFlightSyncToken = null;
+let inFlightSyncPromise = null;
+
+export function isAccessTokenSynced(token) {
+  return Boolean(token && lastSyncedAccessToken === token);
+}
 
 export function getSupabaseBrowserClient() {
   if (typeof window === 'undefined') return null;
@@ -22,29 +30,64 @@ export function getSupabaseBrowserClient() {
     });
   }
 
+  if (!authListenerBound) {
+    authListenerBound = true;
+    browserClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        lastSyncedAccessToken = null;
+        return;
+      }
+      if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.access_token) {
+        syncAuthCookies(session);
+      }
+    });
+  }
+
   return browserClient;
 }
 
 export async function syncAuthCookies(session) {
-  if (!session?.access_token) return false;
-  try {
-    const res = await fetch('/api/auth/session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({
-        accessToken: session.access_token,
-        refreshToken: session.refresh_token || '',
-        expiresAt: session.expires_at || null,
-      }),
-    });
-    return res.ok;
-  } catch {
-    return false;
+  const accessToken = session?.access_token;
+  if (!accessToken) return false;
+  if (lastSyncedAccessToken === accessToken) return true;
+  if (inFlightSyncPromise && inFlightSyncToken === accessToken) {
+    return inFlightSyncPromise;
   }
+
+  inFlightSyncToken = accessToken;
+  inFlightSyncPromise = (async () => {
+    try {
+      const res = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          accessToken,
+          refreshToken: session.refresh_token || '',
+          expiresAt: session.expires_at || null,
+        }),
+      });
+      if (res.ok) {
+        lastSyncedAccessToken = accessToken;
+      }
+      return res.ok;
+    } catch {
+      return false;
+    } finally {
+      if (inFlightSyncToken === accessToken) {
+        inFlightSyncToken = null;
+        inFlightSyncPromise = null;
+      }
+    }
+  })();
+
+  return inFlightSyncPromise;
 }
 
 export async function clearAuthCookies() {
+  lastSyncedAccessToken = null;
+  inFlightSyncToken = null;
+  inFlightSyncPromise = null;
   try {
     await fetch('/api/auth/session', {
       method: 'DELETE',

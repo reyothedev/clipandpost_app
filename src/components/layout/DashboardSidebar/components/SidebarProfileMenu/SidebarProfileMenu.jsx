@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import styles from './SidebarProfileMenu.module.scss';
 import AppIcon from '@/components/common/AppIcon/AppIcon';
 import { getSupabaseBrowserClient, clearAuthCookies } from '@/lib/supabaseClient';
+import { invalidateConnectedAccountCache } from '@/services/instagram/instagramService';
 
 export default function SidebarProfileMenu({
   collapsed = false,
@@ -42,9 +43,9 @@ export default function SidebarProfileMenu({
       await supabase.auth.signOut().catch(() => {});
     }
     await clearAuthCookies();
+    invalidateConnectedAccountCache();
     setMenuOpen(false);
     router.replace('/login');
-    router.refresh();
   };
 
   const initials = userEmail ? userEmail.slice(0, 2).toUpperCase() : 'CP';

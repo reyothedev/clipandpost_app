@@ -36,7 +36,10 @@ export default async function HomeCreatePage({ searchParams }) {
   }
 
   return (
-    <DashboardLayout userEmail={user.email || ''}>
+    <DashboardLayout
+      userEmail={user.email || ''}
+      initialInstagramStatus={instagramStatus}
+    >
       <CreateWorkspace />
     </DashboardLayout>
   );

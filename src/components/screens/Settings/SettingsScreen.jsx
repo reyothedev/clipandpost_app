@@ -23,7 +23,7 @@ export default function SettingsScreen({ initialError = null, initialNotice = nu
 
   const loadAccounts = useCallback(async () => {
     setLoading(true);
-    const res = await getConnectedAccount();
+    const res = await getConnectedAccount({ force: true });
     setAccounts(res.accounts || []);
     setPreviousAccounts(res.previousAccounts || []);
     setIsConfigured(res.configured !== false);
@@ -40,7 +40,7 @@ export default function SettingsScreen({ initialError = null, initialNotice = nu
     }
 
     let active = true;
-    getConnectedAccount().then((res) => {
+    getConnectedAccount({ force: true }).then((res) => {
       if (!active) return;
       setAccounts(res.accounts || []);
       setPreviousAccounts(res.previousAccounts || []);

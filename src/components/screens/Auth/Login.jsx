@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useTransition } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import styles from './Login.module.scss';
@@ -10,6 +10,7 @@ import { getSupabaseBrowserClient, syncAuthCookies } from '@/lib/supabaseClient'
 
 export default function Login({ nextPath = '/', initialError = null }) {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,9 +38,12 @@ export default function Login({ nextPath = '/', initialError = null }) {
         });
         if (signInErr) throw signInErr;
 
-        await syncAuthCookies(data.session);
-        router.replace(nextPath);
-        router.refresh();
+        const synced = await syncAuthCookies(data.session);
+        if (!synced) throw new Error('Unable to save your session. Please try again.');
+        startTransition(() => {
+          router.replace(nextPath);
+        });
+        return;
       } else {
         const redirectTo =
           typeof window !== 'undefined'
@@ -54,17 +58,20 @@ export default function Login({ nextPath = '/', initialError = null }) {
         if (signUpErr) throw signUpErr;
 
         if (data.session) {
-          await syncAuthCookies(data.session);
-          router.replace(nextPath);
-          router.refresh();
+          const synced = await syncAuthCookies(data.session);
+          if (!synced) throw new Error('Unable to save your session. Please try again.');
+          startTransition(() => {
+            router.replace(nextPath);
+          });
+          return;
         } else {
           setNotice('Account created. Check your email to confirm your address before signing in.');
           setMode('signin');
+          setSubmitting(false);
         }
       }
     } catch (err) {
       setError(err.message || 'Authentication failed. Please try again.');
-    } finally {
       setSubmitting(false);
     }
   };
@@ -144,8 +151,10 @@ export default function Login({ nextPath = '/', initialError = null }) {
             />
           </div>
 
-          <button type="submit" className={styles.submitBtn} disabled={submitting}>
-            {submitting
+          <button type="submit" className={styles.submitBtn} disabled={submitting || isPending}>
+            {isPending
+              ? 'Opening workspace...'
+              : submitting
               ? mode === 'signin'
                 ? 'Signing in...'
                 : 'Creating account...'
