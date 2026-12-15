@@ -83,11 +83,21 @@ export default function AutomationList({
                     </span>
                     <div className={styles.nameText}>
                       <span className={styles.rowName}>{item.name}</span>
-                      {(item.instagramUsername || item.followGate?.enabled) && (
+                      {(item.instagramUsername || item.followGate?.enabled || item.analytics?.hasEvents) && (
                         <span className={styles.rowSub}>
-                          {item.instagramUsername ? `@${item.instagramUsername}` : ''}
-                          {item.instagramUsername && item.followGate?.enabled ? ' • ' : ''}
-                          {item.followGate?.enabled ? 'Follow Gate' : ''}
+                          {[
+                            item.instagramUsername ? `@${item.instagramUsername}` : '',
+                            item.followGate?.enabled ? 'Follow Gate' : '',
+                            item.analytics?.hasEvents
+                              ? `${item.analytics.promotionalVisits} promo ${
+                                  item.analytics.promotionalVisits === 1 ? 'visit' : 'visits'
+                                } · ${item.analytics.accessClicks} link ${
+                                  item.analytics.accessClicks === 1 ? 'click' : 'clicks'
+                                }`
+                              : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' • ')}
                         </span>
                       )}
                     </div>

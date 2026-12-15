@@ -113,12 +113,49 @@ export default function PromotionalRedirectView({ token, initialResult = null })
     }
   };
 
+  const isAutomation = linkData?.kind === 'automation';
   const creator = linkData?.creator;
   const creatorHandle = String(creator?.username || '').replace(/^@+/, '').trim();
   const creatorInitials = (creator?.displayName || creatorHandle || 'CP')
     .replace(/^@/, '')
     .slice(0, 2)
     .toUpperCase();
+
+  const headlineText = isAutomation
+    ? 'Your requested resource is ready!'
+    : 'Discover something amazing!';
+  const supportingText = isAutomation
+    ? 'This link was shared with you through an Instagram automation.'
+    : "You're visiting a link shared by this creator.";
+  const ctaLabel = isAutomation ? 'Access Your Link →' : 'Continue to destination →';
+  const footerLabel = isAutomation
+    ? 'Powered by ClipAndPost'
+    : 'Create your own page with ClipAndPost';
+
+  const creatorInner = (
+    <>
+      {creator?.profileImageUrl ? (
+        <Image
+          src={creator.profileImageUrl}
+          alt={creator.displayName || creatorHandle || 'Creator'}
+          width={26}
+          height={26}
+          unoptimized
+          className={styles.creatorAvatar}
+        />
+      ) : (
+        <span className={styles.creatorFallback}>{creatorInitials}</span>
+      )}
+      <span className={styles.creatorName}>
+        {creator?.displayName || `@${creatorHandle || creator?.slug}`}
+      </span>
+      {creator?.verifiedBadge && (
+        <span className={styles.verifiedBadge} title="Verified creator" aria-label="Verified">
+          <AppIcon name="check" strokeWidth={2.5} />
+        </span>
+      )}
+    </>
+  );
 
   return (
     <div className={styles.pageShell}>
@@ -170,41 +207,28 @@ export default function PromotionalRedirectView({ token, initialResult = null })
           </section>
         ) : (
           <section className={styles.card} aria-label="External link preview">
+            {isAutomation && (
+              <span className={styles.promoBadge}>ClipAndPost promotional page</span>
+            )}
+
             {creator && (
               <div className={styles.creatorRow}>
-                <a
-                  href={`/bio/${encodeURIComponent(creator.slug)}`}
-                  className={styles.creatorChip}
-                >
-                  {creator.profileImageUrl ? (
-                    <Image
-                      src={creator.profileImageUrl}
-                      alt={creator.displayName || creatorHandle || 'Creator'}
-                      width={26}
-                      height={26}
-                      unoptimized
-                      className={styles.creatorAvatar}
-                    />
-                  ) : (
-                    <span className={styles.creatorFallback}>{creatorInitials}</span>
-                  )}
-                  <span className={styles.creatorName}>
-                    {creator.displayName || `@${creatorHandle || creator.slug}`}
-                  </span>
-                  {creator.verifiedBadge && (
-                    <span className={styles.verifiedBadge} title="Verified creator" aria-label="Verified">
-                      <AppIcon name="check" strokeWidth={2.5} />
-                    </span>
-                  )}
-                </a>
+                {creator.slug ? (
+                  <a
+                    href={`/bio/${encodeURIComponent(creator.slug)}`}
+                    className={styles.creatorChip}
+                  >
+                    {creatorInner}
+                  </a>
+                ) : (
+                  <div className={styles.creatorChipStatic}>{creatorInner}</div>
+                )}
               </div>
             )}
 
             <div className={styles.copyBlock}>
-              <h1 className={styles.headline}>Discover something amazing!</h1>
-              <p className={styles.supportingText}>
-                You&apos;re visiting a link shared by this creator.
-              </p>
+              <h1 className={styles.headline}>{headlineText}</h1>
+              <p className={styles.supportingText}>{supportingText}</p>
             </div>
 
             <div className={styles.destinationCard}>
@@ -244,7 +268,7 @@ export default function PromotionalRedirectView({ token, initialResult = null })
               onClick={handleContinue}
               disabled={redirecting}
             >
-              <span>{redirecting ? 'Opening destination...' : 'Continue to destination →'}</span>
+              <span>{redirecting ? 'Opening destination...' : ctaLabel}</span>
             </button>
 
             {creator?.slug && (
@@ -266,7 +290,7 @@ export default function PromotionalRedirectView({ token, initialResult = null })
             rel="noopener noreferrer"
             className={styles.promoFooterLink}
           >
-            Create your own page with ClipAndPost
+            {footerLabel}
           </a>
         </footer>
       </div>

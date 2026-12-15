@@ -8,12 +8,16 @@ export async function generateMetadata({ params }) {
   const token = resolved?.token ? String(resolved.token) : '';
   const result = token ? await fetchPublicRedirectMeta(token) : { found: false };
 
-  if (result?.found && result.link?.title) {
+  if (result?.found && result.link) {
+    const isAutomation = result.link.kind === 'automation';
     return {
-      title: `${result.link.title} — ClipAndPost`,
-      description:
-        result.link.description ||
-        "Discover something amazing! You're visiting a link shared by a creator on ClipAndPost.",
+      title: isAutomation
+        ? 'Your requested resource is ready! — ClipAndPost'
+        : `${result.link.title} — ClipAndPost`,
+      description: isAutomation
+        ? 'This link was shared with you through an Instagram automation powered by ClipAndPost.'
+        : result.link.description ||
+          "Discover something amazing! You're visiting a link shared by a creator on ClipAndPost.",
       robots: { index: false, follow: false },
     };
   }
