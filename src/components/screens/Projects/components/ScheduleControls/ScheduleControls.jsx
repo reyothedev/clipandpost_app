@@ -85,6 +85,9 @@ export default function ScheduleControls({
       ) : null}
 
       <ScheduleConfigSection
+        accounts={planner.accounts}
+        selectedAccountId={planner.selectedAccountId}
+        onSelectAccount={planner.setSelectedAccountId}
         startDate={planner.startDate}
         onStartDateChange={planner.setStartDate}
         startTime={planner.startTime}
