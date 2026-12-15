@@ -14,16 +14,19 @@ function createLocalId(prefix = 'lbl') {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-export function createBioLinkItem(title = '', url = '') {
+export function createBioLinkItem(title = '', url = '', description = '') {
   return {
     id: createLocalId('lbl'),
     title,
+    description,
     url,
     iconName: '',
     thumbnailKey: null,
     thumbnailUrl: null,
     enabled: true,
     clickCount: 0,
+    redirectVisits: 0,
+    continueClicks: 0,
   };
 }
 
@@ -182,4 +185,68 @@ export function trackPublicLinkClick(slug, linkId) {
   if (!slug || !linkId) return;
   const url = `${API_BASE}/api/link-in-bio/public/${encodeURIComponent(slug)}/links/${encodeURIComponent(linkId)}/click`;
   fetch(url, { method: 'POST', keepalive: true }).catch(() => {});
+}
+
+export async function fetchPublicRedirectMeta(token) {
+  if (!token) {
+    return { found: false, reason: 'NOT_FOUND', error: 'Invalid link.' };
+  }
+  try {
+    const res = await fetch(
+      `${API_BASE}/api/link-in-bio/public/redirect/${encodeURIComponent(token)}`,
+      {
+        method: 'GET',
+        cache: 'no-store',
+      }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success || !data.link) {
+      return {
+        found: false,
+        reason: data.reason || (res.status === 404 ? 'NOT_FOUND' : 'ERROR'),
+        error: data.error || 'This link is no longer available.',
+      };
+    }
+    return { found: true, link: data.link };
+  } catch {
+    return {
+      found: false,
+      reason: 'NETWORK_ERROR',
+      error: 'Unable to verify this link right now. Please try again.',
+    };
+  }
+}
+
+export async function trackPromotionalRedirectVisit(token, visitSessionId) {
+  if (!token) return;
+  await fetch(
+    `${API_BASE}/api/link-in-bio/public/redirect/${encodeURIComponent(token)}/visit`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitSessionId }),
+      keepalive: true,
+    }
+  ).catch(() => {});
+}
+
+export async function continuePromotionalRedirect(token, visitSessionId) {
+  if (!token) {
+    throw new Error('This link is invalid.');
+  }
+  const res = await fetch(
+    `${API_BASE}/api/link-in-bio/public/redirect/${encodeURIComponent(token)}/continue`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ visitSessionId }),
+    }
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.success || !data.destinationUrl) {
+    const err = new Error(data.error || 'This link is no longer available.');
+    err.reason = data.reason || 'NOT_FOUND';
+    throw err;
+  }
+  return data.destinationUrl;
 }

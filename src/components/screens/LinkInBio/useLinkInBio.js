@@ -32,6 +32,7 @@ function toComparableDraft(d) {
     links: (d.links || []).map((l) => ({
       id: l.id,
       title: l.title,
+      description: l.description || '',
       url: l.url,
       iconName: l.iconName || '',
       thumbnailKey: l.thumbnailKey || null,
@@ -61,6 +62,12 @@ function hydratePageToDraft(page) {
     status: page.status || 'draft',
     viewCount: Number(page.viewCount || 0),
     totalClicks: Number(page.totalClicks || 0),
+    analytics: page.analytics || {
+      promotionalVisits: 0,
+      continueClicks: 0,
+      hasEvents: false,
+      socialLinks: [],
+    },
   };
 }
 

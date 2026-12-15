@@ -9,6 +9,63 @@ import FONTS from '@/styles/fonts';
 
 const SOCIAL_ICON_MAP = new Map(SOCIAL_PLATFORMS.map((s) => [s.id, s]));
 
+const CLIPANDPOST_PROMO_HOSTS = new Set([
+  'clipandpost.online',
+  'www.clipandpost.online',
+  'app.clipandpost.online',
+]);
+
+function isDirectOrInternalUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return true;
+  if (/^mailto:/i.test(trimmed)) return true;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+
+  try {
+    const parsed = new URL(trimmed);
+    const hostname = parsed.hostname.toLowerCase();
+    if (CLIPANDPOST_PROMO_HOSTS.has(hostname)) return true;
+    if (typeof window !== 'undefined' && parsed.host.toLowerCase() === window.location.host.toLowerCase()) {
+      return (
+        parsed.pathname === '/' ||
+        /^\/(bio|go|link-in-bio|login|dashboard|projects|schedule|published|automations|conversations|contacts|settings)(\/|$)/i.test(
+          parsed.pathname
+        )
+      );
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function resolveLinkTarget(item, isPreview) {
+  if (isPreview) {
+    return { href: '#', openNewTab: false };
+  }
+
+  if (item?.useInterstitial && (item.redirectPath || item.publicToken)) {
+    return {
+      href: item.redirectPath || `/go/${encodeURIComponent(item.publicToken)}`,
+      openNewTab: false,
+    };
+  }
+
+  const rawUrl = String(item?.url || '').trim();
+  if (item?.useInterstitial !== false && item?.publicToken && !isDirectOrInternalUrl(rawUrl)) {
+    return {
+      href: `/go/${encodeURIComponent(item.publicToken)}`,
+      openNewTab: false,
+    };
+  }
+
+  const isHttp = /^https?:\/\//i.test(rawUrl);
+  return {
+    href: rawUrl || '#',
+    openNewTab: isHttp && !rawUrl.startsWith('/'),
+  };
+}
+
 export default function PublicBioRenderer({
   displayName = '',
   username = '',
@@ -23,7 +80,9 @@ export default function PublicBioRenderer({
 }) {
   const t = { ...DEFAULT_THEME, ...(theme || {}) };
   const visibleLinks = (links || []).filter((l) => l.enabled !== false && String(l.title || '').trim());
-  const validSocials = (socialLinks || []).filter((s) => String(s.url || '').trim());
+  const validSocials = (socialLinks || []).filter(
+    (s) => String(s.url || '').trim() || (s.useInterstitial && s.publicToken)
+  );
   const avatarFallbackText = (displayName || username || 'CP').replace(/^@/, '').slice(0, 2).toUpperCase();
   const cleanHandle = String(username || '').replace(/^@+/, '').trim();
 
@@ -80,17 +139,21 @@ export default function PublicBioRenderer({
 
           {validSocials.length > 0 && (
             <nav className={styles.socialRow} aria-label="Social links">
-              {validSocials.map((item) => {
+              {validSocials.map((item, idx) => {
                 const meta = SOCIAL_ICON_MAP.get(item.platform) || SOCIAL_ICON_MAP.get('website');
+                const target = resolveLinkTarget(item, isPreview);
                 return (
                   <a
-                    key={item.id || `${item.platform}-${item.url}`}
-                    href={item.url}
-                    target={item.platform === 'email' ? undefined : '_blank'}
-                    rel={item.platform === 'email' ? undefined : 'noopener noreferrer'}
+                    key={item.publicToken || item.id || `${item.platform}-${idx}`}
+                    href={target.href}
+                    target={target.openNewTab ? '_blank' : undefined}
+                    rel={target.openNewTab ? 'noopener noreferrer' : undefined}
                     className={styles.socialChip}
                     aria-label={meta?.label || item.platform}
                     title={meta?.label || item.platform}
+                    onClick={(e) => {
+                      if (isPreview) e.preventDefault();
+                    }}
                   >
                     <AppIcon name={meta?.iconName || 'globe'} />
                   </a>
@@ -108,43 +171,46 @@ export default function PublicBioRenderer({
                 : 'No links are currently listed on this page.'}
             </div>
           ) : (
-            visibleLinks.map((item) => (
-              <a
-                key={item.id}
-                href={item.url || '#'}
-                target={isPreview ? undefined : '_blank'}
-                rel={isPreview ? undefined : 'noopener noreferrer'}
-                className={styles.linkCard}
-                onClick={(e) => {
-                  if (isPreview) {
-                    e.preventDefault();
-                    return;
-                  }
-                  onLinkClick?.(item);
-                }}
-              >
-                {item.thumbnailUrl ? (
-                  <Image
-                    src={item.thumbnailUrl}
-                    alt=""
-                    width={40}
-                    height={40}
-                    unoptimized
-                    className={styles.linkThumb}
-                  />
-                ) : item.iconName ? (
-                  <span className={styles.linkIconWrap}>
-                    <AppIcon name={item.iconName} />
+            visibleLinks.map((item, idx) => {
+              const target = resolveLinkTarget(item, isPreview);
+              return (
+                <a
+                  key={item.publicToken || item.id || `${item.title}-${idx}`}
+                  href={target.href}
+                  target={target.openNewTab ? '_blank' : undefined}
+                  rel={target.openNewTab ? 'noopener noreferrer' : undefined}
+                  className={styles.linkCard}
+                  onClick={(e) => {
+                    if (isPreview) {
+                      e.preventDefault();
+                      return;
+                    }
+                    onLinkClick?.(item);
+                  }}
+                >
+                  {item.thumbnailUrl ? (
+                    <Image
+                      src={item.thumbnailUrl}
+                      alt=""
+                      width={40}
+                      height={40}
+                      unoptimized
+                      className={styles.linkThumb}
+                    />
+                  ) : item.iconName ? (
+                    <span className={styles.linkIconWrap}>
+                      <AppIcon name={item.iconName} />
+                    </span>
+                  ) : null}
+
+                  <span className={styles.linkTitle}>{item.title}</span>
+
+                  <span className={styles.linkChevron}>
+                    <AppIcon name="chevronRight" />
                   </span>
-                ) : null}
-
-                <span className={styles.linkTitle}>{item.title}</span>
-
-                <span className={styles.linkChevron}>
-                  <AppIcon name="chevronRight" />
-                </span>
-              </a>
-            ))
+                </a>
+              );
+            })
           )}
         </main>
 

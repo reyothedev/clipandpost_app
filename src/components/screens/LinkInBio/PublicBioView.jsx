@@ -7,7 +7,6 @@ import PublicBioRenderer from './components/PublicBioRenderer/PublicBioRenderer'
 import {
   fetchPublicLinkBioPage,
   trackPublicPageView,
-  trackPublicLinkClick,
 } from '@/services/linkInBio/linkInBioService';
 
 export default function PublicBioView({ slug }) {
@@ -86,7 +85,6 @@ export default function PublicBioView({ slug }) {
         theme={page.theme}
         links={page.links}
         socialLinks={page.socialLinks}
-        onLinkClick={(link) => trackPublicLinkClick(page.slug, link.id)}
       />
     </div>
   );

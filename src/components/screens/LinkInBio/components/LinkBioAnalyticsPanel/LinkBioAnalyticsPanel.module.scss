@@ -1,0 +1,185 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $primary-navy;
+}
+
+.subtitle {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+}
+
+.emptyCard {
+  padding: $space-xl $space-md;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-control;
+  background-color: $background;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-sm;
+}
+
+.emptyIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.emptyTitle {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $primary-navy;
+}
+
+.emptyDesc {
+  max-width: 360px;
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.5;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-sm;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpiCard {
+  background-color: $background;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  padding: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpiLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.kpiValue {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  line-height: 1.2;
+}
+
+.kpiHint {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.sectionTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $primary-navy;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rowsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linkStatRow {
+  padding: 12px $space-md;
+  border: 1px solid $border;
+  border-radius: $radius-control;
+  background-color: $background;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.linkInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.linkTitle {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $primary-navy;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hiddenBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: $text-muted;
+  background-color: $surface;
+  border: 1px solid $border;
+  padding: 2px 6px;
+  border-radius: $radius-full;
+}
+
+.linkCounts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.countChip {
+  font-size: 11px;
+  font-weight: 600;
+  color: $text-secondary;
+  background-color: $surface;
+  border: 1px solid $border;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+}
+
+.countChipPrimary {
+  color: $primary;
+  background-color: $primary-light;
+  border-color: $primary-border;
+}

@@ -39,7 +39,14 @@ export default function LinkBioLinkRow({
             <AppIcon name="gripVertical" />
           </span>
           <span className={styles.rowLabel}>Link {index + 1}</span>
-          <span className={styles.clicksPill}>{item.clickCount || 0} clicks</span>
+          {(item.redirectVisits > 0 || item.continueClicks > 0) ? (
+            <>
+              <span className={styles.clicksPill}>{item.redirectVisits || 0} promo visits</span>
+              <span className={styles.clicksPill}>{item.continueClicks || 0} clicks</span>
+            </>
+          ) : (
+            <span className={styles.clicksPill}>{item.clickCount || 0} clicks</span>
+          )}
         </div>
 
         <div className={styles.rowControls}>
@@ -89,6 +96,21 @@ export default function LinkBioLinkRow({
           />
           {urlInvalid && <span className={styles.fieldErr}>Enter a valid URL (https://...)</span>}
         </div>
+      </div>
+
+      <div className={styles.fieldGroup}>
+        <label className={styles.fieldLabel} htmlFor={`link-desc-${item.id}`}>
+          Description (optional)
+        </label>
+        <input
+          id={`link-desc-${item.id}`}
+          type="text"
+          maxLength={240}
+          className={styles.input}
+          placeholder="Short description shown on the promotional redirect page"
+          value={item.description || ''}
+          onChange={(e) => onUpdate(item.id, 'description', e.target.value)}
+        />
       </div>
 
       <div className={styles.mediaRow}>

@@ -41,6 +41,11 @@ export default function LinkBioOverviewBar({
             <span>
               {draft.viewCount || 0} {draft.viewCount === 1 ? 'view' : 'views'} · {draft.totalClicks || 0}{' '}
               {draft.totalClicks === 1 ? 'link click' : 'link clicks'}
+              {draft.analytics?.hasEvents
+                ? ` · ${draft.analytics.promotionalVisits} promo ${
+                    draft.analytics.promotionalVisits === 1 ? 'visit' : 'visits'
+                  }`
+                : ''}
             </span>
           </span>
         </div>

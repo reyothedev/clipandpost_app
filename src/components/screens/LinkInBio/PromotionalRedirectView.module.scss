@@ -1,0 +1,425 @@
+.pageShell {
+  min-height: 100vh;
+  width: 100%;
+  background-color: $background;
+  padding: $space-xl $space-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+
+  @include respond-below(sm) {
+    padding: $space-lg $space-md;
+  }
+}
+
+.centerColumn {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-lg;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: $radius-control;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.brandLogo {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-lg;
+  object-fit: cover;
+  border: 1px solid $border;
+}
+
+.brandName {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $primary-navy;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  width: 100%;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  padding: $space-xl;
+  box-shadow: $shadow-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-md;
+
+  @include respond-below(sm) {
+    padding: $space-lg $space-md;
+  }
+}
+
+.creatorRow {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.creatorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: $radius-full;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  max-width: 100%;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.creatorAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.creatorFallback {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  background-color: $primary;
+  color: $surface;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.creatorName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verifiedBadge {
+  width: 16px;
+  height: 16px;
+  border-radius: $radius-full;
+  background-color: $primary;
+  color: $surface;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.copyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.headline {
+  font-size: $text-2xl;
+  font-weight: 700;
+  color: $primary-navy;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+
+  @include respond-below(sm) {
+    font-size: $text-xl;
+  }
+}
+
+.supportingText {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+.destinationCard {
+  width: 100%;
+  padding: $space-md;
+  border-radius: $radius-control;
+  background-color: $surface-muted;
+  border: 1px solid $border;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.linkThumb {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-lg;
+  object-fit: cover;
+  border: 1px solid $border;
+  flex-shrink: 0;
+}
+
+.linkIconWell {
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-lg;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.linkMeta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.linkTitle {
+  font-size: $text-base;
+  font-weight: 600;
+  color: $primary-navy;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.linkDescription {
+  font-size: $text-xs;
+  color: $text-muted;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.errorAlert {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: $radius-control;
+  background-color: $status-error-bg;
+  border: 1px solid $status-error-border;
+  color: $status-error;
+  font-size: $text-xs;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.continueBtn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: $radius-control;
+  background-color: $primary;
+  color: $surface;
+  font-size: $text-sm;
+  font-weight: 600;
+  box-shadow: $shadow-sm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color $transition-fast, transform $transition-fast;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-hover;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.backToCreatorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  transition: color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  &:hover {
+    color: $primary-navy;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.unavailableIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background-color: $primary-light;
+  border: 1px solid $primary-border;
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.secondaryAction {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: $radius-control;
+  border: 1px solid $border-strong;
+  background-color: $surface;
+  color: $primary-navy;
+  font-size: $text-xs;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color $transition-fast;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $primary;
+  }
+
+  &:hover {
+    background-color: $surface-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.promoFooter {
+  text-align: center;
+}
+
+.promoFooterLink {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $text-muted;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+.skeletonPill {
+  width: 140px;
+  height: 30px;
+  border-radius: $radius-full;
+  background-color: $surface-hover;
+}
+
+.skeletonTitle {
+  width: 80%;
+  height: 28px;
+  border-radius: $radius-md;
+  background-color: $surface-hover;
+}
+
+.skeletonSubtitle {
+  width: 65%;
+  height: 18px;
+  border-radius: $radius-md;
+  background-color: $surface-hover;
+}
+
+.skeletonBox {
+  width: 100%;
+  height: 76px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+}
+
+.skeletonBtn {
+  width: 100%;
+  height: 48px;
+  border-radius: $radius-control;
+  background-color: $surface-hover;
+}

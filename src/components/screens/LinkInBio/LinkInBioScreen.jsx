@@ -11,6 +11,7 @@ import LinkBioProfileEditor from './components/LinkBioProfileEditor/LinkBioProfi
 import LinkBioLinksEditor from './components/LinkBioLinksEditor/LinkBioLinksEditor';
 import LinkBioAppearanceEditor from './components/LinkBioAppearanceEditor/LinkBioAppearanceEditor';
 import LinkBioSocialEditor from './components/LinkBioSocialEditor/LinkBioSocialEditor';
+import LinkBioAnalyticsPanel from './components/LinkBioAnalyticsPanel/LinkBioAnalyticsPanel';
 import LinkBioPreview from './components/LinkBioPreview/LinkBioPreview';
 import { useLinkInBio } from './useLinkInBio';
 
@@ -19,6 +20,7 @@ const EDITOR_TABS = [
   { id: 'profile', label: 'Profile', iconName: 'users' },
   { id: 'appearance', label: 'Appearance', iconName: 'palette' },
   { id: 'social', label: 'Social', iconName: 'globe' },
+  { id: 'analytics', label: 'Analytics', iconName: 'barChart' },
 ];
 
 export default function LinkInBioScreen({ initialAccountId = '' }) {
@@ -178,6 +180,14 @@ export default function LinkInBioScreen({ initialAccountId = '' }) {
                       onAddSocial={b.handleAddSocial}
                       onUpdateSocial={b.handleUpdateSocial}
                       onRemoveSocial={b.handleRemoveSocial}
+                    />
+                  )}
+
+                  {b.activeTab === 'analytics' && (
+                    <LinkBioAnalyticsPanel
+                      analytics={b.draft.analytics}
+                      links={b.draft.links}
+                      pageStatus={b.draft.status}
                     />
                   )}
                 </div>
